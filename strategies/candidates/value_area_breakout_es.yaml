@@ -1,0 +1,246 @@
+id: value_area_breakout_es
+name: >-
+  Prior-Day Value Area Breakout: event test, then stop/exit grid (ES/NQ 1-min, long/short, falsification
+  test)
+status: idea
+source:
+  kind: paper
+  ref: papers/summaries/stop_distance_exit_methodology_and_signal_preservation_in_in.md
+  papers:
+  - title: >-
+      Stop Distance, Exit Methodology, and Signal Preservation in Intraday Value Area Breakouts: Evidence
+      from E-mini S&P 500 Futures
+    authors:
+    - Theo Howard
+    year: 2026
+    venue: SSRN
+    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6350238
+    note: >-
+      Only the title was read because the SSRN fetch failed. No findings are verified. Re-run the Reader
+      step on the PDF before moving past 'idea'.
+finding: >-
+  UNVERIFIED, inferred from the title only. The paper appears to test breakouts beyond the prior session's
+  value area (the range holding about 70% of volume) on E-mini S&P 500 futures. It also appears to vary
+  stop distance and exit method to see whether the entry signal's edge survives the exit design. We have
+  no sample, statistics or results.
+why: >-
+  Our hypothesis, not the author's. The prior-day value area is where most volume agreed on fair value,
+  and auction-market traders, volume-profile algos and resting stops anchor to its edges (VAH/VAL). When
+  price closes outside value after trading inside it, that is a change of state (an event): it may mark
+  new information or an inventory imbalance. Follow-through then comes from stops triggered just beyond
+  the edge, momentum chasing, and large orders being worked over the rest of the session. This fits the
+  playbook's patterns 'execution mechanics of big players' and 'slow digestion'. The exit question matters
+  because a stop placed inside normal noise (a small fraction of ATR) can cut the signal off before any
+  drift develops. That is why we fix the entry first and judge exits only against a fixed-time master
+  signal. The WHY is weak. Value-area levels are a widely known retail tool and may simply be noise. Treat
+  this as a falsification test.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min (value area built from 1-min volume; ES ticks 2021-2023 used to check the profile)
+  session: >-
+    RTH 09:30-16:00 America/New_York for signals; the value area comes from the prior RTH session (data
+    stored in UTC, convert)
+  universe: null
+direction: long_short
+entry:
+  long: >-
+    After price has traded inside today's prior-day value area at least once (the touch must happen after
+    09:30 ET), the first 1-min close above the prior RTH VAH, between 09:45 and 14:30 ET. Enter at the
+    next bar's open.
+  short: >-
+    Mirror rule: after price has traded inside value, the first 1-min close below the prior RTH VAL, between
+    09:45 and 14:30 ET. Enter at the next bar's open.
+  filters:
+  - 'Only the first breakout per side per day (cluster filter: only the first event carries information).'
+  - One position at a time. If a long and a short trigger on the same day, take only the first.
+  - >-
+    Value area: the price levels that hold 70% of prior RTH volume, grown outward from the point of control.
+    Each 1-min bar's volume is spread evenly across its high-low range in 0.25-point ticks (ES; NQ uses
+    its own tick).
+  - >-
+    Skip days where the prior RTH session was a half day or had less than 50% of the 20-day average volume.
+  - 'Warm-up: needs 15 sessions of daily ATR before the ATR-based stops are active.'
+exit:
+  stop_loss: >-
+    Phase 1 (master signal): none. Phase 2: a stop of k × the 15-session average daily ATR beyond the
+    entry, with k on a grid (also test a stop placed back inside value, at the VAH/VAL minus 1 tick).
+  take_profit: 'Phase 1: none. Phase 2: test none vs fixed R multiples (1R, 2R) vs a trailing stop at
+    session VWAP.'
+  time_exit: 'Phase 1: a fixed hold of H minutes (default 60). In all phases, flatten at 15:55 ET.'
+  other:
+  - >-
+    Record the full post-event return profile at 5, 15, 30, 60, 120 minutes and to the close before choosing
+    H (in-sample only).
+  - >-
+    Compare every variant with the zero-intelligence baseline: always long ES over the same H-minute slices
+    in the same time window.
+position_sizing:
+  development: >-
+    1 ES (or 1 NQ) contract fixed. Costs: $13 round trip plus 1 tick of slippage on each side, with gross
+    results also reported in points.
+  live: >-
+    Volatility targeting: fixed dollar risk per trade ÷ (stop distance in points × point value). When
+    there is no stop, use 0.25 × the 15-day daily ATR as the risk unit.
+parameters:
+- name: value_area_pct
+  default: 70
+  source: assumption (Market Profile convention, not verified from the paper)
+  test_range: 60, 70, 80
+- name: hold_minutes_H
+  default: 60
+  source: assumption (method notes prefer 60+ min holds for cost reasons)
+  test_range: 15, 30, 60, 120, to 15:55
+- name: stop_atr_fraction_k
+  default: 0.25
+  source: assumption (transcript 03 used 30% of ATR for noise levels)
+  test_range: none, 0.1, 0.2, 0.3, 0.5, inside-value stop
+- name: entry_window_start
+  default: 09:45 ET
+  source: assumption
+  test_range: 09:35, 09:45, 10:30
+- name: must_trade_inside_value_first
+  default: true
+  source: assumption
+  test_range: true / false (false = gap-open-outside-value variant)
+open_questions:
+- >-
+  Everything about the paper is unknown: its value-area definition (TPO or volume, 68/70%), session (RTH
+  or ETH), breakout confirmation (close, tick-through, acceptance time), stop grid and exit types. Re-read
+  before coding further.
+- >-
+  Is spreading volume evenly across each 1-min bar's range close enough to a true volume-at-price profile?
+  Check against the ES ticks for 2021-2023.
+- >-
+  Should an open already outside value count as a breakout, or is it a separate 'open outside value' setup?
+- >-
+  Does the edge differ by direction (long-only vs short-only) and before vs after 2022 (0DTE dealer long
+  gamma may make breakouts mean-revert)?
+- >-
+  Does this overlap with orb_long_only / noise_area_momentum_es days? Check daily P&L correlation with
+  them.
+- ETH-built value area vs RTH-built value area.
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  kill_switch: >-
+    Stop if the live drawdown exceeds the 95th-percentile drawdown in the bootstrap for the same number
+    of trades.
+  extra_checks:
+  - >-
+    The Phase 1 master signal (fixed hold, no stop/target) must beat the always-long baseline per trade
+    and be net positive after costs. Otherwise stop: do not move on to exit tuning.
+  - Gross points per trade vs costs, with net t ≥ 2 and the same sign in every out-of-sample year.
+  - Report pre-2022 and post-2022 separately, plus long vs short and results by ATR regime tercile.
+  - >-
+    Run the stop/exit grid in-sample only. Pick a robust plateau, not the single best cell, then freeze
+    it for out-of-sample.
+  - Show how much of the profit comes from the top 20 trades (outlier dependence).
+  - Run the frozen rules on NQ 2021-2026 as a second-instrument check.
+data_requirements:
+- ES 1-min OHLCV 2013-2026 (ETH+RTH, UTC to ET conversion)
+- NQ 1-min 2021-2026
+- ES ticks 2021-2023 to validate the volume profile
+- Exchange holiday/half-day calendar
+data_available: 'yes'
+expectations:
+- >-
+  If the hypothesis holds, the post-breakout return profile rises steadily over 30-120 min and beats the
+  always-long baseline.
+- >-
+  Tight stops (≤0.1 ATR) should cut the average trade sharply compared with wider stops or a time exit,
+  which is the 'signal preservation' idea in the title.
+- Plan on about half of whatever the paper reports, or less after costs (McLean & Pontiff).
+what_would_kill_it: >-
+  The master signal fails to beat always-long, or gross edge is under about 2× round-trip costs, or the
+  out-of-sample sign flips (especially after 2022, when dealers have been long gamma on 0DTE). Crowding
+  of widely watched volume-profile levels would also kill it.
+variants:
+- Long-only
+- Short-only
+- Gap-open-outside-value (no inside-value touch required)
+- ETH session breakout of the prior RTH value area
+- Add a VWAP-slope agreement filter
+related_strategies:
+- orb_long_only
+- noise_area_momentum_es
+- vwap_trend
+- overnight_bias_orb
+- gamma_flip_cross
+notes:
+- >-
+  The paper was not read. This spec is our own framing, built from the title, and stays at 'idea' until
+  the Reader step succeeds.
+- >-
+  This is a new event (a breakout of the prior-day volume-profile level). None of our existing ORB, noise-area
+  or VWAP strategies uses the prior-day value area.
+review:
+  scores:
+    why_strength: 2
+    persistence: 2
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - >-
+    The source paper was never read. The 'finding' is a guess from the title, so we have no evidence yet
+    that there is any effect. Under §4 of the playbook, an unverified pattern without a forced-flow WHY
+    is a curiosity, not an edge.
+  - >-
+    The WHY is honestly labelled weak, but it is a list of generic mechanisms (stops, momentum chasing,
+    orders worked over the session). It never names a participant who is forced to trade at VAH/VAL. Value-area
+    levels are retail Market Profile tools, not institutional mandates or execution mechanics like VWAP
+    algos. That makes persistence doubtful and crowding likely.
+  - >-
+    The process design is strong. It runs a Phase 1 fixed-hold master signal first, compares against an
+    always-long baseline, takes only the first event per day, reports pre- and post-2022 results, checks
+    cost hurdles and outlier dependence, and runs NQ as a second instrument. It frames our own test rather
+    than copying the paper, which it couldn't do anyway.
+  - >-
+    The test can be run on our data: ES 1-min from 2013-2026, NQ from 2021, and ES ticks from 2021-2023
+    to check the volume-profile approximation.
+  - >-
+    The search space is too big for a weak-WHY idea. The parameters give 3 value-area % × 5 hold times
+    × 3 start times × 2 inside-first settings in Phase 1 alone, then 6 stop settings × 4 target settings
+    in Phase 2, plus 5 variants. That is a data-mining risk even with in-sample-only tuning.
+  - >-
+    The baseline is mis-specified for shorts. Comparing short breakouts with 'always long' flatters or
+    penalises them in a drifting market, so each side needs a direction-matched baseline.
+  - >-
+    One rule is ambiguous. 'First breakout per side per day' conflicts with 'if a long and a short trigger
+    on the same day, take only the first'. It needs to be clear whether a day can have at most one trade
+    or one per side.
+  required_changes:
+  - >-
+    Re-run the Reader step on the PDF, or record explicitly that we are going ahead with our own hypothesis
+    and drop any claim tied to the paper. Either way, write down the definitions used (volume vs TPO profile,
+    % used, RTH vs ETH) as our own choices.
+  - >-
+    Strengthen the WHY or state plainly that it is a falsification test with a fixed, small budget. Name
+    who is forced to act at VAH/VAL (for example, resting stop clusters, or responsive sellers who must
+    cover), and state a testable consequence. One example: the effect should be stronger on days with
+    a real catalyst or on high relative volume at the break.
+  - >-
+    Pre-register Phase 1 before any tuning: VA 70%, entry window from 09:45, inside-value touch required,
+    one trade per day. Pick H only from the in-sample return profile (5/15/30/60/120 min/close). Drop
+    value_area_pct and entry_window_start from the tuning grid unless Phase 1 passes.
+  - >-
+    Use direction-matched baselines. Long signals are compared with always-long and short signals with
+    always-short, over the same H-minute slices and time windows. Also add a random-time entry baseline
+    matched by time of day.
+  - 'Resolve the trade-count ambiguity: state whether a day can have at most one trade or one per side.'
+  - >-
+    Cut Phase 2 to a small pre-declared grid: a stop at 0.2 ATR, a stop at 0.5 ATR, the inside-value stop
+    and a pure time exit, with targets of none or 2R only. Require a plateau across neighbouring cells.
+  - >-
+    Before any backtest, compare the uniform-spread 1-min volume profile with the tick-built profile for
+    2021-2023 (VAH/VAL difference in ticks). If the median difference is above about 2 ticks, build the
+    profile from ticks or use a TPO profile.
+  - >-
+    Declare the Phase 1 pass criteria up front: gross points per trade ≥ 2× costs, net t ≥ 2, and the
+    same sign in both the pre-2022 and post-2022 halves. If any of these fails, park the idea with no
+    rescue filters.
+  copies_the_paper: false

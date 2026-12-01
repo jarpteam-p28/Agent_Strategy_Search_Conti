@@ -1,0 +1,243 @@
+id: atr_state_tail_overlay_es
+name: >-
+  Multiscale ATR State Overlay: forecast extreme intraday moves, then filter/size existing ES/NQ intraday
+  strategies (falsification test)
+status: idea
+source:
+  kind: paper
+  ref: papers/summaries/atr_as_state_not_signal_multiscale_forecasting_of_extreme_in.md
+  papers:
+  - title: 'ATR as State, Not Signal: Multiscale Forecasting of Extreme Intraday Risk in Equity Index
+      Futures'
+    authors:
+    - José Enrique Delgado
+    year: 2026
+    venue: SSRN
+    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7558660
+    note: 'NOT READ: SSRN fetch failed. Only the title was used. All rules here are our own hypothesis.'
+  - title: Volatility-Managed Portfolios
+    authors:
+    - Alan Moreira
+    - Tyler Muir
+    year: 2017
+    venue: Journal of Finance
+    note: Playbook backing for sizing by volatility state.
+  - title: The Impact of Volatility Targeting
+    authors:
+    - Campbell Harvey
+    - et al.
+    year: 2018
+    venue: Journal of Portfolio Management
+    note: Playbook backing for vol targeting.
+finding: >-
+  UNVERIFIED, inferred from the title only. Multiscale ATR (short vs long lookbacks) works as a volatility-regime
+  state that may forecast the chance of extreme intraday moves in equity index futures. It is not a directional
+  entry signal. No sample, numbers or period are known.
+why: >-
+  Volatility clusters, which is a long-standing stylized fact: high-range states are followed by more
+  large moves. Our inference, not the paper's: volatility-targeting and risk-managed funds cut positions
+  when volatility rises, and short-gamma dealers re-hedge in the direction of moves, so expanding volatility
+  feeds on itself. This is a risk-forecasting WHY, not a forced-directional-flow WHY. It can only improve
+  how existing edges are sized or filtered. It cannot create alpha. The test is whether ATR state adds
+  anything beyond plain time-of-day volatility seasonality and a HAR realized-vol forecast.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min (ATR computed on 5-min and daily aggregates)
+  session: RTH 09:30-16:00 America/New_York for the overlay; ETH used only to build daily ATR
+  universe: null
+direction: long_short
+entry:
+  long: null
+  short: null
+  filters:
+  - >-
+    Step 1, the forecast test (no trades): at each 5-min bar t in RTH compute state S1 = ATR(12 five-min
+    bars) / ATR(78 five-min bars), and S2 = today's high-low range so far / 15-session average daily ATR
+    scaled to the same time of day. Target = |return over the next 30 min| > k × the same-slot 15-session
+    average absolute 30-min return. Compare hit rate and log-loss by S1/S2 decile against two baselines:
+    (a) the slot-seasonal baseline alone, and (b) a HAR-RV forecast.
+  - >-
+    Step 2, the overlay (only if Step 1 beats the baselines in-sample): apply to host strategies orb_long_only,
+    vault_break, drift_vwap_pullback, vwap_pullback_adx and noise_area_momentum_es. Variant A, guard rail:
+    no new host entries when the state is in the top in-sample decile. Variant B, sizing: contracts =
+    base × min(1, target_tail_prob / forecast_tail_prob). Variant C: trade the host only in the state
+    buckets where its in-sample expectancy is positive (highest overfit risk; report it separately).
+  - >-
+    Warm-up: no signal until 15 full sessions plus 78 five-min bars of history exist, so filters are never
+    silently off.
+exit:
+  stop_loss: >-
+    Host strategy's own stop. Optional variant: scale stop distance by the current S1 state (stop = host
+    stop × clamp(S1, 0.75, 1.5)).
+  take_profit: Host strategy's own target.
+  time_exit: Host strategy's own time exit. The forecast test uses a fixed 30-min horizon (also 15 and
+    60).
+  other:
+  - The overlay never adds trades. It can only remove trades or resize them.
+  - Flat before the close, as in the hosts.
+position_sizing:
+  development: >-
+    Host strategies at a fixed 1 contract. The overlay is evaluated only as skip/keep (Variant A) or a
+    fractional size multiplier reported in contract-equivalents (Variant B).
+  live: >-
+    Vol-target: fixed dollar risk per trade ÷ forecast volatility, where the forecast comes from the multiscale
+    ATR state if it beats HAR, and from 15-session ATR otherwise.
+parameters:
+- name: short_atr_bars_5min
+  default: 12
+  source: assumption
+  test_range: 6, 12, 24
+- name: long_atr_bars_5min
+  default: 78
+  source: assumption
+  test_range: 78, 156, 390
+- name: daily_atr_sessions
+  default: 15
+  source: transcript 03 (15-session ATR)
+  test_range: 10, 15, 20
+- name: extreme_move_multiple_k
+  default: 2.0
+  source: assumption
+  test_range: 1.5, 2.0, 3.0
+- name: forecast_horizon_min
+  default: 30
+  source: assumption
+  test_range: 15, 30, 60
+- name: guard_rail_percentile
+  default: 90
+  source: assumption
+  test_range: 80, 90, 95
+open_questions:
+- >-
+  The paper is unread. What are its ATR windows, its definition of 'extreme' risk, its horizon, its model
+  (logit? quantile?) and its results? Re-run the reader step before coding.
+- >-
+  Does ATR state add anything over the same-slot seasonal volatility and HAR-RV? If not, the strategy
+  is rejected.
+- >-
+  Does a high state predict extreme moves symmetrically, or mostly down moves? That would affect long-only
+  hosts differently.
+- >-
+  Is any host improvement just fewer trades in high-cost or high-vol periods? Compare against random removal
+  of the same share of trades.
+- Should we use ETH bars for the short ATR at the open, given the overnight gap?
+- >-
+  Results may differ before and after 2022 (0DTE regime). NQ only has 2021+, so most evidence will come
+  from ES.
+- Do the stops of hosts that already use ATR (vault_break) double-count the state?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  kill_switch: >-
+    Stop the overlay if the host+overlay live drawdown exceeds the 95th-percentile simulated drawdown
+    for that number of trades, or if the host+overlay underperforms the unfiltered host over a rolling
+    100 trades by more than the 95th-percentile bootstrap gap.
+  extra_checks:
+  - Forecast skill vs slot-seasonal and HAR baselines (log-loss, AUC), out-of-sample.
+  - >-
+    Random-removal placebo: drop the same fraction of host trades at random 1,000 times. The overlay must
+    beat the 95th percentile on Sharpe and max drawdown.
+  - Pre/post 2022 split, and first hour vs the rest of the day.
+  - ES vs NQ consistency over the overlapping 2021-2026 period.
+  - Report gross vs net with ~$13 per NQ round turn and ES equivalent costs.
+data_requirements:
+- ES 1-min 2013-2026 (available)
+- NQ 1-min 2021-2026 (available)
+- Trade lists from host strategies
+data_available: 'yes'
+expectations:
+- >-
+  Hypothesis: the top S1/S2 decile has a materially higher probability of a >k× move than the seasonal
+  baseline, out-of-sample.
+- >-
+  Hypothesis: the guard rail lowers host max drawdown and the Monte Carlo 95th-percentile drawdown more
+  than random removal does, with a similar or better Sharpe.
+- No standalone directional alpha is expected from the state.
+what_would_kill_it: >-
+  ATR state adds no forecasting skill beyond time-of-day seasonality and HAR-RV. Or the host improvements
+  vanish out-of-sample or do not beat random trade removal.
+notes:
+- >-
+  The paper was not read. The status stays 'idea' until the full text confirms or replaces the definitions.
+- >-
+  Related to liquidity_stress_overlay_es and trend_risk_timing_overlay_es, which are daily overlays. This
+  one is intraday and multiscale, and filters each host separately.
+related_strategies:
+- liquidity_stress_overlay_es
+- trend_risk_timing_overlay_es
+- orb_long_only
+- vault_break
+- drift_vwap_pullback
+- vwap_pullback_adx
+- noise_area_momentum_es
+variants:
+- 'A: top-decile guard rail'
+- 'B: tail-probability sizing'
+- 'C: host-specific state bucket filter (overfit-prone)'
+- Stop width scaled by state
+review:
+  scores:
+    why_strength: 3
+    persistence: 4
+    simplicity: 2
+    testability: 4
+    overfit_resistance: 2
+  verdict: refine
+  reasons:
+  - >-
+    The WHY (volatility clustering amplified by vol-targeting de-risking and short-gamma dealer hedging)
+    is real and persistent. But it is a risk-forecasting WHY, not a forced directional flow. The spec
+    says honestly that it can only resize or filter host trades.
+  - >-
+    The source paper was never read, so nothing here copies it. The rules are our own hypothesis, and
+    the paper's attribution adds no evidence.
+  - >-
+    The falsification design is strong: time-of-day and HAR baselines, a random-removal placebo, a pre/post
+    2022 split, ES/NQ consistency and gross vs net reporting.
+  - >-
+    Too many choices for a filter idea: 6 parameters x 3 values, 3 variants plus stop scaling, 5 hosts,
+    3 horizons and 2 instruments. That is a large multiple-testing risk. Variant C fits buckets to each
+    host's in-sample P&L, which is data-mining by construction.
+  - >-
+    Beating the time-of-day baseline is close to guaranteed. The meaningful bars are HAR-RV for the forecast
+    and the playbook's default 15-session-ATR vol targeting for sizing, and the spec does not use them
+    as the deciding tests.
+  - >-
+    Momentum and breakout hosts (ORB, noise_area_momentum) may earn most of their money in high-range
+    states, so a top-decile guard rail could remove their best trades. The spec does not predict which
+    hosts it should help.
+  - >-
+    Data is fully available (ES 2013-2026, NQ 2021+), so it is testable once the definitions are tightened.
+  required_changes:
+  - >-
+    Freeze one primary specification before running Step 1: S1 = ATR(12)/ATR(78) on 5-min bars, k = 2,
+    30-min horizon, 90th-percentile guard rail. Allow at most one robustness sweep of neighbouring values,
+    report all of them, and do not pick the best.
+  - >-
+    Drop Variant C entirely (host-specific state buckets chosen on in-sample expectancy). Also drop the
+    stop-width scaling variant until Variants A and B have passed.
+  - >-
+    Make HAR-RV the gating baseline. Step 1 passes only if S1/S2 improves out-of-sample log-loss or AUC
+    over HAR (plus time-of-day), not just over time-of-day. Fully specify HAR: daily, weekly and monthly
+    RV components from 5-min returns, a refit schedule, and in-sample-only estimation.
+  - >-
+    Define the probability model used for log-loss (for example, a logistic regression of the tail event
+    on time-of-day baseline + HAR + S1 + S2, fitted in-sample only).
+  - >-
+    Define S2 precisely: today's RTH range so far divided by (15-session ATR x the in-sample average fraction
+    of the daily range completed by that 5-min slot). State whether the overnight gap or ETH range is
+    included at the open.
+  - >-
+    For Variant B, the benchmark is plain vol-target sizing on 15-session ATR (the playbook default).
+    The overlay must beat that, not just fixed 1-contract sizing.
+  - >-
+    Before running, write down for each host whether the guard rail is expected to help or hurt, given
+    that momentum and ORB hosts may depend on high-volatility days. Report host results against those
+    predictions.
+  - >-
+    Treat the paper as unread: either re-run the reader step or remove the attribution and record this
+    as our own volatility-clustering hypothesis. Keep status 'idea' until Step 1 passes.
+  copies_the_paper: false

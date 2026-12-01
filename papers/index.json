@@ -473,13 +473,46 @@
     "year": 2026,
     "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7558660",
     "origin": "manual",
-    "status": "failed",
-    "attempts": 1,
+    "status": "summarized",
+    "attempts": 2,
     "priority": 1,
     "where_to_get_it": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7558660",
     "testable_on_our_data": "yes",
     "error": "Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChLfbgN7xtTKw2Jgb2zg5'}",
-    "updated": "2026-11-23"
+    "updated": "2026-12-01",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/atr_as_state_not_signal_multiscale_forecasting_of_extreme_in.md",
+    "strategies": [
+      "atr_state_tail_overlay_es"
+    ],
+    "skipped_reason": null
+  },
+  "bad_news_travels_slowly_size_analyst_coverage_and_the_profit": {
+    "title": "Bad News Travels Slowly: Size, Analyst Coverage, and the Profitability of Momentum Strategies",
+    "authors": [
+      "Harrison Hong",
+      "Terence Lim",
+      "Jeremy C. Stein"
+    ],
+    "year": 2000,
+    "venue": "Journal of Finance 55(1), 265-295 (NBER WP 6553, 1998)",
+    "url": "https://www.nber.org/papers/w6553",
+    "pdf_url": "https://web.mit.edu/jcstein/www/badnews.pdf",
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "US single stocks (NYSE/AMEX/Nasdaq)"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free PDF at https://web.mit.edu/jcstein/www/badnews.pdf (Stein's MIT site), also on Harvard's Stein publications page. The SSRN abstract page (abstract_id=226286) and NBER w6553 page are alternatives. Final JF version: doi 10.1111/0022-1082.00206.",
+    "what_it_should_contain": "Momentum portfolio returns (1980-1996 sample) double-sorted on firm size and residual analyst coverage, with separate winner and loser legs. It should show that profits fall as size rises, that they are higher at low coverage, and that the coverage effect is stronger for past losers. Needs CRSP returns plus I/B/E/S analyst-count data, which we lack.",
+    "why_promising": "FINDING: momentum is stronger in small stocks and, holding size fixed, in low-analyst-coverage stocks. The effect is largest among losers. WHY (slow information diffusion): fewer analysts means news spreads slowly, and management pushes good news out fast while bad news leaks gradually. This is the same logic as the PEAD small/mid-cap idea in the playbook, applied to price momentum. Kill risk: coverage proliferation, cheaper information (news APIs, alt data) and more quant capital. Decay: published 2000, so test the size/coverage gradient out of sample, and in Europe where coverage is thinner.",
+    "note": "Supplies the structural WHY for 'works in small/mid caps and Europe, not in mega caps'. Pair it with the already-known Momentum Strategies (Chan et al.).",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
   },
   "beat_the_market_an_effective_intraday_momentum_strategy_for": {
     "title": "Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)",
@@ -561,6 +594,23 @@
     "updated": "2026-11-17",
     "read_by": "claude_manual_7_2026-11-17",
     "skipped_reason": "Cross-asset factor; no single-instrument ES/NQ test.",
+    "attempts": 0
+  },
+  "boundaries_of_time_series_momentum": {
+    "title": "Boundaries of Time Series Momentum",
+    "authors": [
+      "Matti Suominen",
+      "Erik Hjalmarsson"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (Jun 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6867878",
+    "pdf_url": null,
+    "topic": "Time-series momentum in equity index / trend following",
+    "note": "Not in known list (Nonlinear Time Series Momentum and Zakamulin are). Helps define when a trend filter on ES/NQ should be switched off.",
+    "why_promising": "Finding: equity-market time-series momentum works in mid-valuation regimes but breaks down near historical valuation extremes (CAPE, dividend yield, yield-curve slope), where the market direction often turns. Adding reversal controls at extremes raises predictive R² materially. WHY: valuation-driven mean reversion dominates trend at extremes, so the edge is conditional rather than universal. Candidate rule: run a simple trend filter on ES/NQ (long-only, vol-targeted) and cut or flip exposure when CAPE or similar sits at a 10-20 year extreme. Test in-sample only, and check 2022.",
+    "origin": "scout",
+    "status": "queued",
     "attempts": 0
   },
   "buying_duration_index_rebalancing_and_price_pressure_in_gove": {
@@ -901,6 +951,31 @@
     "skipped_reason": "Stock-level; supports the price-pressure logic behind month-end/LETF index-futures specs.",
     "attempts": 0
   },
+  "do_brokerage_analysts_recommendations_have_investment_value": {
+    "title": "Do Brokerage Analysts' Recommendations Have Investment Value?",
+    "authors": [
+      "Kent L. Womack"
+    ],
+    "year": 1996,
+    "venue": "Journal of Finance 51(1), 137-167",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7294",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 2,
+    "instruments": [
+      "US single stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "SSRN abstract page https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7294, click 'Download This Paper' (free with SSRN login; the working-paper version is also at abstract_id=5639). Final version: doi 10.1111/j.1540-6261.1996.tb05205.x (Wiley, paywalled).",
+    "what_it_should_contain": "Event-study tables of price reactions around new buy and sell recommendations from 14 US brokerages (1989-1991). They should show the 3-day initial reaction and post-recommendation drift, with +2.4% over about one month for buys and -9.1% over about six months for sells. Needs broker recommendation histories with dates (I/B/E/S), which we lack.",
+    "why_promising": "FINDING: the initial price reaction to a recommendation is large but incomplete, and the drift is asymmetric. Buys drift modestly and briefly, while sells drift much more and for longer. WHY (slow information diffusion plus constraints on trading): sell calls are rarer, and investors face short-sale constraints and slow attention to negative information. This is a rules-ready event-study template for downgrades. Kill risk: Reg FD, the Global Settlement, instant algorithmic parsing of rating changes, and easier shorting. Decay: published 1996 and heavily exploited, so expect a much smaller or zero edge today. Use it as the baseline for tests on modern data.",
+    "note": "Fills the analyst recommendation drift focus area. It is not the same as the known 'Analyzing the Analysts' or 'Can Investors Profit from the Prophets'. A natural bridge to the known analyst-revision papers.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "do_leveraged_etfs_really_amplify_late_day_returns_and_volati": {
     "title": "Do Leveraged ETFs Really Amplify Late-Day Returns and Volatility?",
     "authors": [
@@ -1126,6 +1201,49 @@
       "nq_extreme_overnight_drop_rebound"
     ]
   },
+  "driven_to_distraction_extraneous_events_and_underreaction_to": {
+    "title": "Driven to Distraction: Extraneous Events and Underreaction to Earnings News",
+    "authors": [
+      "David Hirshleifer",
+      "Sonya S. Lim",
+      "Siew Hong Teoh"
+    ],
+    "year": 2009,
+    "venue": "Journal of Finance 64(5), 2289-2325",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=980958",
+    "pdf_url": "https://mpra.ub.uni-muenchen.de/3110/1/MPRA_paper_3110.pdf",
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "US single stocks (NYSE/AMEX/Nasdaq)"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free PDF of the working paper at MPRA (https://mpra.ub.uni-muenchen.de/3110/, click 'Download'). SSRN abstract page (abstract_id=980958) also has 'Download This Paper'. A UCI author-site PDF of the final JF version also exists. Final JF version: doi 10.1111/j.1540-6261.2009.01501.x (paywalled).",
+    "what_it_should_contain": "Earnings-surprise decile portfolios split by the number of same-day earnings announcements by other firms. It should show immediate price and volume reaction, then post-announcement drift, and a PEAD long-short strategy with alphas by news-load group. Needs single-stock prices, earnings dates and SUE (or analyst consensus), none of which we hold.",
+    "why_promising": "FINDING: when many other firms announce on the same day, the firm's immediate reaction is weaker and the post-earnings drift is stronger. A PEAD strategy is unprofitable on days with little competing news. WHY (slow information diffusion, attention variant): investors have limited attention, so a crowded announcement day means slower digestion and a larger drift. The paper gives a simple filter (count same-day announcers) that sharpens the PEAD entry rule. Kill risk: better automated news processing, or heavy algorithmic reading of earnings releases, would shrink the attention gap. Decay: published 2009, so check pre- and post-2010 and large vs small caps.",
+    "note": "Sharpens the PEAD focus area with a testable conditioning variable. It is not on the known list. Related known papers: Investor Inattention and Friday Earnings Announcements, Rest in Peace PEAD.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
+  "duration_driven_returns_and_institutional_constraints": {
+    "title": "Duration-Driven Returns and Institutional Constraints",
+    "authors": [
+      "Song Xiao"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (Nov 23, 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7745098",
+    "pdf_url": null,
+    "topic": "Pre-FOMC returns / institutional price pressure",
+    "note": "Not in known list. Brand new (7 days old); full text not read, abstract only.",
+    "why_promising": "Finding: equity-duration-driven returns are large in the week before scheduled FOMC announcements, rise with monetary-policy uncertainty and reverse on announcement day. They account for over half of the pre-FOMC risk-adjusted returns of major equity anomalies. WHY: temporary price pressure from institutions facing leverage and tracking-error constraints (a mandate and constraint WHY). The paper is explicit about what would break the edge: looser constraints or lower policy uncertainty. Testable as a pre-FOMC week long/short on growth vs value, or on NQ vs ES (long-duration vs short-duration equity), with an announcement-day reversal exit.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
+  },
   "dynamics_of_leveraged_and_inverse_exchange_traded_funds": {
     "title": "Dynamics of Leveraged and Inverse Exchange-Traded Funds",
     "authors": [
@@ -1203,6 +1321,24 @@
     "updated": "2026-11-10",
     "read_by": "claude_manual_5_2026-11-10",
     "skipped_reason": "Stock-level; no ES/NQ test."
+  },
+  "end_of_day_reversal": {
+    "title": "End-of-Day Reversal",
+    "authors": [
+      "Guido Baltussen",
+      "Zhi Da",
+      "Amar Soebhag"
+    ],
+    "year": 2024,
+    "venue": "SSRN (FEB-RN 77/2025; rev. May 2025)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5039009",
+    "pdf_url": null,
+    "topic": "Last half-hour cross-sectional reversal in single stocks",
+    "note": "Not in known list (Hedging Demand and Market Intraday Momentum is, but this is a different, cross-sectional effect). Out-of-sample check: arXiv 2611.09286 (Vidovich & Zerjal, Nov 2026) finds ~1.7 bps/day from 2020 on, indistinguishable from zero in 2020-22 and driven by 2023, so decay risk is high.",
+    "why_promising": "Finding: in the last 30 minutes, the day's intraday losers beat the winners by about 3.8 bps/day (1993-2019), separate from market-level intraday momentum. WHY: the authors cite attention-driven retail buying of losers and short sellers cutting risk before the close. These are execution and behavioural flows, and they are not explained by gamma or liquidity effects. Edge is small per day, so the cost hurdle matters. Candidate test: use it as a close-timing or entry-timing filter for the long side rather than a standalone strategy.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
   },
   "equilibrium_effects_of_intraday_order_splitting_benchmarks": {
     "title": "Equilibrium effects of intraday order-splitting benchmarks",
@@ -1355,6 +1491,30 @@
     "read_by": "claude_manual_4_2026-11-01",
     "skipped_reason": "Stock-level; together with Martineau (2021) it argues to retire the PEAD stock specs."
   },
+  "from_pinning_to_amplification_evidence_of_a_regime_shift_in": {
+    "title": "From Pinning to Amplification: Evidence of a Regime Shift in S&P 500 Options Expiration Dynamics, 2016-2025",
+    "authors": [],
+    "year": 2026,
+    "venue": "SSRN working paper (DOI 10.2139/ssrn.6564078)",
+    "url": "https://doi.org/10.2139/ssrn.6564078",
+    "pdf_url": null,
+    "access": "unknown",
+    "priority": 1,
+    "instruments": [
+      "ES",
+      "S&P 500 options (SPY)"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Go to https://ssrn.com/abstract=6564078 (it resolves from the DOI 10.2139/ssrn.6564078) and click 'Download This Paper' (SSRN usually asks for a free login). A ResearchGate copy also exists under the same title. I did not confirm the SSRN page loads or that the download is free.",
+    "what_it_should_contain": "A 2016-2025 sample of 2,294 trading days. It matches about 1.6M near-expiry SPY option records to E-mini S&P futures at 1-minute resolution. It runs five pinning tests and reports no pinning in the modern sample. Its one significant result is that days with the highest ATM open interest had about 16% wider daily ranges than the lowest-OI days. Data needed: ES 1-min (we have it) plus option open-interest or strike data (we do NOT have it).",
+    "why_promising": "Finding: S&P expiration-day behaviour has moved from 'pinning' to 'amplification'. WHY (dealer hedging constraint): dealers who are short gamma must hedge in the direction of the move, and short-dated option growth has changed dealer positioning. The paper builds on Barbon & Buraschi and sits next to the Adams et al. 0DTE papers on our 'already known' list, which find dealers net long gamma and a dampening effect. The two give opposite signs, so this is a direct test of the 0DTE-regime caveat in our notes. What would kill the edge: dealers returning to net long gamma on expiry days, or open-interest data no longer being a usable proxy. Testable part on ES alone: compare ES range and intraday momentum on monthly and quarterly expiry days against ordinary days, split pre and post 2022. This is a single recent SSRN working paper with no peer review that I could see, so replicate it before trusting it.",
+    "note": "Found via search; the abstract was seen on ResearchGate. Authors not shown in the result snippet, so left blank.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "front_running_index_funds_the_price_impact_of_index_reconsti": {
     "title": "Front-Running Index Funds / The Price Impact of Index Reconstitution (Russell rebalancing)",
     "authors": [
@@ -1442,6 +1602,24 @@
     "updated": "2026-11-01",
     "read_by": "claude_manual_2026-11-01",
     "skipped_reason": "Covered by noise_area_last_half_hour_es (this paper is its WHY; its signal is baseline B2)."
+  },
+  "heterogeneity_in_overnight_versus_intraday_stock_return_beha": {
+    "title": "Heterogeneity in Overnight-versus-Intraday Stock-Return Behavior with Asymmetric Information and 52-week Price Anchoring",
+    "authors": [
+      "Chen Chen",
+      "Chris T. Stivers",
+      "Licheng Sun"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (Sep 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7443340",
+    "pdf_url": null,
+    "topic": "Overnight vs intraday returns in single stocks",
+    "note": "Not in known list (it builds on the known overnight-intraday reversal and tug-of-war literature). Abstract only was read.",
+    "why_promising": "Finding: the overnight-intraday anomaly varies across stocks. High information-asymmetry stocks show stronger overnight momentum and stronger intraday cross-reversal, earn higher overnight and lower intraday returns, and stocks near their 52-week high show weaker intraday momentum. WHY: information arriving while the market is closed is incorporated differently depending on information asymmetry and price anchoring. This gives a cross-sectional filter for choosing which stocks to hold overnight or trade the open. Candidate test: long overnight / flat intraday on high-asymmetry names with a vol-target, and check costs and the fade after publication.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
   },
   "high_frequency_market_making_to_large_institutional_trades": {
     "title": "High-frequency market making to large institutional trades",
@@ -1664,6 +1842,25 @@
     "updated": "2026-11-16",
     "read_by": "claude_manual_6_2026-11-16",
     "skipped_reason": "No strategy. Supports our use of range-based volatility (AvgRange) and regime splits. Sample is entirely in our protected 2024+ period — do NOT use it to choose parameters."
+  },
+  "intraday_momentum_and_return_predictability_evidence_from_th": {
+    "title": "Intraday Momentum and Return Predictability: Evidence from the Crude Oil Market",
+    "authors": [
+      "Zhuzhu Wen",
+      "Xu Gong",
+      "Diandian Ma",
+      "Yahua Xu"
+    ],
+    "year": 2020,
+    "venue": "SSRN working paper (Mar 2020)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3553682",
+    "pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3553682_code2537556.pdf?abstractid=3553682&mirid=1",
+    "topic": "Commodity futures intraday momentum (crude oil)",
+    "note": "Not in known list. Companion paper: Indriawan, Lien, Wen & Xu, 'Intraday Return Predictability in the Crude Oil Market: The Role of EIA Inventory Announcements' (SSRN 3822093, per the PDF link; abstract page not seen). It finds EIA-day third half-hour returns predict the last half-hour.",
+    "why_promising": "Finding: in crude oil (USO, 2006-2018) only the first half-hour return positively predicts the last half-hour, and the overnight part carries most of the information. WHY: the authors cite infrequent portfolio rebalancing and late-informed investors. The paper also finds that oil's volume pattern is distinct because of the scheduled inventory releases. Gives us a CL angle on the same WHY we use for ES/NQ. Publication was 2020 and the sample ends 2018, so decay is likely. Test on CL with and without EIA-day splits, and pre/post 2022.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
   },
   "intraday_momentum_the_first_half_hour_return_predicts_the_la": {
     "title": "Intraday Momentum: The First Half-Hour Return Predicts the Last Half-Hour Return",
@@ -2184,6 +2381,32 @@
     ],
     "skipped_reason": null
   },
+  "market_predictability_before_the_closing_bell_rings": {
+    "title": "Market Predictability Before the Closing Bell Rings",
+    "authors": [],
+    "year": 2024,
+    "venue": "Risks (MDPI), vol. 12(11), 180",
+    "url": "https://doi.org/10.3390/risks12110180",
+    "pdf_url": null,
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "S&P 500 ETF (SPY)",
+      "Nasdaq-100 ETF (QQQ)",
+      "ES",
+      "NQ"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Open https://doi.org/10.3390/risks12110180 (MDPI open-access journal) and click 'PDF' / 'Download PDF' on the article page. It is free. Authors were not visible in the snippet.",
+    "what_it_should_contain": "Predictability regressions for the last 30 minutes of the US session, on S&P 500 and Nasdaq-100 trackers. Predictors: overnight return, the previous day's last-30-min return, and first-30-min, second-to-last-30-min and lunchtime returns. It uses rolling-window re-estimation (current year plus two prior years) and day-of-week effects. It reports that first-30-min predictability weakens over the years and overnight predictability is stronger. It also reports a significant positive 'Friday' effect for the last 30 minutes and some lunchtime links.",
+    "why_promising": "This is the closest thing on the list to a 'first half-hour / lunch / close' map for both the S&P and the Nasdaq-100, and it updates the original Gao et al. result with rolling out-of-sample evidence. WHY (execution and hedging flow at the close): leveraged-ETF and option-dealer rebalancing, plus institutional close-oriented execution, push in a predictable direction late in the day. The paper shows that the early-session signal is decaying, which is what to expect from decay risk. What would kill the edge: crowding of close-of-day flow or a change in closing-auction rules. Testable on ES and NQ 1-min bars (RTH, 2013/2021 onwards): rebuild r1, r12, r13 and overnight, run rolling regressions, and check the Friday and lunch effects pre and post 2022. Gross effect size versus the roughly 2-point round-trip friction from the Mesfin falsification study is the number to watch.",
+    "note": "Complements the 'Intraday Momentum' and 'Hedging Demand' papers already known; adds the rolling-window decay and the Friday and lunch findings.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "market_return_around_the_clock_a_puzzle": {
     "title": "Market Return Around the Clock: A Puzzle",
     "authors": [
@@ -2285,6 +2508,58 @@
     "updated": "2026-11-10",
     "read_by": "claude_manual_5_2026-11-10",
     "skipped_reason": "Stock-level; slow reversal, not tradable on ES/NQ."
+  },
+  "momentum_crashes": {
+    "title": "Momentum Crashes",
+    "authors": [
+      "Kent Daniel",
+      "Tobias J. Moskowitz"
+    ],
+    "year": 2016,
+    "venue": "Journal of Financial Economics 122(2) (NBER WP 20439; SSRN 2371227)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2371227",
+    "pdf_url": "https://www.nber.org/system/files/working_papers/w20439/w20439.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "US equity momentum portfolios (also UK, Europe, Japan, other asset classes)"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free PDF from NBER: https://www.nber.org/system/files/working_papers/w20439/w20439.pdf. SSRN versions have 'Download This Paper' (e.g. abstract_id=2371227, 2490306, 2632705). Kent Daniel's website also hosts it.",
+    "what_it_should_contain": "Decile momentum portfolio returns from 1927 onward, the worst momentum crash months (1932, 2009), the 'panic state' definition (after market declines, when volatility is high), and a dynamic momentum strategy scaled by forecasts of mean and variance. Also international and cross-asset replication. Needs stock-level returns, which we lack. Market-state regimes could be partly checked on ES, but the paper itself is not testable on ES alone.",
+    "why_promising": "FINDING: momentum has a high Sharpe ratio but crashes in 'panic' states, after market declines when volatility is high and the market rebounds. A dynamic strategy roughly doubles the Sharpe ratio. WHY (risk premium and forced trading): past losers carry option-like payoffs, and their price spikes in a rebound, which hurts shorts. The paper gives clear regime rules and links directly to the playbook's volatility-targeting and 'don't trade a strategy in drawdown' ideas. Kill risk: momentum crowding and ETF-driven flows altering the rebound dynamics. Decay: momentum is well known and the premium has weakened post-publication in some samples; the crash-risk structure is more durable than the premium.",
+    "note": "Background and risk-management reading for the cross-sectional momentum focus area. It is the regime-conditioning layer for any stock momentum rule. Not the same as the known 'Does Momentum Time Risk Rather Than Returns?' or 'Boundaries of Time Series Momentum'.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
+  "momentum_has_its_moments": {
+    "title": "Momentum Has Its Moments",
+    "authors": [
+      "Pedro Barroso",
+      "Pedro Santa-Clara"
+    ],
+    "year": 2015,
+    "venue": "Journal of Financial Economics 116(1), 111-120",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2041429",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 3,
+    "instruments": [
+      "US equity momentum (WML) portfolios"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "SSRN abstract page https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2041429, click 'Download This Paper' (free). Final version: doi 10.1016/j.jfineco.2014.11.010 (Elsevier, paywalled).",
+    "what_it_should_contain": "Monthly winner-minus-loser returns (1927-2011), realised-volatility forecasts of momentum risk (using about 6 months of daily returns), and a constant-volatility-scaled momentum strategy. It should show the crash reduction and the Sharpe ratio comparison. Needs Kenneth French WML factor data, which is free online but not in our NinjaTrader set.",
+    "why_promising": "FINDING: momentum risk varies strongly over time and is predictable, so scaling exposure by inverse realised variance nearly doubles the Sharpe ratio and virtually eliminates crashes. WHY (volatility clustering): volatility is persistent, so past realised risk is a good forecast of near-term risk. This is a stock-momentum counterpart to the playbook's volatility targeting (Moreira & Muir, Harvey et al.). Kill risk: volatility regimes that jump faster than the lookback window. Decay: widely cited, and the vol-managed gains have been debated post-2015.",
+    "note": "Lower priority and background reading. Its value is the sizing rule for any stock momentum or long-short stock strategy we build, and it complements the known vol-managed-portfolio papers.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
   },
   "momentum_strategies": {
     "title": "Momentum Strategies",
@@ -2987,6 +3262,22 @@
     "read_by": "claude_manual_6_2026-11-16",
     "skipped_reason": "Stock-level; same family as megacap_earnings_overnight_split_nq (parked)."
   },
+  "pre_fomc_uncertainty_accumulation_evidence_from_0dte_options": {
+    "title": "Pre-FOMC Uncertainty Accumulation: Evidence from 0DTE Options",
+    "authors": [
+      "Yuhan Song"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (Aug 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7412318",
+    "pdf_url": null,
+    "topic": "Macro announcement drift / 0DTE (index futures)",
+    "note": "Not in known list. Directly addresses why the pre-FOMC drift vanished, which our notes already flag as 'The Disappearing Pre-FOMC Announcement Drift'.",
+    "why_promising": "Finding: 0DTE SPX implied uncertainty rises steadily from 10:00 to the 14:00 ET release and collapses at the announcement. After Wednesday 0DTE expiries began, the documented pre-FOMC drift disappears. WHY: the drift was a risk premium for event uncertainty that could not be hedged or observed before, and 0DTE options now let participants hedge and price it. This supports conditioning scheduled-event drifts on uncertainty and pre/post-0DTE regimes, as in our method notes. Candidate tests: ES/NQ drift or a volatility-expansion trade into 14:00 conditioned on the implied-uncertainty accumulation. Needs 0DTE options data, which may be limited.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
+  },
   "predatory_trading": {
     "title": "Predatory Trading",
     "authors": [
@@ -3178,13 +3469,17 @@
     "year": 2026,
     "url": null,
     "origin": "manual",
-    "status": "failed",
-    "attempts": 1,
+    "status": "summarized",
+    "attempts": 2,
     "priority": 1,
     "where_to_get_it": "Companion to SSRN 7609644 (Chuk); search SSRN/academia.edu for the title.",
     "testable_on_our_data": "yes",
     "error": "Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChLfbgjwSoferdtK6ck5G'}",
-    "updated": "2026-11-23"
+    "updated": "2026-12-01",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/regime_dependent_opening_range_breakout_returns_in_nasdaq_10.md",
+    "strategies": [],
+    "skipped_reason": "Skipped for two reasons.\n\n1. **We have no finding and no WHY of our own.** The paper was not read. No URL was supplied and every fetch failed, so the summary is inferred from the title alone. We don't know the regime variable, the sample, the opening-range definition, the costs or any numbers. The WHY in the summary is the summarizer's guess, not the authors' explanation. Under the playbook (§3, §4), a finding we cannot state, with a WHY we cannot attribute, is not an edge. Writing rules now would mean making up the regime definition ourselves and then crediting it to a paper.\n\n2. **Our existing strategies already cover the idea we can infer: an opening range breakout (ORB) on NQ that only trades in certain regimes.**\n   - **Plain ORB:** orb_long_only, first_bar_direction_orb and orb_overnight_session.\n   - **ORB gated by where the open sits in the overnight range:** overnight_bias_orb.\n   - **ORB gated by a volatility-scaled noise band:** vault_break, noise_area_momentum_es and noise_area_overnight_es.\n   - **ATR volatility-state filter on existing ES/NQ intraday strategies:** atr_state_tail_overlay_es.\n   - **Overnight-gap reversal:** overnight_reversal_first_hour_es and nq_extreme_overnight_drop_rebound.\n   - **Required reporting:** the playbook already makes us report intraday momentum tests before and after 2022 and by signal strength (Rosa 2022; Adams et al. 2025). That is the regime split this title suggests.\n\n**What would change this.** Get the full text, ideally the pre-registration and the list of failed tests. If the paper defines a specific regime variable we don't already test (for example a dealer-gamma or 0DTE-volume regime, or a particular gap or volatility threshold) and shows it holds out of sample, re-run this step. The new rule should be a frozen regime gate on orb_long_only or overnight_bias_orb, not a new standalone ORB. Also use the paper's list of failed tests to remove variants from our own ORB testing."
   },
   "regression_discontinuity_and_the_price_effects_of_stock_mark": {
     "title": "Regression Discontinuity and the Price Effects of Stock Market Indexing",
@@ -3534,13 +3829,19 @@
     "year": 2026,
     "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6350238",
     "origin": "manual",
-    "status": "failed",
-    "attempts": 1,
+    "status": "summarized",
+    "attempts": 2,
     "priority": 1,
     "where_to_get_it": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6350238",
     "testable_on_our_data": "yes",
     "error": "Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChLfbhLu3K2Kn86uz8Zuv'}",
-    "updated": "2026-11-23"
+    "updated": "2026-12-01",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/stop_distance_exit_methodology_and_signal_preservation_in_in.md",
+    "strategies": [
+      "value_area_breakout_es"
+    ],
+    "skipped_reason": null
   },
   "structural_limits_of_ohlcv_based_intraday_signals_in_mnq_fut": {
     "title": "Structural Limits of OHLCV-Based Intraday Signals in MNQ Futures: A Systematic Falsification Study",
@@ -3833,6 +4134,29 @@
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "Stock-level; same uncertainty WHY as the pre-FOMC / pre-macro specs."
   },
+  "the_effect_of_the_federal_reserve_on_the_stock_market_magnit": {
+    "title": "The Effect of the Federal Reserve on the Stock Market: Magnitudes, Channels and Shocks",
+    "authors": [],
+    "year": 2026,
+    "venue": "Federal Reserve Board FEDS Working Paper 2026-023",
+    "url": "https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf",
+    "pdf_url": "https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "S&P 500 index / ES"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Direct PDF at https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf. Free, no login. Or search 'FEDS 2026-023' on federalreserve.gov/econres/feds.",
+    "what_it_should_contain": "Intraday S&P 500 returns in 5-minute and 30-minute windows around FOMC announcements, 1994-2023 (the snippet shows standard-deviation charts with a spike just after the statement and a second spike near 2:30 PM when press conferences start). It also splits the announcement-window return into yield-curve, cash-flow/equity-premium and VIX components. Data needed: ES 1-min plus a list of FOMC dates and times. Our ES covers 2013-2026, so it overlaps.",
+    "why_promising": "Finding: FOMC windows carry large, structured intraday moves and volatility, split into identifiable channels. WHY (scheduled information arriving at a fixed time that the market digests unevenly): the statement and press-conference spikes are mechanically predictable in timing, even if direction is not. It supports a volatility-conditioned treatment of the pre-FOMC drift, which our notes say scales with uncertainty. What would kill the edge: the drift and reaction pattern fading once widely known, or a change in release timing. Use it to define event windows (statement 14:00 ET, press conference 14:30 ET) and to size and stop around a known volatility burst. It is a descriptive macro paper rather than a trading rule, so it is best used as a framework.",
+    "note": "Does not duplicate the known pre-FOMC papers (Lucca-Moench, Disappearing Drift, FOMC Announcement Reversal); it adds the high-frequency return decomposition to 2023.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "the_fomc_announcement_reversal": {
     "title": "The FOMC Announcement Reversal",
     "authors": [
@@ -3989,6 +4313,56 @@
     "read_by": "claude_manual_5_2026-11-10",
     "skipped_reason": "No strategy (options data). Context only."
   },
+  "the_intramonth_momentum_cycle": {
+    "title": "The Intramonth Momentum Cycle",
+    "authors": [
+      "Daniel Nathan",
+      "Matti Suominen",
+      "Joni Tasa"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (rev. Nov 10, 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6426026",
+    "pdf_url": null,
+    "topic": "Month-end flows / cross-sectional momentum (stocks)",
+    "note": "Not in known list. Calendar structural-flow paper, new this month.",
+    "why_promising": "Finding: US momentum profits concentrate in a six-day window ending four days before month-end (63% of the premium 1980-2025, all of it since 2002), driven by loser stocks, and the pattern shows up in 19 developed markets. WHY: forced selling, because funds facing outflows and investors raising month-end cash sell losers. This is a liquidity-constraint WHY, and the T+2→T+1 settlement change shifts the window by one day, which gives a natural test of what would kill or move the edge. Testable with daily stock data. Possible angles: long-short vs loser-short only, Europe, and timing market exposure around the window.",
+    "origin": "scout",
+    "status": "summarized",
+    "attempts": 1,
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/the_intramonth_momentum_cycle.md",
+    "updated": "2026-12-01",
+    "strategies": [],
+    "skipped_reason": "The paper was never read. The SSRN page and the PDF both failed to load, so the summary comes from the title alone, and the summary itself says not to build rules from it. We have no finding, no sample or numbers, and no WHY from the authors. The playbook calls a finding without a WHY a curiosity, not an edge, and here we don't even have a confirmed finding. 'Momentum' in the title most likely means cross-sectional stock momentum (winners minus losers). We can't test that: we have no single-stock data. The obvious index-level version is month-cycle flows into ES/NQ, and we already cover it with month_end_rebalance_es, month_end_cash_cycle_es and month_end_rebalance_pressure_es (plus fomc_cycle_even_weeks_es for intra-month cycles). An unsourced month-phase split of trend returns would add nothing new and would invite data-mining. Next step: get the PDF or abstract, confirm the sample (stocks vs index), which days or weeks of the month carry the effect, and the authors' mechanism, then re-run the strategist. If it turns out to be index-level time-series momentum by phase of the month, a spec on ES 1-min data from 2013 to 2026 would be feasible. It would be framed as a phase filter on our existing trend strategies (noise_area_momentum_es, vwap_trend) and checked against an always-long baseline, with results split pre and post 2022."
+  },
+  "the_invisible_segment_of_the_night_market_predicting_the_ope": {
+    "title": "The Invisible Segment of the Night Market: Predicting the Opening Gap Based on Post-Settlement Distortions",
+    "authors": [
+      "Raúl Gómez Sánchez"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (May 4, 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6743758",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 2,
+    "instruments": [
+      "ES",
+      "NQ",
+      "60 global futures (indices, commodities, FX, crypto, bonds)"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Open https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6743758 and click 'Download This Paper'. SSRN typically gives a free download; I did not confirm it for this paper.",
+    "what_it_should_contain": "A framework that splits the overnight return into a post-settle segment (official settle to the actual close) and the opening gap. It claims that the settle-to-close segment and a proprietary OHLC 'MBI' pressure measure predict the post-settle move, and that the post-settle move predicts the gap. The 60-contract sample includes stock-index futures. Our ES and NQ 1-min bars let us rebuild the segments if we know the settle time, but the MBI indicator is proprietary and has to be reconstructed. Treat the result as exploratory.",
+    "why_promising": "Finding: the minutes after the futures settlement price contain predictable distortions that carry into the opening gap. WHY (execution mechanics and closing-time liquidity): settlement and close-of-day order flow and thin post-settle liquidity create an imbalance that is digested only when the market reopens. This is the same logic as the 'information arrives while the market is closed' pattern. It adds an angle on the gap and overnight track that is missing from our list, namely the settle-to-close segment. What would kill the edge: changes to the settle time or procedure, or arbitrage by overnight market makers. Caveats: single-author SSRN, no peer review, proprietary indicator, 60 mixed assets. The Mesfin falsification study warns that OHLC-only signals often fall below costs, so test the net result on ES and NQ separately.",
+    "note": "Found via search. Worth checking gross points per trade against costs before investing time.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "the_limits_of_arbitrage": {
     "title": "The Limits of Arbitrage",
     "authors": [
@@ -4117,6 +4491,33 @@
     "strategies": [
       "pre_fomc_drift_uncertainty_es"
     ]
+  },
+  "the_pre_fomc_announcement_drift_short_lived_or_long_lasting": {
+    "title": "The pre-FOMC announcement drift: short-lived or long-lasting? Evidence from financial and volatility markets",
+    "authors": [],
+    "year": 2024,
+    "venue": "Applied Economics (Taylor & Francis)",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/00036846.2024.2322573",
+    "pdf_url": null,
+    "access": "paywalled",
+    "priority": 3,
+    "instruments": [
+      "ES",
+      "S&P 500 futures",
+      "S&P 500 mini futures",
+      "VIX",
+      "EUR FX futures"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Article page: https://www.tandfonline.com/doi/full/10.1080/00036846.2024.2322573. Likely paywalled, so use institutional access or look for an author postprint on SSRN or a university repository.",
+    "what_it_should_contain": "OLS results for S&P 500 futures, E-mini futures and euro FX futures around FOMC announcements. It examines the post-Lucca-Moench period and the link between the S&P 500 and VIX around the announcement. It says the equity drift becomes insignificant after the announcement while the VIX drift stays significant, and that the drift weakens in some subperiods (press-conference days are analysed). It also builds a pre-announcement trading strategy. Data needed: ES 1-min plus a list of FOMC dates and times (we have ES; the dates would have to be added).",
+    "why_promising": "Finding: the pre-FOMC drift persists in the post-publication period but the cumulative S&P return around the announcement is short-lived, which fits our expectation of alpha decay and conditioning. WHY (premium for resolving uncertainty before a scheduled event, linked to VIX falling into the announcement). What would kill the edge: crowding, a change in announcement time or format, or the volatility premium no longer being paid. Testable directly on ES: long from the prior close or morning until about 14:00 ET on FOMC days, reported by year, by pre and post 2022, and conditioned on VIX or recent realised volatility. Rank it lower because it largely overlaps the Lucca-Moench line we already hold.",
+    "note": "A refinement rather than a new topic. Read it only if the Fed working paper above leaves open questions on drift persistence.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
   },
   "the_predictive_content_of_quarterly_earnings": {
     "title": "The Predictive Content of Quarterly Earnings",
@@ -4318,6 +4719,22 @@
       "month_end_rebalance_pressure_es"
     ]
   },
+  "time_series_momentum_in_the_etf_era_decay_of_the_long_short": {
+    "title": "Time-Series Momentum in the ETF Era: Decay of the Long-Short Premium and the Case for Long-Only, Volatility-Targeted Trend Allocation",
+    "authors": [
+      "Xianghui Fang"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper (Oct 2026)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7670198",
+    "pdf_url": null,
+    "topic": "Time-series momentum and volatility targeting (futures/ETFs)",
+    "note": "Not in known list. Code and data are said to be on GitHub, so it is cheap to replicate. Small-sample, single-author paper, so treat as a skeptical benchmark rather than a source of rules.",
+    "why_promising": "Finding: replicating Moskowitz-Ooi-Pedersen on 11 liquid ETFs (2007-2026) with vol-targeting, a 1-day lag and costs, the long-short 12-month TSMOM Sharpe is about 0.25 and not different from zero. The 1-month version is significantly negative. The author argues for long-only vol-targeted trend. It acts as a decay-and-cost check (McLean-Pontiff style) before we build trend sleeves for the portfolio. Test the same on futures (ES, NQ, CL, GC) and compare long-only vs long-short and different lookbacks, in-sample only.",
+    "origin": "scout",
+    "status": "queued",
+    "attempts": 0
+  },
   "trading_volume_and_arbitrage": {
     "title": "Trading volume and arbitrage",
     "authors": [
@@ -4504,6 +4921,32 @@
     "read_by": "claude_manual_2_2026-11-01",
     "skipped_reason": "Informs the volatility sizing view."
   },
+  "volatility_targeting_variance_drain_and_the_financialization": {
+    "title": "Volatility Targeting, Variance Drain, and the Financialization Effect: A Century of Evidence",
+    "authors": [
+      "Sparsh Patel"
+    ],
+    "year": 2026,
+    "venue": "SSRN working paper",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7585278",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 3,
+    "instruments": [
+      "S&P 500 index",
+      "21 assets"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Open https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7585278 and click 'Download This Paper'. I did not confirm that the download is free.",
+    "what_it_should_contain": "A theory result that the Sharpe gain from volatility targeting is proportional to the asset's base Sharpe and the squared coefficient of variation of its volatility. It proposes a 'variance-drain-optimal' sizing rule (VDOV), tested walk-forward with an out-of-sample Sharpe of 1.01 versus 0.94 for Moreira-Muir and 0.79 for buy-and-hold across 21 assets and five regional equity markets. It would need long daily histories, while ours is 2013 onwards for ES and 2021 onwards for NQ, so it is only a partial replication.",
+    "why_promising": "Finding: the benefit of volatility targeting depends on how much volatility itself varies and on the base Sharpe ratio, so it should work best where volatility is persistent and the premium is roughly stable. WHY (structural): volatility clusters and risk compensation does not scale one-for-one with volatility, which is the logic behind the Moreira-Muir and Harvey et al. results already on our known list. Use it to decide whether volatility-based sizing (contracts = risk divided by ATR or range) is worth the added complexity for each of ES and NQ, and to set sensible leverage caps. What would kill the edge: volatility becoming less predictable, or returns scaling proportionally with volatility. Background reading for live sizing; the paper is a recent single-author SSRN preprint, so verify its claims on our own data.",
+    "note": "Chosen over other volatility-targeting items because it is not on the known list and speaks directly to futures sizing.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
+  },
   "volume_weighted_average_price_vwap_the_holy_grail_for_day_tr": {
     "title": "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems",
     "authors": [
@@ -4522,6 +4965,33 @@
     "summary": "papers/summaries/volume_weighted_average_price_vwap_the_holy_grail_for_day_tr.md",
     "updated": "2026-11-01",
     "skipped_reason": "Summary existed; strategy covered by Conti's vwap_trend spec."
+  },
+  "which_shorts_are_informed": {
+    "title": "Which Shorts Are Informed?",
+    "authors": [
+      "Ekkehart Boehmer",
+      "Charles M. Jones",
+      "Xiaoyan Zhang"
+    ],
+    "year": 2008,
+    "venue": "Journal of Finance 63(2), 491-527",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=855044",
+    "pdf_url": "https://care-mendoza.nd.edu/assets/152357/which_shorts_are_informed.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "NYSE single stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free PDF of the April 2007 working paper at https://care-mendoza.nd.edu/assets/152357/which_shorts_are_informed.pdf. SSRN abstract page (abstract_id=855044) has 'Download This Paper'. Final JF version: doi 10.1111/j.1540-6261.2008.01324.x.",
+    "what_it_should_contain": "Portfolio sorts on daily short-sale volume ratios by account type (institutional non-program, program, proprietary), 2000-2004 NYSE order data. It should show 20-day risk-adjusted returns of heavily vs lightly shorted stocks (about -1.16%, and -1.43% for institutional non-program shorts). Needs proprietary NYSE short order data. The public substitute is FINRA daily short-sale volume, which we lack.",
+    "why_promising": "FINDING: heavily shorted stocks underperform lightly shorted stocks over the next 20 trading days, and institutional non-program shorts are the most informative. WHY (informed trading by constrained, capital-backed players): short sellers act on information and analysis ahead of the market, and their trades show up in the daily flow before the news is priced. The paper has a clear sort-and-hold rule and a clear way to tell informed shorting from mechanical shorting. Kill risk: FINRA/Reg SHO data changes, shorts crowding into the same signal, and HFT liquidity-provision shorts diluting the signal. Decay: the sample ends in 2004, so test it on 2010-2025 using FINRA short volume.",
+    "note": "Fills the short interest/short selling focus area without overlapping the known Short Interest, Days to Cover, Loan Fee Anomaly, or Short Squeezes papers. It uses flow rather than the monthly short-interest stock.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-01"
   },
   "who_trades_at_the_close_implications_for_price_discovery_and": {
     "title": "Who Trades at the Close? Implications for Price Discovery and Liquidity",
