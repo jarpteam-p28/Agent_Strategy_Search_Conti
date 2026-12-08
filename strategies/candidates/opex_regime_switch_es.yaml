@@ -1,0 +1,222 @@
+id: opex_regime_switch_es
+name: >-
+  Expiry-Day Regime Switch: follow or fade the morning move on monthly opex Fridays, with the mode set
+  by recent expiries (ES 1-min, falsification test)
+status: idea
+source:
+  kind: paper
+  ref: papers/summaries/from_pinning_to_amplification_evidence_of_a_regime_shift_in.md
+  papers:
+  - title: >-
+      From Pinning to Amplification: Evidence of a Regime Shift in S&P 500 Options Expiration Dynamics,
+      2016-2025
+    year: 2026
+    url: https://doi.org/10.2139/ssrn.6564078
+    venue: SSRN
+    note: >-
+      Only the title was read. The claim that expiry days shifted from pinning to amplification is unverified.
+finding: >-
+  UNVERIFIED, inferred from the title only. On S&P 500 options-expiration days between 2016 and 2025,
+  behaviour appears to have shifted from pinning (price pulled toward large strikes, so moves get damped)
+  to amplification (moves get extended). There are no numbers, sample details or authors.
+why: >-
+  Execution mechanics of big players. Dealers must delta-hedge. When they are net long gamma into expiry,
+  they sell rallies and buy dips, which pins the price. When they are net short gamma, or short-dated
+  and 0DTE flow changes who holds which side, hedging runs with the move and amplifies it. Expiry concentrates
+  that gamma into one session, so the sign of dealer gamma decides whether the morning move gets faded
+  or extended into the close. We cannot see dealer positioning, but the regime should show up in the behaviour
+  of recent expiry days. Our angle is to let the last N expiries tell us the current regime instead of
+  assuming one. This is new compared with expiration_pin_es, which always fades.
+market:
+  instruments:
+  - ES
+  bar_size: 1min
+  session: RTH 09:30-16:00 America/New_York (data stored in UTC; convert)
+  universe: Monthly third-Friday option expiration sessions; quarterly expiries flagged separately
+direction: long_short
+entry:
+  long: >-
+    On a monthly opex Friday at 11:00 ET, compute M = close(11:00) − RTH open(09:30). If |M| > k × ATR14
+    (daily RTH ATR, prior 14 sessions): in AMPLIFY mode go long if M > 0; in PIN mode go long if M < 0.
+    Enter at the 11:00 bar close.
+  short: Mirror image. In AMPLIFY mode go short if M < 0; in PIN mode go short if M > 0.
+  filters:
+  - >-
+    Mode = AMPLIFY if the trailing mean over the last N monthly expiries of sign(M) × return(11:00→15:55),
+    using all expiries and not only traded ones, is > 0. Otherwise mode = PIN. Use only completed past
+    expiries, so there is no look-ahead.
+  - Skip if the session is shortened (holiday half day).
+  - One trade per expiry day.
+exit:
+  stop_loss: Stop at s × ATR14 from entry (default 0.5).
+  take_profit: null
+  time_exit: Flat at 15:55 ET.
+  other:
+  - >-
+    Master-signal check first: run without the stop, using the time exit only, so the exit cannot flatter
+    the entry (transcript 04).
+position_sizing:
+  development: 1 ES contract fixed.
+  live: >-
+    Volatility targeting: contracts = fixed $ risk ÷ (s × ATR14 × $50), rounded down, minimum 0 (skip
+    the trade if 0).
+parameters:
+- name: decision_time
+  default: 11:00 ET
+  source: assumption
+  test_range: 10:30, 11:00, 12:00, 13:30
+- name: k_move_threshold_atr
+  default: 0.25
+  source: assumption
+  test_range: 0, 0.15, 0.25, 0.4
+- name: N_trailing_expiries
+  default: 12
+  source: assumption
+  test_range: 6, 12, 24
+- name: stop_atr_mult
+  default: 0.5
+  source: assumption
+  test_range: 0.3, 0.5, 0.75, none
+expectations:
+- >-
+  If the title is right, static 'always follow' should be negative or flat on 2016-2019 expiries and positive
+  in later years. The trailing mode should flip from PIN to AMPLIFY somewhere in 2016-2025.
+- >-
+  Expiry Fridays should show a larger 11:00→close continuation coefficient than non-expiry Fridays in
+  the amplification years.
+- >-
+  If Adams et al. (dealers net long gamma on expiry since 0DTE) is right instead, PIN mode should dominate
+  after 2022. Report which story the data supports.
+what_would_kill_it: >-
+  Expiry-day continuation that is no different from ordinary Fridays, which would mean there is no expiry-specific
+  regime. A mode signal that flips randomly, so trailing behaviour does not predict the next expiry. Or
+  daily 0DTE expiries spreading gamma so evenly that monthly opex is no longer special.
+data_requirements:
+- ES 1-min RTH 2013-2026 (have)
+- Calendar of monthly and quarterly expiries, including holiday shifts to Thursday
+- >-
+  Optional: SPX open interest by strike, or a dealer-gamma estimate, to check the proxy regime against
+  real positioning (do not have)
+data_available: partial
+notes:
+- >-
+  Low frequency: about 12 expiries a year, so roughly 150 events 2013-2026 and fewer that pass the filter.
+  Statistics will be weak, so report a t-stat and per-year signs and do not lean on headline P&L.
+- >-
+  Settlement is mixed: standard monthly SPX settles AM at the open (SOQ), while the gamma that is live
+  intraday on the third Friday comes from PM-settled SPXW/0DTE. This could be what changed the regime
+  and is worth explaining in the write-up.
+- >-
+  Costs: about $5-6 per ES round turn plus 1 tick of slippage each side. Report gross points per trade
+  against costs (Mesfin hurdle).
+- >-
+  Report pre/post 2022 separately and include a non-expiry-Friday placebo and an always-long baseline
+  over the same window.
+variants:
+- >-
+  Static AMPLIFY (always follow) and static PIN (always fade), so we can see whether the trailing mode
+  adds anything.
+- >-
+  Extend to every SPXW expiry day (Mon/Wed/Fri from 2016, daily from 2022) to raise the trade count. Expect
+  dilution.
+- Quarterly expiries only (futures and options expire together).
+- NQ 2021+ as a cross-check.
+- Long-only vs short-only split.
+open_questions:
+- >-
+  What does the paper actually claim: the direction, the timing of the shift, and whether it is about
+  monthly, weekly or 0DTE expiries? Re-read it before coding past the descriptive stage.
+- >-
+  Is the amplification in the morning (around the AM settlement) or the afternoon? Our decision time assumes
+  the afternoon.
+- >-
+  Should the regime signal be continuation only, or should it also use the expiry-day range relative to
+  ATR?
+- >-
+  How does this interact with third_friday_spike_es, which takes the Thursday close → Friday open spike
+  and the midday reversion on the same days? Is the midday reversion already the 'pinning' effect?
+- Is a 12-expiry trailing window too slow to catch a shift in dealer positioning?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  kill_switch: >-
+    Stop if the live drawdown exceeds the 95th-percentile simulated drawdown for the same number of trades.
+  extra_checks:
+  - >-
+    Chronological split. Because the regime shift is the hypothesis, also report per-year results and
+    pre/post 2022.
+  - 'Placebo: the same rules on non-expiry Fridays and on Thursdays before expiry.'
+  - Compare against static follow/fade and against an always-long baseline over the same hold window.
+  - Net t ≥ 2 and the same sign in each out-of-sample year before promoting to spec.
+related_strategies:
+- expiration_pin_es
+- third_friday_spike_es
+- gamma_flip_cross
+- noise_area_momentum_es
+review:
+  scores:
+    why_strength: 2
+    persistence: 2
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 2
+  verdict: refine
+  reasons:
+  - >-
+    The finding is a guess based only on the paper's title. Nobody has read the abstract or the numbers,
+    so we don't know the direction or timing of the shift, or whether it concerns monthly, weekly or 0DTE
+    expiries. Under §4 of the playbook, a finding we haven't actually seen can't support an edge yet.
+  - >-
+    The dealer-gamma explanation is a real structural mechanism, but it cuts both ways here. The spec
+    allows either sign, and our own notes (Adams et al. 2025) say dealers have been net long gamma on
+    expiry days since 0DTE, which argues for pinning, not amplification. Following the move in some regimes
+    and fading it in others, chosen by trailing results, is close to fitting the explanation after the
+    fact: whatever the data shows can be called 'the regime'.
+  - >-
+    The mechanism doesn't fit the instrument well. Standard monthly SPX options settle at the open (AM-settled
+    SOQ), so the gamma that expires on the third Friday is gone by 09:30. The gamma still live intraday
+    comes from SPXW/0DTE options, which now expire every day. So the claim that 'expiry concentrates gamma
+    into one session' is weak exactly where the strategy trades, from 11:00 to 15:55 on monthly Fridays.
+  - >-
+    Sample size is the biggest problem. There are about 150 monthly expiries from 2013 to 2026, fewer
+    after the |M| filter, and an 80/20 split leaves about 30 out-of-sample trades. Four parameters at
+    3-4 values each give about 190 combinations, and the regime switch adds an adaptive layer on top.
+    Whatever the grid search picks will be mostly noise.
+  - >-
+    The trailing regime signal is a strategy-of-strategies trained on 6-24 earlier events. It will flip
+    on noise, and with this few events we can't tell a real regime shift from luck.
+  - >-
+    Good points: the placebo design (non-expiry Fridays, Thursdays before expiry), static follow and fade
+    baselines, the always-long baseline, the pre/post-2022 split, testing the signal without a stop first,
+    and the gross-vs-cost reporting are all exactly right. ES 1-min data from 2013 to 2026 covers the
+    test, so testability is good.
+  - >-
+    The spec doesn't copy the paper. There are no paper rules to copy, and the adaptive-mode angle is
+    our own idea.
+  copies_the_paper: false
+  required_changes:
+  - >-
+    Get and read the paper (at least the abstract and main tables) before writing any trading rules. Record
+    the direction, timing and type of expiry it studies, and reconcile it with Adams et al. If the paper
+    is about 0DTE or weekly expiries, re-scope this spec.
+  - >-
+    Make phase 1 purely descriptive, with no trading rules. For each year, compare monthly and quarterly
+    expiry Fridays with non-expiry Fridays on two measures: the continuation coefficient from the morning
+    move to the 11:00→15:55 return, and the RTH range relative to ATR. Only move to a strategy if expiry
+    days differ significantly from the placebo days and the difference changes sign over time.
+  - >-
+    Fix the decision time (11:00) and set k=0 (or a single pre-committed value) in advance, with no grid.
+    Tune at most one parameter (N) in-sample, using no more than 2 values.
+  - >-
+    Before adding the regime switch, test static follow and static fade separately. Only add the switch
+    if one of them is clearly unstable across years and the trailing mode beats both static versions on
+    the in-sample data.
+  - >-
+    Use a split that leaves enough out-of-sample events (e.g. develop on 2013-2020, out-of-sample 2021-2026),
+    or treat the whole exercise as a falsification study. Don't promote it on fewer than about 50 out-of-sample
+    trades.
+  - >-
+    Address the AM-settlement problem in the WHY. Explain what gamma is still live between 11:00 and 15:55
+    on a monthly Friday and why it would be more concentrated than on any other 0DTE day after 2022. If
+    you can't explain it, use the variant that covers all SPXW expiry days as the main test.

@@ -1,0 +1,284 @@
+id: low_coverage_loser_short_stocks
+name: >-
+  Low-Coverage Loser Short: short thinly-covered small/mid-cap past losers, hedged with well-covered losers
+  (single stocks, monthly)
+status: parked
+source:
+  kind: paper
+  ref: papers/summaries/bad_news_travels_slowly_size_analyst_coverage_and_the_profit.md
+  papers:
+  - title: 'Bad News Travels Slowly: Size, Analyst Coverage, and the Profitability of Momentum Strategies'
+    authors:
+    - Harrison Hong
+    - Terence Lim
+    - Jeremy C. Stein
+    venue: Journal of Finance / NBER w6553
+    year: 2000
+    url: https://www.nber.org/papers/w6553
+    note: >-
+      Source of the finding: the extra momentum in low-coverage stocks sits almost entirely in the losers
+      (LAST trade, 0.5-0.7%/month, 1980-1996).
+  - title: A unified theory of underreaction, momentum trading and overreaction in asset markets
+    authors:
+    - Harrison Hong
+    - Jeremy C. Stein
+    venue: Journal of Finance
+    year: 1999
+    note: Gradual-information-diffusion model behind the WHY.
+  - title: 'Returns to buying winners and selling losers: Implications for stock market efficiency'
+    authors:
+    - Narasimhan Jegadeesh
+    - Sheridan Titman
+    venue: Journal of Finance
+    year: 1993
+    note: 6/6 momentum benchmark and overlapping-cohort construction.
+finding: >-
+  US NYSE/AMEX/NASDAQ stocks, 1980-1996, equal-weighted, gross of costs. Six-month momentum is hump-shaped
+  in size: negative in the tiniest decile, peaking near decile 3, about zero in the largest. Holding size
+  fixed, stocks with few analysts for their size show about 60% more momentum (1.13% vs 0.72%/month).
+  The gap comes from the loser leg. Low-coverage losers underperform high-coverage losers by 0.70%/month
+  (t=5.16), 0.50% beta-adjusted and 0.60% beta- and industry-adjusted. The gap is positive in all three
+  sub-periods. It fades as size rises and is gone in the top size quintile. The drift lasts up to about
+  24 months in low-coverage names, against about 10 months in high-coverage names. The winner-leg coverage
+  effect is fragile.
+why: >-
+  Slow information diffusion combined with limits to arbitrage. Managers push good news out themselves
+  but have no reason to publicise bad news, so outside analysts matter most when news is negative. Where
+  few analysts follow a firm, bad news reaches investors slowly and prices underreact and keep drifting
+  down. Short-sale costs in small, illiquid names, and diversified risk-averse arbitrageurs, keep anyone
+  from closing the gap quickly. Coverage changes slowly and costs of gathering information are fixed,
+  so low-attention names stay low-attention. Shorting low-coverage losers against high-coverage losers
+  of similar size isolates the diffusion effect from momentum, size and beta.
+market:
+  instruments:
+  - US common stocks (NYSE, NASDAQ, AMEX), excluding ADRs, REITs, closed-end funds and ETFs
+  - 'Optional hedge: ES futures (beta hedge variant only)'
+  bar_size: 1month (monthly rebalance; daily prices for stops and vol estimates)
+  session: Trade at RTH close on the last trading day of the month, 16:00 America/New_York
+  universe: >-
+    Stocks with price > $5, between the NYSE 20th and 60th market-cap percentiles (the paper's effect
+    is gone in the top quintile and negative in microcaps), at least 12 months of history, borrowable
+    (borrow fee below a cap)
+direction: long_short
+entry:
+  long: >-
+    Hedge leg: each month-end, take past losers (bottom 30% of the t-7..t-1 six-month return in the universe).
+    Within each size quintile, go long the top tercile of residual analyst coverage. Equal weight, dollar-neutral
+    against the short leg.
+  short: >-
+    Core leg: from the same losers, within each size quintile, short the bottom tercile of residual analyst
+    coverage. Residual coverage is the residual of a monthly cross-sectional regression of log(1+number
+    of analysts) on log(market cap) and a NASDAQ dummy, using coverage lagged 6 months.
+  filters:
+  - Price > $5 at formation
+  - Market cap between the NYSE 20th and 60th percentiles at formation (test up to the 80th)
+  - Short leg only in names with borrow fee < 3%/yr and on the easy-to-borrow list (where data allows)
+  - Skip names with a pending merger or acquisition announcement (targets do not drift)
+  - >-
+    Overlapping cohorts: each month opens a new cohort with 1/6 of capital (Jegadeesh-Titman construction)
+exit:
+  time_exit: Close each cohort 6 months after formation, at the month-end close
+  stop_loss: >-
+    Per-name short squeeze stop: cover a short if it rises 50% above the entry price (protects against
+    takeover and squeeze tails). Off in the base development test, tested as a variant.
+  take_profit: null
+  other:
+  - 'Delist or acquisition: close at the delisting return / deal price'
+  - >-
+    If a name loses borrow (recall), close both it and an equal-dollar slice of the long leg at the next
+    close
+  - 'Portfolio kill switch: stop at the 95th-percentile simulated drawdown'
+position_sizing:
+  development: >-
+    Equal weight within each leg, dollar-neutral (long dollars = short dollars), 1/6 of capital per monthly
+    cohort. Report gross and net of 20 bp per side plus borrow fees.
+  live: >-
+    Volatility targeting. Weight each name inversely to its 60-day realised volatility, capped at 1.5%
+    of capital per name. Scale gross exposure so the portfolio's ex-ante vol is 8% per year, and keep
+    the legs beta-neutral using 252-day betas.
+parameters:
+- name: ranking_window_months
+  default: 6
+  source: paper
+  test_range: 3, 6, 12
+- name: skip_month
+  default: false
+  source: assumption
+  test_range: false, true (skip the most recent month to avoid short-term reversal)
+- name: holding_months
+  default: 6
+  source: paper
+  test_range: 3, 6, 12 (the paper's event-time drift runs to 24 months)
+- name: loser_cutoff_pct
+  default: 30
+  source: paper
+  test_range: 20, 30
+- name: coverage_terciles
+  default: bottom vs top tercile of residual coverage
+  source: paper
+  test_range: terciles, quintiles
+- name: size_band_nyse_pct
+  default: 20-60
+  source: paper (coverage effect is strongest in the lower quintiles and gone in the top quintile)
+  test_range: 20-60, 20-80, 10-60
+- name: coverage_lag_months
+  default: 6
+  source: paper
+  test_range: 3, 6
+- name: min_price
+  default: 5
+  source: assumption
+  test_range: 3, 5, 10
+- name: short_stop_pct
+  default: 50
+  source: assumption
+  test_range: off, 30, 50, 100
+data_requirements:
+- CRSP-like US daily/monthly stock returns with delisting returns, survivorship-bias free
+- Market cap and exchange code (NYSE breakpoints, NASDAQ dummy)
+- Point-in-time analyst counts (I/B/E/S or a modern equivalent)
+- Borrow fee / short availability history (optional, for net results)
+- Industry codes for industry-neutral variant
+- ES futures daily data for the index-hedge variant (we have this)
+data_available: 'no'
+expectations:
+- >-
+  Short-minus-long spread (low-coverage losers minus high-coverage losers) is negative, i.e. our position
+  makes money, at roughly 0.25-0.35%/month gross after decay. The paper's 0.5-0.7%/month is a ceiling.
+- >-
+  Spread positive in pre-2000, 2000-2010 and post-2010 sub-periods; expect the post-2010 one to be weakest
+- Effect larger in the lower size quintiles than in the 60-80th percentile band
+- Spread survives beta and industry adjustment
+- >-
+  Comparable winner-leg sort (low vs high coverage winners) shows little or no difference, confirming
+  the 'bad news' asymmetry
+- Cumulative spread keeps growing beyond 6 months in event time
+what_would_kill_it: >-
+  The spread disappears post-2000 or post-2010 or turns negative net of borrow fees and 20 bp/side costs.
+  Or it is fully explained by short-sale cost or illiquidity proxies (borrow fee, Amihud illiquidity),
+  meaning it is a limits-to-arbitrage premium we cannot collect. Structural killers: cheap universal news/NLP
+  feeds closing the coverage gap, easy small-cap shorting crowded by quant capital, or firms pre-announcing
+  bad news.
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  kill_switch: >-
+    Stop and review if live drawdown exceeds the 95th-percentile simulated drawdown over the same number
+    of months (bootstrap of monthly portfolio returns)
+  extra_checks:
+  - Chronological 80/20 split on months; freeze all parameters before the OOS run
+  - Report pre/post-2000 and post-2010 separately (McLean-Pontiff decay)
+  - >-
+    Report momentum-crash months (e.g. 2001, 2009 spring, 2020 Nov) separately; loser shorts get squeezed
+    in rebounds
+  - Net of 20 bp/side plus actual or assumed 1-3%/yr borrow; report turnover
+  - Regress returns on Fama-French 5 + momentum factors; the alpha must survive
+  - >-
+    Control for borrow fee / Amihud illiquidity in a double sort to separate diffusion from limits to
+    arbitrage
+  - Report net profit, win rate (months), average month, max drawdown
+variants:
+- >-
+  Index-hedged short: short low-coverage losers and hedge beta with long ES futures instead of high-coverage
+  losers (simpler, but keeps momentum and size exposure)
+- >-
+  PEAD combo: restrict the short leg to low-coverage losers whose last earnings surprise was negative
+  (same slow-diffusion WHY; links to pead_long)
+- >-
+  Modern attention proxy: replace analyst count with residual institutional ownership or news-article
+  count
+- 'Ex-US universe: European small/mid caps with the same residual-coverage sort'
+- >-
+  Underweight-only overlay: exclude low-coverage losers from a long-only small/mid-cap portfolio instead
+  of shorting
+notes:
+- >-
+  Not testable with our NinjaTrader data, which has only ES/NQ. Needs an equity panel with analyst coverage.
+- >-
+  The paper's full-sample sort is badly size-matched (mean $962M vs $455M), so the spec sorts coverage
+  within size quintiles, as in Table V.
+- >-
+  Loser-side choice follows the paper's own decomposition and the §7 'one side only' angle. This contrasts
+  with PEAD, where the short side is weaker now, so check it carefully post-2010.
+open_questions:
+- >-
+  Which modern coverage source is point-in-time and affordable (I/B/E/S vs alternatives)? How should a
+  missing CUSIP match be treated: as zero coverage or dropped?
+- >-
+  Should the hedge leg be high-coverage losers (paper's LAST, momentum-neutral) or the index (simpler,
+  but collects market beta)?
+- >-
+  Skip the most recent month or not? The paper does not skip, but short-term reversal could contaminate
+  the loser sort.
+- What is a realistic borrow-fee model for small-cap losers before borrow data exists (pre-2006)?
+- >-
+  Should the size band be redefined for today's market (the paper's sweet spot was about $45M-$700M in
+  1990s dollars)?
+- Is a 50% per-name short stop helpful or does it just cut the drift names that rebound temporarily?
+- >-
+  Is the edge diffusion or limits-to-arbitrage? If the double sort on borrow fee kills it, should the
+  strategy be parked?
+related_strategies:
+- pead_long
+- pead_next_announcement
+- pead_revenue_confirmed
+- post_surprise_overnight_long_stocks
+review:
+  scores:
+    why_strength: 3
+    persistence: 2
+    simplicity: 2
+    testability: 2
+    overfit_resistance: 2
+  verdict: park
+  copies_the_paper: true
+  reasons:
+  - >-
+    WHY is real but mixed: slow diffusion of bad news in low-coverage names is a recognised pattern, yet
+    the authors cannot rule out that coverage proxies for short-sale and transaction costs. If so, the
+    spread is a limits-to-arbitrage premium we cannot collect, and the spec still uses coverage as the
+    core signal.
+  - >-
+    Costs likely eat the edge: expected 0.25-0.35%/mo gross vs roughly 0.13%/mo trading costs (20bp/side,
+    ~2 round trips/yr, both legs) plus 0.08-0.25%/mo borrow on small-cap loser shorts, plus squeeze and
+    recall losses. Expected net is close to zero before applying the net t>=2 test.
+  - >-
+    Copies the paper: the trade is the paper's LAST trade almost one for one (long high-coverage losers,
+    short low-coverage losers), with the paper's 6/6 windows, 30% loser cutoff, residual-coverage regression
+    with NASDAQ dummy, 6-month coverage lag, within-size sort and Jegadeesh-Titman overlapping cohorts.
+  - >-
+    High decay: published 2000, analyst coverage and momentum are standard quant factors, momentum was
+    already insignificant in the paper's own 1991-96 window, and the coverage gap had only t~1.6 in the
+    later sub-periods. A post-2010 test is likely to be weak.
+  - >-
+    Too complex: 9 parameters with test ranges, a monthly cross-sectional regression, size band, borrow/merger/price
+    filters, overlapping cohorts, recall handling, optional stop, and vol-targeted beta-neutral live sizing.
+  - >-
+    Data is a hard blocker: needs a survivorship-free CRSP-style panel with delisting returns, point-in-time
+    I/B/E/S analyst counts and borrow-fee history (none before ~2006). All costly and outside our ES/NQ
+    stack; the ES-hedged variant still needs the stock data.
+  - >-
+    Overfit risk: defaults come from the paper, but the sweeps allow dozens of combinations on a weak,
+    cost-sensitive spread.
+  required_changes:
+  - >-
+    Use our own framing, not the LAST trade: start from the simplest version of the WHY, e.g. the long-only
+    small/mid-cap exclusion overlay (no short leg), or an event trigger (low coverage plus negative earnings
+    surprise or analyst downgrade) instead of a monthly state sort.
+  - >-
+    Cut tuned parameters to 2-3: fix holding at 6 months and the loser cutoff at 30%, choose one hedge
+    (ES or high-coverage losers) and stop sweeping it, drop the short-stop variant.
+  - >-
+    Run the borrow-fee / Amihud double sort first as a go/no-go gate before any full backtest; reject
+    if the effect disappears once these are controlled for.
+  - >-
+    Show a cost budget before allocating backtest time: expected gross per month vs modelled trading costs,
+    borrow and squeeze losses. Require positive expected net profit, net t>=2 and the same sign in post-2010
+    OOS years.
+  - >-
+    Name an affordable point-in-time coverage source and a pre-2006 borrow-fee model; without these the
+    net results cannot be trusted.
+  - >-
+    Lower priority: prefer the ex-US small/mid-cap angle or the PEAD-combination angle, where coverage
+    gaps are larger and the WHY is less arbitraged.

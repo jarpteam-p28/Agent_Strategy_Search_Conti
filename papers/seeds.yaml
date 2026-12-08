@@ -615,3 +615,48 @@
   note: >-
     Links rebalancing flow to last-half-hour returns and volatility. From my own knowledge, not seen in
     the fetched text.
+- title: A unified theory of underreaction, momentum trading and overreaction in asset markets
+  authors:
+  - Harrison Hong
+  - Jeremy C. Stein
+  venue: Journal of Finance
+  year: 1999
+  note: >-
+    The gradual-information-diffusion model this paper tests. It gives the WHY, and also explains the
+    long-run reversal.
+- title: 'Returns to buying winners and selling losers: Implications for stock market efficiency'
+  authors:
+  - Narasimhan Jegadeesh
+  - Sheridan Titman
+  venue: Journal of Finance
+  year: 1993
+  note: The original momentum paper (P10-P1, 6/6 strategy). It is the benchmark and has the size hump.
+- title: Momentum strategies
+  authors:
+  - Louis K.C. Chan
+  - Narasimhan Jegadeesh
+  - Josef Lakonishok
+  venue: Journal of Finance
+  year: 1996
+  note: >-
+    Shows momentum survives controlling for post-earnings-announcement drift. This suggests it captures
+    information that is not public to everyone at once, which is a candidate combination with PEAD.
+- title: Investor inattention, firm reaction, and Friday earnings announcements
+  authors:
+  - Stefano DellaVigna
+  - Joshua Pollet
+  venue: Journal of Finance
+  year: 2009
+  note: >-
+    Closely related attention-based PEAD finding: weaker reaction and stronger drift for Friday announcements.
+    A good second conditioning variable.
+- title: >-
+    All that glitters: The effect of attention and news on the buying behavior of individual and institutional
+    investors
+  authors:
+  - Brad Barber
+  - Terrance Odean
+  venue: Review of Financial Studies
+  year: 2008
+  note: >-
+    Explains the asymmetry: attention drives buying, so distraction matters mostly for positive surprises.

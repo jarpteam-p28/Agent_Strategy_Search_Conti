@@ -1,0 +1,250 @@
+id: pead_crowded_day_long
+name: >-
+  Crowded-Day PEAD: long positive surprises announced on busy earnings days (small/mid caps, ~50-day hold)
+status: parked
+source:
+  kind: paper
+  ref: papers/summaries/driven_to_distraction_extraneous_events_and_underreaction_to.md
+  papers:
+  - title: 'Driven to Distraction: Extraneous Events and Underreaction to Earnings News'
+    authors:
+    - David Hirshleifer
+    - Sonya Seongyeon Lim
+    - Siew Hong Teoh
+    venue: Journal of Finance
+    year: 2009
+    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=980958
+    note: >-
+      Source of the crowding filter: weaker day-0/1 reaction and stronger 60-day drift on high-news days,
+      mostly from positive surprises.
+  - title: Investor inattention, firm reaction, and Friday earnings announcements
+    authors:
+    - Stefano DellaVigna
+    - Joshua Pollet
+    venue: Journal of Finance
+    year: 2009
+    note: A second low-attention filter (Friday announcements) to test whether the two effects stack.
+  - title: 'Post-earnings-announcement drift: Delayed price response or risk premium?'
+    authors:
+    - Victor Bernard
+    - Jacob Thomas
+    venue: Journal of Accounting Research
+    year: 1989
+    note: Source of the 60-day horizon.
+finding: >-
+  US stocks, 1995-2004, about 117k announcements. When a firm reports on a day with many other earnings
+  releases (top decile of same-day count), its 2-day reaction to the surprise is about 20% weaker and
+  announcement volume is lower. The 60-day drift spread between top and bottom surprise deciles is 7.41%
+  on high-news days vs 2.81% on low-news days. Total response over days 0-61 is the same, so the reaction
+  is delayed, not smaller. The effect works mainly through positive surprises. Monthly good-minus-bad
+  FF3 alpha is 1.64% on high-news days vs 0.77% (insignificant) on low-news days. The high-minus-low difference
+  is only significant at the 10% level and the figures are gross of costs.
+why: >-
+  Slow information diffusion through limited attention, plus limited arbitrage capital. On crowded days,
+  investors, analysts and arbitrageurs cannot process hundreds of releases at once. A positive surprise
+  gets less attention-driven buying on day 0-1, and the rest of the price adjustment arrives over the
+  next weeks. The crowding is structural: earnings cluster mid-quarter on Tuesday to Thursday, so the
+  filter is available every season. Thinly covered small and mid caps have the weakest arbitrage, so they
+  should adjust most slowly.
+market:
+  instruments:
+  - US single stocks
+  bar_size: 1 day
+  session: RTH 09:30-16:00 America/New_York; enter at the close or next open after the reaction window
+  universe: >-
+    US small/mid caps (e.g. Russell 2000 + S&P 400), price > $5, average daily dollar volume > $2M; optional
+    angle: Europe or Asia with per-exchange counts
+direction: long_only
+entry:
+  long: >-
+    At the close of day +1 after an announcement (day 0 = first trading day the news can be traded on,
+    which matters for after-close reports). Buy if (a) the earnings surprise is in the top quintile (actual
+    EPS minus consensus, scaled by price or by surprise volatility), (b) the 2-day reaction CAR[0,1] is
+    positive, and (c) the announcement day is crowded: its same-day count of US earnings releases is in
+    the top 20% of a trailing 1-year distribution of daily counts.
+  short: null
+  filters:
+  - Skip if the stock is already in a position from a previous announcement
+  - 'Optional angle: count only releases from unrelated industries (the paper finds those distract more)'
+  - 'Optional angle: count only same-session releases (pre-market vs after-close)'
+  - Liquidity filter on dollar volume so costs are realistic
+exit:
+  stop_loss: >-
+    None in the base test, because the paper's effect is a drift measured with no stop. Test variant:
+    exit if the close is more than 3×ATR(20) below entry.
+  take_profit: null
+  time_exit: >-
+    Sell at the close of trading day +50 after entry (about day 51 from the announcement). Test 20-60
+    in-sample.
+  other:
+  - >-
+    Exit early if the next earnings announcement falls inside the window: close the position the day before
+    it
+position_sizing:
+  development: >-
+    Equal weight per name (fixed $ notional per position), unlimited concurrent names, cost model of 10-20
+    bp per side for small/mid caps
+  live: >-
+    Volatility-targeted: dollar risk per name ÷ 20-day stock volatility, capped at 2% of portfolio per
+    name. Hedge beta with ES or IWM futures so the result is not just market exposure.
+parameters:
+- name: crowding_percentile
+  default: 80
+  source: paper (top decile/quintile of same-day count)
+  test_range: 70, 80, 90
+- name: crowding_lookback_days
+  default: 252
+  source: assumption
+  test_range: 126, 252
+- name: surprise_quantile
+  default: top quintile
+  source: paper (decile/quintile sorts)
+  test_range: top decile, top quintile, top tercile
+- name: hold_days
+  default: 50
+  source: paper (CAR[2,61]) / Bernard-Thomas
+  test_range: 20, 40, 50, 60
+- name: require_positive_reaction
+  default: true
+  source: assumption (Conti PEAD framing)
+  test_range: true, false
+expectations:
+- >-
+  Crowded-day long portfolio beats the same rule on quiet-day announcements over days +2 to +51 (the paper's
+  gap is about 4.6% on the long-short; expect less than half of that after publication)
+- >-
+  The day 0-1 reaction is smaller on crowded days for the same surprise size. Check this as a mechanism
+  test.
+- Effect stronger in the smallest size tercile and in low-coverage names
+- After costs the edge may be thin; report gross vs net per trade
+what_would_kill_it: >-
+  Machine-readable earnings feeds and algorithmic news trading that react to every release within seconds
+  whatever the crowding, or growth in PEAD arbitrage capacity. In the data, the edge is dead if the crowded-minus-quiet
+  drift gap is zero or negative out-of-sample, or if it disappears after controlling for size and book-to-market,
+  since high-news days carry larger firms.
+data_requirements:
+- Daily single-stock prices/returns (CRSP-like), with delistings
+- >-
+  Earnings announcement dates and times (before open / after close) for ALL US reporters, to count same-day
+  releases
+- Actual EPS and analyst consensus (I/B/E/S-like)
+- Market cap, analyst coverage, industry codes (FF10)
+- Benchmark returns for abnormal returns (size/B-M matched or IWM/ES hedge)
+data_available: 'no'
+open_questions:
+- >-
+  Which crowding measure: all US reporters, only reporters in our universe, unrelated industries only,
+  or same-session only?
+- >-
+  Is a percentile of the trailing distribution better than an absolute count, given that the number of
+  listed firms changes over time?
+- >-
+  Surprise definition: consensus-based (needs I/B/E/S) vs seasonal random walk if consensus data is unavailable
+- >-
+  Does requiring a positive day 0-1 reaction conflict with the WHY (crowded days have smaller reactions)?
+  Test with and without.
+- >-
+  Does the effect stack with Friday announcements (DellaVigna-Pollet), or are they the same attention
+  variable?
+- >-
+  Post-2010 decay: does the effect survive algorithmic news reading? Report results by period (pre/post
+  2010, pre/post 2020).
+- Should the existing pead_long simply take this as a filter instead of being a separate strategy?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  kill_switch: Stop if live drawdown exceeds the 95th-percentile simulated drawdown for the same number
+    of trades
+  extra_checks:
+  - Chronological 80/20 split by announcement date
+  - 'Compare against a baseline: the same PEAD rule on all announcement days, and on quiet days only'
+  - 'Beta check: results hedged with IWM/ES, and the 2022 down year reported separately'
+  - Size-tercile and coverage splits
+  - Net of realistic small-cap costs
+variants:
+- Unrelated-industry crowding count
+- Crowded day + Friday announcement
+- Europe small caps with per-exchange crowding counts
+- Down-weight instead of skip quiet-day surprises
+related_strategies:
+- pead_long
+- pead_benchmark_disagreement
+- pead_next_announcement
+- pead_revenue_confirmed
+- post_surprise_overnight_long_stocks
+notes:
+- >-
+  New angle on the existing PEAD family: the announcement-day crowding count is a cheap, objective conditioning
+  variable that the other PEAD specs do not use
+- >-
+  Index-futures translation not proposed: no stock-level signal, and famous_earnings_cluster_es already
+  covers earnings-cluster effects on ES/NQ
+- >-
+  Decay risk high: sample ends 2004 and the paper circulated from 2006; plan on about half the paper's
+  effect or less
+review:
+  scores:
+    why_strength: 3
+    persistence: 2
+    simplicity: 3
+    testability: 2
+    overfit_resistance: 2
+  verdict: park
+  reasons:
+  - >-
+    The WHY is a real one from the playbook: slow information diffusion through limited attention, plus
+    limited arbitrage capital. The paper's opposite-sign evidence supports it (weaker day 0-1 reaction,
+    stronger drift, same total response over days 0-61), and earnings do cluster mid-quarter on Tuesday
+    to Thursday. But the paper can't tell attention apart from capital constraints. Also, high-news days
+    carry larger firms, so size and book-to-market are confounds.
+  - >-
+    The statistics are weak to start with. The high-minus-low-news portfolio difference is significant
+    only at the 10% level (t about 1.8). The positive-surprise leg is +0.48% a month at 10%. The deciles
+    are not monotonic. Everything is gross of costs. After the playbook's McLean-Pontiff haircut (~58%
+    after publication) and 10-20 bp per side small-cap costs, the extra edge from the crowding filter
+    may be close to zero.
+  - >-
+    Persistence is doubtful. The sample is 1995-2004 and the paper has been public since 2006. The thing
+    that would kill the edge, machine-readable earnings feeds and algorithmic news trading, became standard
+    after 2010. That would remove the edge whether or not the day is crowded, and PEAD itself has weakened
+    in liquid names.
+  - >-
+    We can't test it at all with our data. It needs single-stock prices with delistings, announcement
+    dates and times for every US reporter, and I/B/E/S-style consensus. None of that is in our ES/NQ futures
+    inventory, and building it point-in-time without survivorship bias is a big, costly job.
+  - >-
+    Overfit risk is high. There are five tuned parameters (crowding percentile, lookback, surprise quantile,
+    hold days, positive-reaction flag) and four or more variants (unrelated-industry count, same-session
+    count, Friday stacking, Europe). These sit on a signal that was only marginally significant to begin
+    with, so a search over these choices will likely find something by chance.
+  - >-
+    This is not really a standalone strategy. It is one conditioning variable on top of pead_long, as
+    the spec's own open question says. Running it separately would double-count the same PEAD exposure
+    in the portfolio.
+  - >-
+    It does not copy the paper. The spec swaps the paper's monthly 5x5 long-short sorts for an event-based
+    long-only entry with its own exit and sizing rules, built around the WHY. The credit for that is fair.
+  required_changes:
+  - >-
+    Merge this into pead_long as a single conditioning test: report PEAD drift on crowded vs quiet days
+    with the same entry, exit and sizing. Promote it to its own strategy only if the crowded-minus-quiet
+    gap holds out-of-sample, net of costs.
+  - >-
+    Fix the crowding measure before looking at results: all US reporters, top 20% of the trailing 252-day
+    distribution of daily counts. Freeze hold_days at 50 and the surprise cut at the top quintile. Test
+    the other variants only after the base test passes.
+  - >-
+    Settle the positive-reaction requirement on WHY grounds before testing; don't tune it. Requiring CAR[0,1]
+    > 0 cuts against a mechanism whose whole point is a muted day 0-1 reaction.
+  - >-
+    Make the size/book-to-market-matched or regression-controlled comparison the main test, not a side
+    check. High-news days have larger firms, so this confound has to be ruled out first.
+  - >-
+    Report results by era (pre-2010, 2010-2019, post-2020) and require the same sign in every out-of-sample
+    year, because decay from algorithmic news reading is the main threat.
+  - >-
+    Before anyone spends money on data, cost and source a point-in-time dataset (prices with delistings,
+    announcement dates and times, consensus EPS). Decide whether a seasonal random-walk surprise is enough
+    to run a first-pass test.
+  copies_the_paper: false

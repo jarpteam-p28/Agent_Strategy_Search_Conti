@@ -64,6 +64,33 @@
     "read_by": "claude_manual_5_2026-11-10",
     "skipped_reason": "No strategy (needs options data). Context for gamma_flip_cross and for post-2022 regime splits."
   },
+  "a_closer_look_at_the_short_term_return_reversal": {
+    "title": "A Closer Look at the Short-Term Return Reversal",
+    "authors": [
+      "Zhi Da",
+      "Qianqiu Liu",
+      "Ernst Schaumburg"
+    ],
+    "year": 2014,
+    "venue": "Management Science 60(3), 658-674",
+    "url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+    "pdf_url": "https://academicweb.nd.edu/~zda/Reversal.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "US single stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free: author's Notre Dame page PDF (pdf_url). A working-paper version titled 'Short-Term Return Reversal: The Long and the Short of It' is also circulating as a PDF.",
+    "what_it_should_contain": "US stock reversal portfolios based on past one-month returns. It uses analyst forecast revisions to separate cash-flow news from non-news returns. It should give the profit of the enhanced reversal strategy, split into long and short side, and tests against illiquidity measures such as Amihud. Needs daily returns and analyst revisions (IBES).",
+    "why_promising": "The finding is that returns not backed by fundamental news reverse more than news-driven returns. The paper says an enhanced strategy using analyst revisions earns a risk-adjusted return about four times the plain one. The WHY has two parts: the long side is liquidity shocks and fire sales, and the short side is short-sale constraints (§4 'liquidity constraints'). That gives a clear fade-or-follow rule: fade moves without news, follow moves with news. This links to the earnings-day gap continuation/fade question and to analyst-revision drift.",
+    "note": "Use it as the rule for classifying single-stock gaps: no news means fade, fundamental news means continue. It connects to the stocks-in-play paper in the known list. Needs news or analyst-revision flags that we do not have.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "a_dynamic_model_for_hard_to_borrow_stocks": {
     "title": "A Dynamic Model for Hard-to-Borrow Stocks",
     "authors": [
@@ -510,9 +537,16 @@
     "note": "Supplies the structural WHY for 'works in small/mid caps and Europe, not in mega caps'. Pair it with the already-known Momentum Strategies (Chan et al.).",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "read_mode": "full_pdf",
+    "summary": "papers/summaries/bad_news_travels_slowly_size_analyst_coverage_and_the_profit.md",
+    "updated": "2026-12-08",
+    "strategies": [
+      "low_coverage_loser_short_stocks"
+    ],
+    "skipped_reason": null
   },
   "beat_the_market_an_effective_intraday_momentum_strategy_for": {
     "title": "Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)",
@@ -1087,6 +1121,35 @@
     "read_by": "claude_manual_2_2026-11-01",
     "skipped_reason": "Context: report pre/post 2022 for momentum specs."
   },
+  "does_0dte_options_trading_increase_volatility": {
+    "title": "Does 0DTE Options Trading Increase Volatility?",
+    "authors": [
+      "Jonathan Brogaard",
+      "Jaehee Han",
+      "Peter Y. Won"
+    ],
+    "year": 2025,
+    "venue": "SSRN working paper 4426358 (University of Utah), latest revision 2025",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426358",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 2,
+    "instruments": [
+      "S&P 500 index / SPY",
+      "SPX options",
+      "NASDAQ-100 0DTE (mentioned)"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Open the SSRN abstract page (abstract_id=4426358) and click 'Download This Paper'. A ResearchGate copy also exists as a fallback.",
+    "what_it_should_contain": "It uses the staggered introduction of index weekly options as an instrument. It reports that a one-standard-deviation rise in 0DTE trading raises volatility by about 15.1% of its mean, in the latest abstract. It also reports that the retail component raises volatility roughly three times as much per unit as the non-retail component, and that noise rises faster than information. It needs 0DTE volume and retail-flow data, which we don't have. We can still test the implied regime shift (intraday volatility and range by time of day, pre/post May 2022) on ES/NQ 1-minute bars.",
+    "why_promising": "It is the counterweight to the already-known Adams et al. and Dim-Eraker-Vilkov papers. Those say 0DTE dampens volatility through dealer long gamma. This one says retail 0DTE flow adds noise. The two opposing views tell us which regime filter to build for intraday momentum versus reversal rules (our notes say dealers have been net long gamma on expiry days since 0DTE). Structural WHY: retail speculative flow, with dealers hedging in futures. What would kill the edge: retail 0DTE participation falling, or CBOE/CME product changes. Decay risk: it is a regime description, not a tradable anomaly, so value lies in conditioning and sizing.",
+    "note": "Not on the 'already known' list. The version and numbers have changed across revisions (earlier version said 9.1%). Cite the latest revision.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "does_academic_research_destroy_stock_return_predictability": {
     "title": "Does Academic Research Destroy Stock Return Predictability?",
     "authors": [
@@ -1224,9 +1287,16 @@
     "note": "Sharpens the PEAD focus area with a testable conditioning variable. It is not on the known list. Related known papers: Investor Inattention and Friday Earnings Announcements, Rest in Peace PEAD.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "read_mode": "full_pdf",
+    "summary": "papers/summaries/driven_to_distraction_extraneous_events_and_underreaction_to.md",
+    "updated": "2026-12-08",
+    "strategies": [
+      "pead_crowded_day_long"
+    ],
+    "skipped_reason": null
   },
   "duration_driven_returns_and_institutional_constraints": {
     "title": "Duration-Driven Returns and Institutional Constraints",
@@ -1511,9 +1581,16 @@
     "note": "Found via search; the abstract was seen on ResearchGate. Authors not shown in the result snippet, so left blank.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/from_pinning_to_amplification_evidence_of_a_regime_shift_in.md",
+    "updated": "2026-12-08",
+    "strategies": [
+      "opex_regime_switch_es"
+    ],
+    "skipped_reason": null
   },
   "front_running_index_funds_the_price_impact_of_index_reconsti": {
     "title": "Front-Running Index Funds / The Price Impact of Index Reconstitution (Russell rebalancing)",
@@ -1657,6 +1734,33 @@
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "No strategy; supports the order-splitting WHY behind VWAP/drift specs (persistent institutional flow is detectable)."
   },
+  "improvements_to_intraday_momentum_strategies_using_parameter": {
+    "title": "Improvements to Intraday Momentum Strategies Using Parameter Optimization and Different Exit Strategies",
+    "authors": [
+      "Ákos Maróy"
+    ],
+    "year": 2025,
+    "venue": "SSRN working paper (posted 12 Jan 2025)",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5095349",
+    "pdf_url": null,
+    "access": "ssrn_free_download",
+    "priority": 1,
+    "instruments": [
+      "SPY (S&P 500 ETF)",
+      "transferable to ES",
+      "transferable to NQ"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Open the SSRN abstract page (abstract_id=5095349) and click 'Download This Paper' (free, may ask for a quick SSRN login).",
+    "what_it_should_contain": "A follow-up to the Zarattini-Aziz-Barbon noise-boundary intraday momentum strategy. It should compare exit rules (VWAP exit, ladder exit, VWAP+ladder) and report a parameter-optimisation table over all strategy parameters. Reported results: Sharpe above 3.0 and annualised return above 50% for the best exits, against the baseline strategy. Inputs are SPY 1-minute data, so we can rebuild it on 1-minute ES/NQ bars. Expect the equity curve, a stats table by exit type, and the parameter grid.",
+    "why_promising": "Finding: the noise-boundary (open-anchored band) intraday momentum entry has exits that matter a lot, and VWAP-based exits give the biggest gain. Structural WHY: imbalance at the open that carries through the day, plus VWAP-algo flow that amplifies moves once price is on the right side of VWAP. This matches the desk's ORB and VWAP-pullback themes. It supplies the exit and time-exit tests that the 'already known' entry papers lack. Caution: the Sharpe above 3 comes from full-sample optimisation and is surely overfit. The Paz out-of-sample paper (already known) shows post-2024 decay, with 0DTE as a candidate cause. So test only on the in-sample 80%, report gross points per trade against costs, and split results pre/post 2022. What would kill the edge: dealers net long gamma damping intraday trends, and crowding of the known noise-band rule.",
+    "note": "Not on the 'already known' list. Treat the paper's optimised numbers as an upper bound, not a target.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "improving_vwap_strategies_a_dynamic_volume_approach": {
     "title": "Improving VWAP strategies: A dynamic volume approach",
     "authors": [
@@ -1729,6 +1833,31 @@
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "No strategy; theoretical support for persistent order-flow (CVD slope) filters."
   },
+  "information_uncertainty_and_the_post_earnings_announcement_d": {
+    "title": "Information Uncertainty and the Post-Earnings Announcement Drift in Europe",
+    "authors": [
+      "Xavier Gerard"
+    ],
+    "year": 2012,
+    "venue": "Financial Analysts Journal 68(2), 51-69 (EFMA 2011 conference draft is free)",
+    "url": "https://www.tandfonline.com/doi/abs/10.2469/faj.v68.n2.4",
+    "pdf_url": "https://www.efmaefm.org/0efmameetings/efma%20annual%20meetings/2011-Braga/papers/0361.pdf",
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "European single stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free: open the EFMA 2011 Braga conference draft PDF (link in pdf_url). The published FAJ version is paywalled, so the conference draft is enough. Search results show it was also circulated as paper 0361 at EFMA 2011.",
+    "what_it_should_contain": "European stocks, 1997 to June 2010, annual and interim announcements. It uses the announcement-day abnormal return and abnormal volume as the surprise measure, instead of analyst forecasts, which are patchy in Europe. It should give quintile-spread tables of future returns, split by large vs small cap and by information uncertainty. Needs single-stock prices, earnings dates and volume for European stocks. We have none of this.",
+    "why_promising": "This fills the 'PEAD in Europe / small and mid caps' gap in the focus list. Its surprise measure needs no analyst-consensus data. That makes it the easiest PEAD variant for us to rebuild later from prices and volume alone. WHY: slow information diffusion (§4). The drift is bigger when information uncertainty is high and in small stocks, where coverage is thin. It lists what would kill the edge: better coverage and faster pricing. Decay risk: sample ends in 2010, and Martineau (already known) says PEAD has faded in the US, so test post-2010.",
+    "note": "Out-of-sample European confirmation of US findings (Brandt et al. 2006, Francis et al. 2007). The abnormal-return surprise is the same idea as the earnings-day gap, so it links to our gap-continuation angle. Our NinjaTrader data has no European single stocks or earnings dates, so the test needs outside data.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "infrequent_rebalancing_return_autocorrelation_and_seasonalit": {
     "title": "Infrequent Rebalancing, Return Autocorrelation, and Seasonality",
     "authors": [
@@ -1749,6 +1878,30 @@
       "month_end_rebalance_es"
     ],
     "skipped_reason": null
+  },
+  "infrequent_rebalancing_risk_deferral_and_equity_returns_at_t": {
+    "title": "Infrequent rebalancing, risk deferral, and equity returns at the turn of the month",
+    "authors": [],
+    "year": 2026,
+    "venue": "ScienceDirect journal article (pii S1042443126000259)",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S1042443126000259",
+    "pdf_url": null,
+    "access": "paywalled",
+    "priority": 2,
+    "instruments": [
+      "S&P 500 index (market-timing test)",
+      "30 country equity indices"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Open the ScienceDirect abstract page (pii S1042443126000259). It is probably paywalled, so try the university library or the authors' SSRN/working-paper version if one exists. Search the exact title on SSRN.",
+    "what_it_should_contain": "Turn-of-the-month returns in 30 countries over 1994-2023, tied to infrequent rebalancing and 'risk deferral'. A US test holds the S&P 500 on turn-of-month days and short-term bills otherwise. A search snippet reports an alpha of 0.45% per month over the full sample after standard risk factors. It should have return tables by day relative to month-end and by decade. The pattern can be tested on ES daily returns built from our 2013-2026 1-minute data.",
+    "why_promising": "It updates turn-of-month with a fresh structural story: portfolios and investors rebalance infrequently, so flows bunch around month-end, and risk is deferred past month-end. That is the playbook's 'institutional constraint / liquidity constraint' pattern. The known Harvey-Mazzoleni-Melone, Closing-the-Question and Dash-for-Cash papers cover the flow channel. This one adds the cross-country sample and the claim that the effect persists despite ETFs and futures. Our test: ES long on the last day and first 3 days of the month (check pre/post 2020 and 2022), with 1-contract sizing, and compare against 'always long ES in the same windows'. What would kill the edge: arbitrage capacity, flow changes (more automated or daily rebalancing). Beta check: this is a long-only strategy, so test it in down years and against market beta.",
+    "note": "Authors not confirmed in search results. Pablo should fill them in when he opens the page.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
   },
   "intra_day_momentum": {
     "title": "Intra-Day Momentum",
@@ -1959,6 +2112,35 @@
     "read_by": "claude_manual_7_2026-11-17",
     "skipped_reason": "Supports conditioning the LETF close specs on the volatility regime (AvgRange tercile).",
     "attempts": 0
+  },
+  "intraday_spillovers_across_global_sessions_and_machine_learn": {
+    "title": "Intraday spillovers across global sessions and machine-learning forecasts of U.S. equity index futures ranges",
+    "authors": [
+      "Ammar Sodikov",
+      "João Victor Loose",
+      "Wouter van Heeswijk",
+      "Marcos Machado"
+    ],
+    "year": 2026,
+    "venue": "ScienceDirect journal article (2026); replication code on GitHub",
+    "url": "https://www.sciencedirect.com/science/article/pii/S3050700626001027",
+    "pdf_url": null,
+    "access": "unknown",
+    "priority": 1,
+    "instruments": [
+      "NQ",
+      "ES (gap statistic)"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Open the ScienceDirect page (pii S3050700626001027) and check for a free PDF link or open-access badge. Replication code and data are at github.com/ammaradolcevita/nq-volatility-forecasting. Pablo can use the repo's documented predictor set if the PDF is paywalled.",
+    "what_it_should_contain": "30-minute NQ OHLCV from 2009-2025, split into Asian, London and NY-morning sessions. It should include forecasts of the NY-morning range from HAR benchmarks, regularised regression, tree models and LSTM. Predictors are Asia/London session activity, the opening gap, recent NY ranges, calendar effects and scheduled US macro announcements. A search snippet also reports overnight gap midpoints being reached by 11:00 ET on about 70% of days. Expect out-of-sample R2 tables by period and a feature-importance ranking. Our NQ 1-minute data starts in 2021-07 and ES 1-minute in 2013, so most of this is testable on NQ/ES minute bars.",
+    "why_promising": "Finding: what happens in the Asian and London sessions, plus the opening gap, helps forecast the size of the NY morning range, and simple session features matter more than model complexity. Structural WHY: information arrives while the US is closed and is digested over the open (the playbook's overnight-information pattern), and liquidity is segmented by session. The tradable use is not direction but sizing. Use the forecast range to set the ORB/noise-band width, the stops, and the volatility-target position size. It also gives a base rate for gap-midpoint fills. What would kill the edge: session liquidity changing, for example 23-hour trading in equities. Decay risk is low because it is a volatility effect, not a return anomaly. Caveat: out-of-sample R2 varies a lot across periods.",
+    "note": "NQ-specific and very recent. The ScienceDirect PDF may be paywalled. Pablo should check before relying on it.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
   },
   "intraday_time_series_momentum_global_evidence_and_links_to_m": {
     "title": "Intraday time series momentum: Global evidence and links to market characteristics",
@@ -2403,9 +2585,14 @@
     "note": "Complements the 'Intraday Momentum' and 'Hedging Demand' papers already known; adds the rolling-window decay and the Friday and lunch findings.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/market_predictability_before_the_closing_bell_rings.md",
+    "updated": "2026-12-08",
+    "strategies": [],
+    "skipped_reason": "The paper was not read: the fetch failed, so we have only the title. That gives no verified finding, sample, market, period or WHY, and the playbook requires a finding plus a WHY before writing rules. The likely topic (earlier moves in the day predicting the last 30 minutes, through closing rebalancing and hedging flows) is already covered by noise_area_last_half_hour_es, letf_close_rebalance_continuation_nq, letf_flow_to_depth_last_hour_es, letf_anticipation_migration_es, letf_relative_flow_spread_nq_es and close_reversal_overnight_es, and the expiry-day angle by opex_regime_switch_es. A spec from the title alone would duplicate these. Action: re-run the Reader with the MDPI PDF or another copy (DOI 10.3390/risks12110180), then re-submit to the Strategist. Write a spec only if the paper gives a new signal window (for example, Gao et al.'s prior-close-to-10:00 return predicting 15:30-16:00, which no existing spec uses exactly), a new market or universe, or a new conditioning variable."
   },
   "market_return_around_the_clock_a_puzzle": {
     "title": "Market Return Around the Clock: A Puzzle",
@@ -3461,6 +3648,38 @@
     "skipped_reason": "Stock-level, China.",
     "attempts": 0
   },
+  "real_time_price_discovery_in_global_stock_bond_and_foreign_e": {
+    "title": "Real-time price discovery in global stock, bond and foreign exchange markets",
+    "authors": [
+      "Torben G. Andersen",
+      "Tim Bollerslev",
+      "Francis X. Diebold",
+      "Clara Vega"
+    ],
+    "year": 2007,
+    "venue": "Journal of International Economics (2007); Federal Reserve IFDP 871 (2006) working-paper version",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022199607000608",
+    "pdf_url": "https://www.sas.upenn.edu/~fdiebold/papers/paper61/abdv2_062804.pdf",
+    "access": "open_pdf",
+    "priority": 3,
+    "instruments": [
+      "S&P 500 futures",
+      "DAX futures",
+      "FTSE futures",
+      "Treasury bond futures",
+      "FX"
+    ],
+    "testable_on_our_data": "partial",
+    "where_to_get_it": "Free PDF from Diebold's page (sas.upenn.edu link) or the Fed IFDP 871 PDF at federalreserve.gov/pubs/ifdp/2006/871/ifdp871.pdf. The journal page is ScienceDirect.",
+    "what_it_should_contain": "High-frequency futures reactions around real-time US macro announcements (expectations vs realisations, from the MMS survey). It shows news produces conditional jumps and that equity reactions depend on the business-cycle state, with different stock-bond reactions in expansions and contractions. Tables give regression coefficients by announcement and by business-cycle stage, and the speed of adjustment. We need macro-surprise data (consensus vs actual for CPI, NFP and others), which we don't have. Our ES/NQ minute bars cover only the price side.",
+    "why_promising": "Background reading for the macro-event theme. Finding: announcement surprises move index futures within minutes, and the sign depends on the business-cycle state (good news can be bad news for stocks in expansions). Structural WHY: scheduled public information and its slow interaction with discount-rate versus cash-flow effects. Our notes say scheduled-event drifts must be conditioned on volatility or regime, not tested unconditionally. This paper supports conditioning on the macro state. It is old (2003-era sample) and prices adjust fast, so the tradable edge is small. What would kill the edge: faster algorithms absorbing news in seconds. Use it to design the event-window and state-filter tests, not as a rule source.",
+    "note": "Background (priority 3). The 'Asset Returns and Scheduled Macroeconomic News Announcements' paper is already known. This one adds the state-dependent futures evidence.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "regime_dependent_opening_range_breakout_returns_in_nasdaq_10": {
     "title": "Regime-dependent opening range breakout returns in Nasdaq-100 futures: a pre-registered study with a complete negative-result registry",
     "authors": [
@@ -3542,6 +3761,34 @@
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "Strong evidence against the PEAD stock specs (pead_long, pead_next_announcement, pead_*): treat them as parked."
   },
+  "retail_investors_contrarian_behavior_around_news_attention_a": {
+    "title": "Retail Investors' Contrarian Behavior Around News, Attention, and the Momentum Effect",
+    "authors": [
+      "Patrick Luo",
+      "Enrichetta Ravina",
+      "Marco C. Sammon",
+      "Luis M. Viceira"
+    ],
+    "year": 2025,
+    "venue": "NBER Working Paper 34086",
+    "url": "https://www.nber.org/papers/w34086",
+    "pdf_url": "https://www.nber.org/system/files/working_papers/w34086/w34086.pdf",
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "US single stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free: go to the NBER page for w34086 and click the PDF link (direct PDF in pdf_url). Earlier versions are on Luis Viceira's Harvard page and the Chicago Fed working paper 2023-34.",
+    "what_it_should_contain": "A panel of US retail brokerage accounts. It should show retail trading after large earnings surprises and the PEAD and momentum returns double-sorted by retail trading intensity, size and institutional ownership. Needs earnings surprises, stock returns and retail order-flow data. We have none of this.",
+    "why_promising": "It is a recent paper on PEAD and momentum that gives a new WHY (§4 'forced or predictable trader'). Retail investors trade as contrarians after big surprises, which slows the price adjustment. The abstract says PEAD and momentum show up mainly where retail trading intensity is high. So the filter is who is on the other side, not just the size of the surprise. Edge killers: retail turning trend-following, or retail flow data becoming widely tradable. Small caps show stronger PEAD and large caps almost none, which agrees with our small/mid-cap framing. Published 2025, so decay risk is low.",
+    "note": "Read it for the conditioning variable: retail net flow after the announcement as a PEAD filter. Alongside Martineau (already known), it explains where PEAD survives. Check the data needs before committing, because retail flow data is hard to get.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "return_differences_between_trading_and_non_trading_hours_lik": {
     "title": "Return Differences between Trading and Non-trading Hours: Like Night and Day",
     "authors": [
@@ -3581,6 +3828,32 @@
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "No strategy; supports using volume (e.g. relative opening volume) as an information-arrival gauge."
   },
+  "returns_to_buying_winners_and_selling_losers_implications_fo": {
+    "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+    "authors": [
+      "Narasimhan Jegadeesh",
+      "Sheridan Titman"
+    ],
+    "year": 1993,
+    "venue": "Journal of Finance 48(1), 65-91",
+    "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+    "pdf_url": "https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf",
+    "access": "open_pdf",
+    "priority": 3,
+    "instruments": [
+      "US single stocks (NYSE/AMEX)"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free copy: University of Houston course page PDF (pdf_url); another copy is at moneytothemasses.com/wp-content/uploads/2014/08/Jegadeesh_Titman_1993.pdf. Official version is on the Wiley Online Library (DOI above), which may be paywalled.",
+    "what_it_should_contain": "US stocks, 1965 to 1989. It tests J-month formation and K-month holding strategies (3 to 12 months), with equal-weighted decile portfolios. It should give returns over the 36 months after formation and the announcement-period returns of past winners vs losers. Needs monthly stock returns (CRSP).",
+    "why_promising": "This is the original cross-sectional momentum paper. The abstract finds that strategies that buy past winners and sell past losers earn significant positive returns over 3 to 12 month holds, and that part of the profit fades in the following year. Its earnings-announcement test links momentum to PEAD: past winners earn higher announcement returns for the next 7 months and lower for months 8 to 20. That is the underreaction WHY (§4 'slow information diffusion'). Decay risk is high: it is a 1993 paper and one of the most exploited anomalies. Treat it as background for the momentum and 52-week-high papers already in the known list.",
+    "note": "Background reading, priority 3. It is not new, but it ties momentum to earnings announcements and gives the baseline J/K parameter grid. Cross-sectional momentum on single stocks needs stock data we do not hold. It can only be tested loosely on index futures.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
+  },
   "reversal_momentum_and_intraday_returns": {
     "title": "Reversal, Momentum and Intraday Returns",
     "authors": [
@@ -3610,6 +3883,35 @@
     "updated": "2026-11-01",
     "read_by": "claude_manual_3_2026-11-01",
     "skipped_reason": "Cross-sectional; index cousin = morning trend / afternoon mean reversion, already partly in specs."
+  },
+  "reversals_and_the_returns_to_liquidity_provision": {
+    "title": "Reversals and the Returns to Liquidity Provision",
+    "authors": [
+      "Wei Dai",
+      "Mamdouh Medhat",
+      "Robert Novy-Marx",
+      "Savina Rizova"
+    ],
+    "year": 2024,
+    "venue": "Financial Analysts Journal 80(2), 122-151; NBER WP 30917; SSRN 4339591",
+    "url": "https://www.nber.org/papers/w30917",
+    "pdf_url": "http://www.nber.org/papers/w30917.pdf",
+    "access": "open_pdf",
+    "priority": 1,
+    "instruments": [
+      "US single stocks (NYSE/AMEX/Nasdaq)",
+      "international stocks"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "Free: NBER w30917 page, click the PDF (pdf_url). Also on SSRN as abstract_id 4339591: click 'Download This Paper' (SSRN author page shows a free PDF). The FAJ version is paywalled.",
+    "what_it_should_contain": "US stocks, January 1973 to December 2021. Short-run reversal (1, 5 and 21 day) sorted by size, volatility and turnover. It uses industry-relative returns that exclude the 3-day earnings window. It should give return profiles over time for each sort, and show that average reversal profits have shrunk over the last 20 years. Needs daily single-stock returns, volume, industry codes and earnings dates.",
+    "why_promising": "The WHY is clear: liquidity provision. Sellers who need liquidity push prices down, and providers who buy are paid when prices recover (§4 'liquidity premium / constraints on large orders'). The paper shows which stocks the premium sits in: high-volatility stocks revert faster, and low-turnover stocks revert more slowly but more strongly. It also shows that removing earnings-announcement returns and industry momentum gives a cleaner reversal signal. The edge dies where liquidity gets better, and the paper says reversals have weakened. That is the decay warning. It is more careful than the headline reversal papers.",
+    "note": "Complements Nagel 'Evaporating Liquidity' and Avramov et al. (both already known). Our ES/NQ data can only test the index-level version of the idea. Still worth reading for the filter design: skip earnings windows, use industry-relative returns, condition on volatility and turnover.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
   },
   "rolling_over_equity_futures_a_study_in_four_countries": {
     "title": "Rolling Over Equity Futures: A Study in Four Countries",
@@ -3873,6 +4175,33 @@
     "updated": "2026-11-01",
     "read_by": "claude_manual_2026-11-01",
     "skipped_reason": "Methodological/negative result: a cost hurdle (~2 NQ pts per round trip) for all NQ intraday tests; no strategy."
+  },
+  "supply_and_demand_shifts_in_the_shorting_market": {
+    "title": "Supply and Demand Shifts in the Shorting Market",
+    "authors": [
+      "Lauren Cohen",
+      "Karl B. Diether",
+      "Christopher J. Malloy"
+    ],
+    "year": 2007,
+    "venue": "Journal of Finance 62(5), 2061-2096; SSRN 672381",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=672381",
+    "pdf_url": "https://www.cis.upenn.edu/~mkearns/finread/cohen.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "US single stocks (NYSE/AMEX/Nasdaq)"
+    ],
+    "testable_on_our_data": "no",
+    "where_to_get_it": "SSRN abstract 672381, click 'Download This Paper'. A free copy of the working paper is also at the Upenn link in pdf_url, and the published JF version is at tevgeniou.github.io/EquityRiskFactors/bibliography/ShortFactor.pdf.",
+    "what_it_should_contain": "Proprietary stock-loan fees and quantities from a large institutional lender, split into demand-in, demand-out, supply-in and supply-out shift portfolios. It should give monthly portfolio returns, weekly and monthly abnormal-return regressions, and a trading-strategy table. Needs stock-loan fee and quantity data. We have none, though the paper's idea can be approximated with free proxies such as short interest and days-to-cover.",
+    "why_promising": "Fills the borrow-fees and short-interest focus area with a paper that separates demand from supply for borrowing. The abstract says an increase in shorting demand leads to negative abnormal returns of about 2.98% the following month. WHY: shorting demand carries private information, and shorting costs let overpricing persist (§4 'constraint'). It differs from the already-known Loan Fee and Days-to-Cover papers because it tells you to trade changes in demand, not levels. The edge fades if borrow data gets widely available. It is a 2007 paper, so check post-2010 data.",
+    "note": "The 'events beat states' lesson from the gamma study applies here: shifts in demand matter more than levels. Treat it as the reference design before looking for current free proxies for borrow data.",
+    "track": "stocks",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
   },
   "the_52_week_high_and_momentum_investing": {
     "title": "The 52-Week High and Momentum Investing",
@@ -4946,6 +5275,31 @@
     "status": "queued",
     "attempts": 0,
     "added": "2026-12-01"
+  },
+  "volume_driven_time_of_day_effects_in_intraday_volatility_mod": {
+    "title": "Volume-driven time-of-day effects in intraday volatility models",
+    "authors": [],
+    "year": 2025,
+    "venue": "Örebro University School of Business Working Paper 14/2025",
+    "url": "https://ideas.repec.org/p/hhs/oruesi/2025_014.html",
+    "pdf_url": "https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2025/wp-14-2025.pdf",
+    "access": "open_pdf",
+    "priority": 2,
+    "instruments": [
+      "equity index futures",
+      "also currencies",
+      "also WTI (commodity)"
+    ],
+    "testable_on_our_data": "yes",
+    "where_to_get_it": "Download the PDF directly from the oru.se working-paper link, or open the RePEc/IDEAS page and click the download link.",
+    "what_it_should_contain": "A high-frequency stochastic volatility model with a persistent component, intraday periodicity and a lagged-volume term, tested on intraday futures data. It has out-of-sample Mincer-Zarnowitz forecast comparisons against GARCH and standard stochastic volatility, plus volatility-managed portfolio results by asset. The abstract says the benefit is largest in equity index futures, where Sharpe more than triples compared with GARCH or standard stochastic volatility. It needs 1-minute price and volume, which we have for ES (2013-2026) and NQ (2021-2026).",
+    "why_promising": "This fills the sizing gap in the focus list. It gives a way to estimate intraday volatility, using volume-conditioned time-of-day seasonality, for volatility targeting (contracts = risk / forecast volatility). It supports the playbook's use of Moreira-Muir and Harvey et al. Structural WHY: volatility clusters and follows trading activity, so scaling risk by a forecast of it smooths results. It could also supply the 'range' used to size ORB and noise-band trades. Caveat: it is a forecasting paper, not a trading rule. Gains are measured against weak benchmarks (GARCH/SV), so test it against a simple trailing-ATR or 15-session ATR benchmark first. Cederburg et al. found that volatility-managed portfolios often fail out of sample in real time, so the same check applies here.",
+    "note": "Authors not confirmed in search results. Pablo should add them from the PDF.",
+    "track": "index_futures",
+    "origin": "librarian",
+    "status": "queued",
+    "attempts": 0,
+    "added": "2026-12-08"
   },
   "volume_weighted_average_price_vwap_the_holy_grail_for_day_tr": {
     "title": "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems",
