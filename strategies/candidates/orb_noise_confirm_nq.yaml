@@ -1,0 +1,124 @@
+id: orb_noise_confirm_nq
+name: >-
+  ORB confirmed by the noise band (15-min OR break only when price is also outside the Zarattini band
+  and VWAP)
+status: spec
+source:
+  kind: transcript
+  ref: >-
+    Instagram reel (bennnytrades, TradeX QuantORB + Beat-the-Market filter, Dec 2026); TradingView 'Jilly's
+    ORB + Noise Band' (MNQ backtest 2021-Sep 2026)
+  papers:
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    venue: SFI Research Paper 24-97
+    year: 2024
+  - title: Noise-Band Intraday Momentum in Nasdaq-100 Futures
+    authors:
+    - Justin Chuk
+    venue: SSRN 7609644
+    year: 2026
+finding: >-
+  Third-party MNQ backtest (1-min, Jan 2021-Sep 2026, $1.80 RT): ORB + noise band PF 1.64, 631 trades,
+  max DD $1,744; noise band alone PF 1.54 (DD $2,544); ORB alone PF 1.18 (DD $6,038). Out-of-sample 2024-2026
+  PF 1.52, about equal to noise band alone.
+why: >-
+  A break of the opening range is only a real break when the move is also larger than the normal move
+  for that time of day (noise band) — that filters out the ordinary-noise breaks that make plain ORB weak;
+  the noise-band momentum itself comes from hedging/institutional flows (Zarattini 2024, Baltussen 2021).
+what_would_kill_it: >-
+  The ORB adds nothing beyond the noise band (same result as noise_area_momentum_es on NQ) or only cuts
+  drawdown by trading less; ES behaves like Vault Break (no edge); stop slippage on wide stops.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: America/New_York
+  universe: NQ 2021-07-2023-12 primary, ES 2014-2023 check (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    Opening range = 09:30-09:45 ET high/low. At each 15-min checkpoint (09:45, 10:00, ... 14:00) using
+    the bar CLOSE: go long if close > OR high AND close > upper noise band AND close > session VWAP (09:30-anchored).
+    Fill next bar open. One trade per day.
+  short: 'Mirror: close < OR low AND < lower noise band AND < VWAP.'
+  filters:
+  - >-
+    Noise band = Zarattini: sigma(t) = average |close(t)/open − 1| at the same minute over the prior 14
+    sessions (variant 20), band = max/min(open, prior close) × (1 ± sigma); variant k = 1.25 multiplier
+  - >-
+    Gold-candle rule from the video: the OR breakout candle alone is NOT a signal; it must be confirmed
+    by the momentum line at a checkpoint
+exit:
+  stop_loss: 'Base: opposite OR side. Variants: OR mid; nearer of band/VWAP trailing (Chuk)'
+  take_profit: 'Base: 1R. Variant: none (time exit) and the rolling ''Protection'' level from ORB_TARGET_STATS_STUDY'
+  time_exit: 15:45 ET (variant 15:55)
+  other:
+  - Report max adverse excursion; wide-stop days vs a $2,500 EOD drawdown limit
+position_sizing:
+  development: 1 MNQ / 1 MES
+  live: Volatility sizing
+parameters:
+- name: checkpoint_interval
+  default: 15 min
+  test_range: 15, 30
+  source: video/TradingView script; 30 = Zarattini
+- name: stop
+  default: opposite OR side
+  test_range: opposite side, OR mid, band/VWAP trail
+  source: pre-registered
+- name: target
+  default: 1R
+  test_range: 1R, none, Protection
+  source: video uses 1:1
+open_questions:
+- >-
+  Does the ORB condition add edge over noise_area_momentum_es on the SAME days, or only reduce trades/drawdown?
+- Is the OR trigger buffer (OR ± 0.3 × ATR(9, 5-min) in the TradingView script) needed?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  extra_checks:
+  - Development data only; 2024+ protected
+  - 'Three-way comparison on identical days: ORB alone vs noise band alone vs ORB + noise band'
+  - Random-direction baseline
+  - 2x slippage and +1 pt on every stop fill
+data_requirements:
+- NQ/ES 1-min
+data_available: 'yes'
+expectations:
+- Fewer trades than ORB alone (~half); PF gain should come from avoiding noise breaks
+variants:
+- 3 stops × 3 targets × 2 checkpoint intervals = 18 configs, pre-registered
+related_strategies:
+- noise_area_momentum_es
+- vault_break
+- orb_long_only
+- first_bar_direction_orb
+- overnight_bias_orb
+notes:
+- >-
+  The TradeX QuantORB script itself (invite-only) has no momentum filter — the reel overlays the Beat-the-Market
+  noise-band line on it.
+- >-
+  TradingView backtest is third-party, hypothetical fills, and its 2024-2026 'out-of-sample' is our protected
+  period; treat as the hypothesis, not evidence.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 4
+    testability: 5
+    overfit_resistance: 3
+  verdict: refine
+  reasons: >-
+    Directly testable; combines two things we already know (Vault Break fails on ES, noise band works
+    on NQ) — the test answers whether ORB adds anything.
+  required_changes: Quick screen on NQ with the three-way comparison first.
+  copies_the_paper: false
+  reviewer: Claude (chat, 2026-12-10)
