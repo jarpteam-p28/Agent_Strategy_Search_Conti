@@ -1,0 +1,127 @@
+id: orb_regime_filter_nq
+name: ORB 5/15/30 with volatility-regime and trend filters (TradeX 'Intraday 4.1' style)
+status: spec
+source:
+  kind: transcript
+  ref: >-
+    Instagram reels (bennnytrades, TradeX QuantORB 'High Probability Filters', Dec 2026): walk-forward
+    screenshot of 'ORB X Intraday 4.1 (HP #3 Supertrend, as shipped)' on MNQ 15-min
+  papers:
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    venue: SFI Research Paper 24-97
+    year: 2024
+  - title: Opening range breakout on Nasdaq-100 futures (pre-registered, real orders)
+    authors:
+    - Ludwig J Marx
+    venue: QuantConnect forum
+    year: 2026
+finding: >-
+  Vendor walk-forward (MNQ 15-min, Apr 2020-Dec 2024, $1 RT + 1 tick, $500 risk): net +$42,706, PF 1.23,
+  ~55% wins, avg win ≈ avg loss (1:1), 77 of 77 stop settings profitable; rolling 14-month in-sample →
+  6-month out-of-sample: 7 of 8 windows up, +$33,741 with FIXED settings vs +$17,992 when re-optimized;
+  latest window (2026) −$7,471; Monte Carlo worst drawdown median −$7,543, 1-in-20 −$11,726. Independent
+  pre-registered NQ ORB (Marx) failed out of sample 2015-2019; ORB returns depend on the day's range —
+  losing on the quietest fifth of days, winning on the widest fifth.
+why: >-
+  Breakouts only pay on trending/expanding days (Lundström; Marx: quiet-day losses); a volatility-regime
+  filter should remove chop days where the break reverses.
+what_would_kill_it: >-
+  Filters chosen on the same data; the regime filter only works with information known after the close;
+  2015-2019-type quiet regimes; drawdown ($7-12K at his size) far beyond a $2,500 prop limit.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: America/New_York
+  universe: NQ 2021-07-2023-12, ES 2014-2023 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    OR = first 5, 15 or 30 minutes from 09:30 ET. Go long on the first 15-min (or 5-min for OR5) CLOSE
+    above the OR high before 12:00 ET, fill next bar open; one trade per day.
+  short: Mirror below the OR low.
+  filters:
+  - 'F0: none (baseline)'
+  - >-
+    F1 volatility regime (known before the trade): OR width between 0.3× and 2.5× ATR(14) of the entry
+    timeframe — Algorithmic Token rule
+  - >-
+    F2 volatility regime: prior-day AvgRange (Conti, 15 sessions) in the top two terciles (cutoffs from
+    2014-2018 / NQ 2021-H1)
+  - >-
+    F3 trend overlay: Supertrend(10, 3) on the entry timeframe agrees with the break direction (the vendor's
+    'HP #3 Supertrend')
+  - >-
+    F4 momentum confirm: close also outside the Zarattini noise band and on the VWAP side (see orb_noise_confirm_nq)
+exit:
+  stop_loss: 'Base: opposite OR side; variants 50% and 100% of OR width from entry'
+  take_profit: 1R (vendor and video trades are 1:1)
+  time_exit: 15:55 ET
+  other:
+  - Break-even after +0.5R variant
+position_sizing:
+  development: 1 contract
+  live: Fixed $ risk per trade (vendor default $500-750) → contracts = risk ÷ (stop distance × $2)
+parameters:
+- name: or_minutes
+  default: 15
+  test_range: 5, 15, 30
+  source: video caption asks which is best
+- name: filter
+  default: F0
+  test_range: F0, F1, F2, F3, F4, F1+F3
+  source: pre-registered set (6)
+- name: stop
+  default: opposite OR side
+  test_range: opposite side, 50% OR, 100% OR
+  source: vendor heatmap
+open_questions:
+- Which OR length? (3 × 6 × 3 = 54 configs — report all, pick nothing on 2024+)
+- Does any filter beat F0 on the random-direction baseline, or does it only cut trades?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  extra_checks:
+  - Development data only; 2024+ protected
+  - Deflated Sharpe for 54 configs
+  - Fixed-settings walk-forward (14-month IS → 6-month OOS) like the vendor's
+  - 'Prop check: P(breach $2,500 EOD drawdown) at 1 MNQ'
+data_requirements:
+- NQ/ES 1-min
+data_available: 'yes'
+expectations:
+- >-
+  Edge, if any, concentrated in high-volatility days; plain ORB near break-even after costs (Mesfin, Marx)
+variants:
+- 54 pre-registered configs
+related_strategies:
+- orb_noise_confirm_nq
+- orb_long_only
+- first_bar_direction_orb
+- vault_break
+- noise_area_momentum_es
+notes:
+- >-
+  Vendor figures are from his own screenshots (TradeStation walk-forward); invite-only code, rules not
+  public. His sample ends in our protected period.
+- >-
+  Fixed settings beat re-optimizing (+$33.7K vs +$18.0K) — consistent with the Conti rule of few dials
+  and plateaus.
+review:
+  scores:
+    why_strength: 3
+    persistence: 2
+    simplicity: 4
+    testability: 5
+    overfit_resistance: 2
+  verdict: refine
+  reasons: Answers the 5/15/30 question and whether regime filters help, on our own data.
+  required_changes: Report all 54 configs; judge with deflated Sharpe.
+  copies_the_paper: false
+  reviewer: Claude (chat, 2026-12-10)
