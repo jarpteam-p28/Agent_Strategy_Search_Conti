@@ -1,0 +1,118 @@
+id: session_orb_asia_london_nq
+name: Session ORB at the Tokyo and London opens (Asia range / London range breakout, continuation vs fade)
+status: spec
+source:
+  kind: paper
+  ref: papers/summaries/night_moves_is_the_overnight_drift_the_grandmother_of_all_ma.md
+  papers:
+  - title: 'Night Moves: Is the Overnight Drift the Grandmother of All Market Anomalies?'
+    authors:
+    - Nina Boyarchenko
+    - Lars C. Larsen
+    - Paul Whelan
+    venue: NY Fed SR 917
+    year: 2022
+  - title: Structural Limits of OHLCV-Based Intraday Momentum Signals in MNQ Futures
+    authors:
+    - Mathias Mesfin
+    venue: arXiv 2605.04004
+    year: 2026
+  - title: The opening-range breakout paper, replicated on five indices (incl. DAX, FTSE)
+    authors:
+    - MQL5 blog
+    venue: mql5.com
+    year: 2026
+finding: >-
+  Only weak evidence for session ORBs: first-5-min ORB replicated on DAX/FTSE/NQ is ~+0.1R over random
+  direction but ≈ 0 net of costs; DAX first-hour ORB 2010-2023 needs ~2× its average trade to cover costs.
+  On MNQ, Asia 'expansion' bars REVERSE (t = −11.5) and Asia-range liquidity grabs fail both ways; a London-session
+  signal (regime-gated, 60-75 min hold) survived out of sample (t = 4.3). ES has a strong 02:00-03:00
+  ET (Europe cash open) up-drift, mainly after US-close selling.
+why: >-
+  Liquidity and information arrive in bursts at each cash open (Tokyo 19:00/20:00 ET, Frankfurt/London
+  02:00/03:00 ET); dealers who carried US-close inventory unload into European liquidity (Night Moves).
+what_would_kill_it: >-
+  Thin overnight volume → wide effective costs relative to small overnight ranges; edge is reversal, not
+  breakout (Mesfin); DST shifts misalign the windows.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: America/New_York
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    Three pre-registered session setups, each one trade per night: (A) TOKYO ORB: OR = first 15 min after
+    the Tokyo cash open (19:00 ET winter / 20:00 ET summer); long on a 5-min close above OR high before
+    22:00 ET. (B) LONDON ORB: OR = first 15 min after the Frankfurt/London cash open (02:00 / 03:00 ET
+    by DST); long on a 5-min close above OR high before 05:00 ET. (C) ASIA-RANGE BREAK at London: Asia
+    range = 18:00-02:00 ET high/low; long on the first 5-min close above it between 02:00 and 05:00 ET.
+  short: >-
+    Mirror for each. FADE twin for (B) and (C): trade the opposite direction after the break, stop beyond
+    the break extreme (Mesfin: Asia expansions reverse).
+  filters:
+  - 'Optional: only trade (B)/(C) longs after a negative US close imbalance (Night Moves buy-the-dip)'
+  - 'Optional: OR width between 0.3× and 2.5× ATR(14, 5-min)'
+exit:
+  stop_loss: Opposite OR side (A, B); opposite side of the Asia range or 1× OR width (C)
+  take_profit: 1R base; variant none
+  time_exit: (A) 01:59 ET; (B, C) 09:29 ET — flat before the US open
+  other:
+  - Report each DST alignment separately
+position_sizing:
+  development: 1 contract
+  live: Fixed $ risk
+parameters:
+- name: setup
+  default: B
+  test_range: A, B, C (+ fade twins for B, C)
+  source: pre-registered
+- name: or_minutes
+  default: 15
+  test_range: 5, 15, 30
+  source: same grid as orb_regime_filter_nq
+open_questions:
+- Is the London move a continuation (breakout) or a reversal (fade)?
+- >-
+  Does anything survive costs given small overnight ranges (gross points per trade vs ~1 pt ES / ~2 pts
+  NQ round trip)?
+validation:
+  in_sample_pct: 80
+  monte_carlo_reshuffle_runs: 10000
+  monte_carlo_bootstrap_runs: 20000
+  extra_checks:
+  - Development data only; 2024+ protected
+  - Random-direction baseline at the same times
+  - Gross points per trade vs costs reported first — kill if gross < 2× cost
+data_requirements:
+- ES/NQ 1-min including the overnight (Globex) session
+data_available: 'yes'
+expectations:
+- Likely fails on costs for (A); (B)/(C) worth checking as continuation vs fade
+variants:
+- 5 setups × 3 OR lengths = 15 configs
+related_strategies:
+- europe_open_long_es
+- overnight_bias_orb
+- orb_overnight_session
+- noise_area_overnight_es
+- orb_regime_filter_nq
+notes:
+- >-
+  No academic paper tests a Tokyo- or London-open ORB on US index futures; references are practitioner
+  replications and our own Night Moves / Mesfin reads.
+- Use exchange-local opens converted to ET each day (DST in US, UK and none in Japan).
+review:
+  scores:
+    why_strength: 3
+    persistence: 2
+    simplicity: 4
+    testability: 5
+    overfit_resistance: 3
+  verdict: refine
+  reasons: Cheap to test on our 1-min data; answers whether a robot at Asia/London opens has any edge.
+  required_changes: Report gross vs cost first.
+  copies_the_paper: false
+  reviewer: Claude (chat, 2026-12-10)
