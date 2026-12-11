@@ -1,0 +1,128 @@
+id: first_bar_overnight_bias_high_vol_combo
+name: First 5-min bar direction × overnight bias agreement × high-volatility days (ES/NQ)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: first 5-min bar direction (Tsai et al. 2019) |
+    overnight bias (Conti overnight_bias_orb) | wide-range regime (Gao et al. 2018; Marx 2026)
+  papers:
+  - title: Assessing the Profitability of Timely Opening Range Breakout
+    authors:
+    - Yi-Cheng Tsai
+    - Mu-En Wu
+    - Jia-Hao Syu
+    - Chin-Laung Lei
+    year: 2019
+    note: '>8%/yr after costs on E-mini indices 2001-2013'
+  - title: Market Intraday Momentum
+    authors:
+    - Lei Gao
+    - Yufeng Han
+    - Sophia Zhengzi Li
+    - Guofu Zhou
+    year: 2018
+    note: first half-hour predicts last half-hour; R² ≈ 2%, up to 4.8% on high-volatility days
+  - title: Opening range breakout on Nasdaq-100 futures (pre-registered, real orders)
+    authors:
+    - Ludwig J Marx
+    year: 2026
+    note: ORB loses on the quietest fifth of days, wins on the widest fifth (via orb_regime_filter_nq)
+finding: >-
+  Timely ORB with very short probe times was profitable on E-mini indices 2001-2013 (Tsai et al.); the
+  first half-hour direction carries information for the rest of the day, more so on volatile days (Gao
+  et al.); ORB wins on wide-range days (Marx).
+why: >-
+  Key 1 (entry): first 5-min bar direction = the opening auction's verdict. Key 2 (agreement): open location
+  vs the overnight range (Conti overnight bias) — if the overnight session already leaned the same way,
+  the open is continuation of global flow rather than a local imbalance. Key 3 (regime): wide-range days.
+  The overnight bias uses information from a different session (Globex), so it is not redundant with the
+  first RTH bar.
+what_would_kill_it: Agreement filter simply halves trades without raising expectancy.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min
+  session: RTH 09:30-16:00 America/New_York
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    First RTH 5-min bar closes above its open AND the 09:30 open is in the upper half of the overnight
+    (18:00-09:29) range AND prior-day AvgRange in top two terciles → buy 09:35 open.
+  short: 'Mirror: bar down AND open in lower half of overnight range.'
+  filters:
+  - Doji filter as parent
+  - >-
+    Regime: AvgRange = Conti 15-session average daily range (midnight-16:00 CT, skip most recent), from
+    vault_break_engine.py; tercile cutoffs fixed on ES 2014-2018 / NQ 2021-07-2022-06 only
+exit:
+  stop_loss: Far extreme of the first 5-min bar
+  take_profit: null
+  time_exit: 15:55 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: regime_cutoff
+  default: top two terciles
+  test_range: top tercile, top two terciles, none
+  source: Gao / Marx
+- name: bias_rule
+  default: upper/lower half
+  test_range: half, upper/lower third
+  source: overnight_bias_orb
+variants: []
+expectations:
+- Combo expectancy > first_bar_direction_orb alone
+data_requirements:
+- ES/NQ 1-min ETH+RTH (have)
+data_available: 'yes'
+open_questions:
+- 'Overnight range definition: 18:00 ET start, or 16:15 after CME reopen?'
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- first_bar_direction_orb
+- overnight_bias_orb
+- orb_regime_filter_nq
+notes:
+- >-
+  Keys: first 5-min bar direction (Tsai et al. 2019) ; overnight bias (Conti overnight_bias_orb) ; wide-range
+  regime (Gao et al. 2018; Marx 2026)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

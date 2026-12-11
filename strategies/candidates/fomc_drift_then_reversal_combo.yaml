@@ -1,0 +1,128 @@
+id: fomc_drift_then_reversal_combo
+name: 'FOMC two-leg: pre-FOMC drift long, then 13:50 reversal against the prior 24h (ES/NQ)'
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: pre-FOMC drift (Lucca-Moench line; Ignatieva &
+    Ohashi 2025) | FOMC announcement reversal (13:50 rule) | uncertainty regime (AvgRange proxy for VIX)
+  papers:
+  - title: The Disappearing Pre-FOMC Announcement Drift
+    authors: []
+    year: null
+    note: >-
+      papers/summaries/the_disappearing_pre_fomc_announcement_drift.md (basis of pre_fomc_drift_uncertainty_es)
+  - title: 'The pre-FOMC announcement drift: short-lived or long-lasting?'
+    authors:
+    - Katja Ignatieva
+    - Kazuhiko Ohashi
+    year: 2025
+    note: 'abstract: drift still present; press-conference effect short-lived'
+  - title: The FOMC Announcement Reversal
+    authors: []
+    year: null
+    note: >-
+      papers/summaries/the_fomc_announcement_reversal.md — 13:50 reversal ~0.18%/announcement net, Sharpe
+      ≈ 0.36 (1997-2020)
+finding: >-
+  Equities drift up into scheduled FOMC announcements (pre-FOMC drift; still present per Ignatieva & Ohashi
+  2025, weaker since ~2015); on decision days a 13:50 ET bet against the prior 24-hour return earned ~0.18%
+  per announcement net (1997-2020).
+why: >-
+  Key 1 (leg A): uncertainty-resolution premium pays for holding into the announcement; Key 2 (leg B):
+  positioning built during the drift unwinds once uncertainty resolves — mechanically linked, opposite
+  sign, non-overlapping times. Key 3 (regime): both should be larger when uncertainty is high (AvgRange
+  above median), the original filter of pre_fomc_drift_uncertainty_es. Running them together tests the
+  single story 'premium in, unwind out'.
+what_would_kill_it: >-
+  The two legs are negatively correlated so the combined P&L is ~0; drift has fully disappeared post-2015.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min
+  session: America/New_York; FOMC calendar days
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    Leg A: buy 14:00 ET on the day before each scheduled decision; sell 13:45 ET decision day. Leg B:
+    at 13:50 ET decision day, buy if ES return from prior-day 13:50 to 13:49 is negative.
+  short: 'Leg B: sell at 13:50 if that 24h return is positive.'
+  filters:
+  - >-
+    Regime: AvgRange on entry day above trailing 250-day median — AvgRange = Conti 15-session average
+    daily range (midnight-16:00 CT, skip most recent), from vault_break_engine.py; tercile cutoffs fixed
+    on ES 2014-2018 / NQ 2021-07-2022-06 only
+  - Scheduled meetings only (public calendar)
+exit:
+  stop_loss: null
+  take_profit: null
+  time_exit: Leg A 13:45 ET decision day; leg B 16:00 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: regime_filter
+  default: above median
+  test_range: above median, none
+  source: pre_fomc_drift_uncertainty_es
+- name: legB_exit
+  default: '16:00'
+  test_range: 15:00, 16:00
+  source: FOMC reversal paper
+variants:
+- Leg B only when leg A was profitable (drift happened → more to unwind)
+expectations:
+- Leg B larger after a positive leg A
+data_requirements:
+- ES/NQ 1-min (have)
+- FOMC calendar (approved)
+data_available: 'yes'
+open_questions:
+- Only ~80 meetings in ES 2014-2023 — power is low; report bootstrap CI
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- pre_fomc_drift_uncertainty_es
+- fomc_announcement_reversal_es
+- fomc_cycle_even_weeks_es
+notes:
+- >-
+  Keys: pre-FOMC drift (Lucca-Moench line; Ignatieva & Ohashi 2025) ; FOMC announcement reversal (13:50
+  rule) ; uncertainty regime (AvgRange proxy for VIX)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

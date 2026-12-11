@@ -1,0 +1,123 @@
+id: month_end_overnight_window_combo
+name: Month-end flow window × hold only the European-open hours (ES)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: month-end cash cycle / rebalancing (Etula et al.
+    Dash for Cash; month_end specs) | European-open window (Bondarenko & Muravyev 2023; Night Moves) |
+    MTD skip (rebalancing sign)
+  papers:
+  - title: 'Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs'
+    authors: []
+    year: null
+    note: >-
+      papers/summaries/dash_for_cash_monthly_market_impact_of_institutional_liquidi.md (basis of month_end_cash_cycle_es)
+  - title: 'Market Return Around the Clock: A Puzzle'
+    authors:
+    - Oleg Bondarenko
+    - Dmitriy Muravyev
+    year: 2023
+    note: 'ES 2004-2018: EU-open window 23:30-03:30 ET earns 7.6%/yr, Sharpe 1.67, t=6.4'
+  - title: 'Night Moves: Is the Overnight Drift the Grandmother of All Market Anomalies?'
+    authors:
+    - Nina Boyarchenko
+    - Lars C. Larsen
+    - Paul Whelan
+    year: 2022
+    note: ES 02:00-03:00 ET 1.48 bp/day, t=7.1; larger after US closing sell imbalances
+finding: >-
+  Month-end institutional cash needs and rebalancing push index prices around the turn of the month (month_end
+  specs; classic TOTM weaker after 1990 per Maberly & Waggoner); separately, ES earns its average return
+  mostly in the 23:30-03:30 ET European-open window.
+why: >-
+  Key 1 (calendar/flow): end-of-month cash-cycle buying creates predictable demand on specific days. Key
+  2 (time-of-day): if overnight returns carry the premium, concentrate the month-end exposure in those
+  hours and avoid RTH noise. Key 3 (conditioning): skip when ES month-to-date is strongly up (rebalancers
+  sell equities then). Calendar flow and time-of-day are independent dimensions — this asks whether the
+  month-end premium also sits in the European-open hours.
+what_would_kill_it: Month-end premium is earned in RTH (e.g. MOC flows) so the overnight-only version
+  misses it.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min
+  session: Globex 23:30-03:30 ET on nights inside the month-end window
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_only
+entry:
+  long: On each night from trading day T-2 to T+3 around month-end, buy at the 23:30 ET bar open.
+  short: null
+  filters:
+  - Skip if ES month-to-date return > +X% (rebalancers sell)
+  - Exchange holiday calendar
+exit:
+  stop_loss: null
+  take_profit: null
+  time_exit: Close of the 03:29 ET bar
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: window
+  default: T-2..T+3
+  test_range: T-1..T+2, T-2..T+3
+  source: month_end_rebalance_es
+- name: mtd_skip_pct
+  default: 3
+  test_range: none, 2, 3
+  source: month_end_rebalance_pressure_es
+variants: []
+expectations:
+- Overnight-only month-end P&L per hour held > RTH-held month-end P&L per hour
+data_requirements:
+- ES/NQ 1-min ETH (have)
+data_available: 'yes'
+open_questions:
+- Is the month-end effect even present in 2014-2023 ES?
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- month_end_rebalance_es
+- month_end_cash_cycle_es
+- europe_open_long_es
+notes:
+- >-
+  Keys: month-end cash cycle / rebalancing (Etula et al. Dash for Cash; month_end specs) ; European-open
+  window (Bondarenko & Muravyev 2023; Night Moves) ; MTD skip (rebalancing sign)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

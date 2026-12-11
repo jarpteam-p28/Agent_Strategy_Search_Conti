@@ -36,3 +36,33 @@ a_closer_look_at_the_short_term_return_reversal · do_brokerage_analysts_recomme
 8. Heterogeneity in Overnight-versus-Intraday Stock-Return Behavior… — SSRN 7443340
 
 Also worth the full PDF (only partly read): End-of-Day Reversal (SSRN 5039009), Does 0DTE Options Trading Increase Volatility? (SSRN 4426358), Improvements to Intraday Momentum (SSRN 5095349).
+
+---
+## Goal B — master list, futures list, combined strategies
+
+### Master list: `handoff/ALL_STRATEGIES_BUNDLE_ADDENDUM_3_2026-12-11.md`
+Continues the numbering from 38 → **53 numbered strategies in the master list** (bundle 1-24, addendum 1 25-31, addendum 2 32-37, addendum 3 38-53).
+- **Tier 9 (single specs added since 2026-11-17):** 38 `orb_noise_confirm_nq`, 39 `orb_regime_filter_nq`, 40 `session_orb_asia_london_nq`, 41 `opex_regime_switch_es`, 42 `atr_state_tail_overlay_es`, 43 `value_area_breakout_es`.
+- `vault_break` and `noise_area_momentum_es` (Dual Noise Zone) are already tested and are listed as reference only (parents of several combos).
+- Parked/not testable on our data (not numbered): letf_flow_to_depth_last_hour_es, letf_rebalance_day_reversal_nq, megacap_earnings_overnight_split_nq, attention_spike_fade_es, letf_decay_harvest_pair, gamma_flip_cross, single-stock specs.
+
+### Futures list: `handoff/FUTURES_STRATEGY_LIST_2026-12-11.md`
+60 futures strategies grouped ES only (4), NQ only (5), ES+NQ (51), with links, timeframe, source, data status, bundle and test status; plus an "other futures" table (GC, CL, ZN/ZB, YM, RTY, DAX/FTSE) listing which strategies/papers would transfer and what data each needs. No results are claimed for any market without data. 11 single-stock/ETF-pair specs listed as excluded.
+
+### Combined strategies (Tier "COMBINED STRATEGIES", 44-53)
+All `source.kind: agent_idea`, status `idea`, ≤3 dials, ablation against each parent on the same days, random-direction baseline, Deflated Sharpe counting all 10 combos' grid cells.
+
+| # | id | keys |
+|---|---|---|
+| 44 | `noise_band_nq_highvol_no_fomc_combo` | noise-band momentum (Chuk 2026) × AvgRange top tercile (Gao; Marx) × skip FOMC days (FOMC reversal) |
+| 45 | `orb15_noise_confirm_wide_range_combo` | ORB-15 × noise-band confirm (Zarattini/Chuk) × wide-range regime (Marx) |
+| 46 | `last_half_hour_momentum_high_vol_combo` | rest-of-day sign (Gao; Baltussen) × noise band at 15:30 × high-vol days |
+| 47 | `close_reversal_high_vol_europe_exit_combo` | fade down last-30 (Jones-Pyun-Wang) × high vol × exit at 03:29 ET Europe open (Bondarenko-Muravyev; Night Moves) |
+| 48 | `fomc_drift_then_reversal_combo` | pre-FOMC drift leg × 13:50 reversal leg × uncertainty regime |
+| 49 | `month_end_overnight_window_combo` | month-end flow window (Etula) × European-open hours only × MTD skip |
+| 50 | `london_orb_after_close_selloff_combo` | London ORB × after US close sell-off (Night Moves) × OR-width filter |
+| 51 | `noise_band_macro_release_day_combo` | noise-band momentum × 08:30 macro days (Andersen et al.) × gap-exhaustion skip |
+| 52 | `overnight_drop_open_reversal_high_vol_combo` | big overnight drop reversal (Yu-Rentzler-Wolf) × high vol (Jones et al.) × news-day skip |
+| 53 | `first_bar_overnight_bias_high_vol_combo` | first 5-min bar (Tsai et al.) × overnight-range bias (Conti) × wide-range days |
+
+Gold/other-futures combos are text-only in the futures list, marked "needs data".

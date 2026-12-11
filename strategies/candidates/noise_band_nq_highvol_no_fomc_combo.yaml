@@ -1,0 +1,147 @@
+id: noise_band_nq_highvol_no_fomc_combo
+name: NQ noise-band momentum × high-volatility regime × skip FOMC days
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: noise-band momentum (Chuk 2026; Zarattini et al.
+    2024) | high-vol regime (Gao et al. 2018; Marx 2026) | skip FOMC (FOMC announcement reversal)
+  papers:
+  - title: Noise-Band Intraday Momentum in Nasdaq-100 Futures
+    authors:
+    - Justin Chuk
+    year: 2026
+    note: >-
+      papers/summaries/noise_band_intraday_momentum_in_nasdaq_100_futures.md — 1 MNQ +$10.26/day net,
+      daily Sharpe 1.14
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for SPY'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    year: 2024
+    note: 'noise band definition; Dual Noise Zone replication: NQ t=2.74, ES ≈ 0 (ES PF 1.08)'
+  - title: Market Intraday Momentum
+    authors:
+    - Lei Gao
+    - Yufeng Han
+    - Sophia Zhengzi Li
+    - Guofu Zhou
+    year: 2018
+    note: first half-hour predicts last half-hour; R² ≈ 2%, up to 4.8% on high-volatility days
+  - title: The FOMC Announcement Reversal
+    authors: []
+    year: null
+    note: >-
+      papers/summaries/the_fomc_announcement_reversal.md — 13:50 reversal ~0.18%/announcement net, Sharpe
+      ≈ 0.36 (1997-2020)
+finding: >-
+  Noise-band momentum is positive on NQ (Chuk 2026 +$10.26/day net on 1 MNQ; Dual Noise Zone NQ t=2.74)
+  but ~0 on ES; intraday momentum predictability is roughly twice as strong on high-volatility days (Gao
+  et al.: R² up to 4.8% vs ≈2%); FOMC decision afternoons tend to REVERSE the prior move (FOMC announcement
+  reversal), which is the opposite of what a momentum stop-and-reverse system wants.
+why: >-
+  Key 1 (entry): forced hedging flow pushes price beyond the noise band and keeps going. Key 2 (regime):
+  that flow scales with volatility — dealers' short-gamma hedging and LETF rebalancing are bigger in absolute
+  terms when daily ranges are wide, so the signal-to-noise of a band break is higher. Key 3 (calendar):
+  on FOMC decision days the 14:00 information shock and the documented reversal replace flow-driven continuation
+  with news-driven repricing. They are complementary: key 2 selects days where the mechanism is strong,
+  key 3 removes days where a different mechanism dominates; neither is a re-statement of the band rule.
+what_would_kill_it: >-
+  Removing low-vol days merely removes days with small P&L in both directions (no change in P&L per unit
+  of risk); FOMC days turn out to be the best momentum days.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: RTH 09:30-16:00 America/New_York (data stored in UTC; convert with DST)
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    Chuk build of noise_area_momentum_es on NQ: 5-min bars; at :00/:30 from 10:00 to 15:30, long if close
+    > UpperBand(t) and > session VWAP; only on days that pass the regime and calendar filters.
+  short: 'Mirror: short if close < LowerBand(t) and < session VWAP.'
+  filters:
+  - >-
+    Regime: prior-day AvgRange in the top tercile (default) — AvgRange = Conti 15-session average daily
+    range (midnight-16:00 CT, skip most recent), from vault_break_engine.py; tercile cutoffs fixed on
+    ES 2014-2018 / NQ 2021-07-2022-06 only
+  - >-
+    Calendar: no trading on scheduled FOMC decision days (public calendar); variant also skips the day
+    before
+  - Everything else exactly as the parent (band VM=1.0, 14-session sigma)
+exit:
+  stop_loss: Resting trailing stop at the nearer of band/VWAP, moved every 5 min (Chuk)
+  take_profit: null
+  time_exit: Flat 15:55 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: regime_cutoff
+  default: top tercile
+  test_range: top tercile, top two terciles
+  source: Gao high-vol days / Marx widest fifth
+- name: fomc_skip
+  default: decision day
+  test_range: decision day, decision day + eve
+  source: FOMC reversal / pre-FOMC drift
+variants:
+- ES as confirmation instrument with frozen NQ rules
+expectations:
+- Combo P&L/day on traded days > parent P&L/day on all days; drawdown lower
+data_requirements:
+- NQ/ES 1-min (have)
+- FOMC calendar (approved)
+data_available: 'yes'
+open_questions:
+- Does the regime filter add on NQ, where the base already works, or only on ES?
+- Is the FOMC skip worth anything given ~8 days/yr?
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- noise_area_momentum_es
+- fomc_announcement_reversal_es
+- pre_fomc_drift_uncertainty_es
+- orb_regime_filter_nq
+notes:
+- >-
+  Keys: noise-band momentum (Chuk 2026; Zarattini et al. 2024) ; high-vol regime (Gao et al. 2018; Marx
+  2026) ; skip FOMC (FOMC announcement reversal)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

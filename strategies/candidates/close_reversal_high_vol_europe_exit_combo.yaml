@@ -1,0 +1,134 @@
+id: close_reversal_high_vol_europe_exit_combo
+name: Close-reversal overnight × high-volatility regime × exit at the European open (ES)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: close reversal after down last-30 (Jones, Pyun
+    & Wang 2025) | high-vol regime (Jones et al. 2025; Nagel liquidity-provision lesson) | exit at Europe
+    open (Bondarenko & Muravyev 2023; Boyarchenko et al. 2022)
+  papers:
+  - title: Short-Term Market Reversals and the S&P 500 Index Option Returns
+    authors:
+    - Christopher S. Jones
+    - Sung June Pyun
+    - Tong Wang
+    year: 2025
+    note: >-
+      reversals strong when implied variance is high, mainly after down moves, strongest around close/open;
+      ~12 bp/day gross futures rule
+  - title: 'Market Return Around the Clock: A Puzzle'
+    authors:
+    - Oleg Bondarenko
+    - Dmitriy Muravyev
+    year: 2023
+    note: 'ES 2004-2018: EU-open window 23:30-03:30 ET earns 7.6%/yr, Sharpe 1.67, t=6.4'
+  - title: 'Night Moves: Is the Overnight Drift the Grandmother of All Market Anomalies?'
+    authors:
+    - Nina Boyarchenko
+    - Lars C. Larsen
+    - Paul Whelan
+    year: 2022
+    note: ES 02:00-03:00 ET 1.48 bp/day, t=7.1; larger after US closing sell imbalances
+finding: >-
+  When implied variance is high, S&P futures reverse strongly after down moves, especially around the
+  close/open (Jones, Pyun & Wang 2025: ~12 bp/day gross betting against the last 30 min). ES earns essentially
+  its whole average return in the 23:30-03:30 ET European-open window (Bondarenko & Muravyev: Sharpe 1.67),
+  more after US closing sell imbalances (Night Moves).
+why: >-
+  Key 1 (entry): a sell-off in the last 30 min is liquidity demand (MOC selling, de-risking) that pays
+  liquidity providers. Key 2 (regime): liquidity provision pays more when volatility is high (fewer providers,
+  Jones et al.). Key 3 (timing/exit): the reversal premium is earned overnight when European dealers absorb
+  the imbalance; exiting at 03:30 ET instead of 10:00 ET keeps the hours with the documented premium and
+  drops the noisy US open. The three keys are a signal (who demanded liquidity), a condition (price of
+  liquidity), and a window (when it is repaid).
+what_would_kill_it: >-
+  Reversal P&L comes mostly from the 09:30-10:00 US open, not the European session; high-vol filter leaves
+  too few trades.
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min
+  session: Entry 16:00 ET close; hold through Globex; exit 03:29 ET (DST-adjusted)
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_only
+entry:
+  long: >-
+    If the 15:30-16:00 ET return is negative AND prior-day AvgRange in top tercile, buy at the 16:00 ET
+    close.
+  short: null
+  filters:
+  - >-
+    Regime: AvgRange = Conti 15-session average daily range (midnight-16:00 CT, skip most recent), from
+    vault_break_engine.py; tercile cutoffs fixed on ES 2014-2018 / NQ 2021-07-2022-06 only
+  - 'Size filter variant: |last-30| above 20-day median'
+exit:
+  stop_loss: 'Catastrophic: 2 × 20-session average overnight absolute move'
+  take_profit: null
+  time_exit: 'Close of the 03:29 ET bar (variant: 10:00 ET next day, the parent''s exit)'
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: exit
+  default: 03:29 ET
+  test_range: 03:29 ET, 10:00 ET
+  source: Bondarenko & Muravyev vs Jones et al.
+- name: regime_cutoff
+  default: top tercile
+  test_range: top tercile, none
+  source: Jones et al.
+variants: []
+expectations:
+- Combo with 03:29 exit has higher Sharpe than the 10:00 exit
+data_requirements:
+- ES/NQ 1-min ETH (have)
+data_available: 'yes'
+open_questions:
+- How much of the parent's edge is in 16:00-03:30 vs 03:30-10:00?
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- close_reversal_overnight_es
+- europe_open_long_es
+notes:
+- >-
+  Keys: close reversal after down last-30 (Jones, Pyun & Wang 2025) ; high-vol regime (Jones et al. 2025;
+  Nagel liquidity-provision lesson) ; exit at Europe open (Bondarenko & Muravyev 2023; Boyarchenko et
+  al. 2022)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

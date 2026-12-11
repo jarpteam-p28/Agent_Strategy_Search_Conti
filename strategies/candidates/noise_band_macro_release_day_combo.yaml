@@ -1,0 +1,131 @@
+id: noise_band_macro_release_day_combo
+name: Noise-band momentum only on 08:30 macro-release days (NQ/ES)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: noise-band momentum (Chuk 2026; Zarattini et al.
+    2024) | 08:30 macro release calendar (Andersen et al. 2007) | gap-exhaustion skip
+  papers:
+  - title: Noise-Band Intraday Momentum in Nasdaq-100 Futures
+    authors:
+    - Justin Chuk
+    year: 2026
+    note: >-
+      papers/summaries/noise_band_intraday_momentum_in_nasdaq_100_futures.md — 1 MNQ +$10.26/day net,
+      daily Sharpe 1.14
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for SPY'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    year: 2024
+    note: 'noise band definition; Dual Noise Zone replication: NQ t=2.74, ES ≈ 0 (ES PF 1.08)'
+  - title: Real-time price discovery in global stock, bond and foreign exchange markets
+    authors:
+    - Torben G. Andersen
+    - Tim Bollerslev
+    - Francis X. Diebold
+    - Clara Vega
+    year: 2007
+    note: macro news causes immediate mean jumps; 5-min data
+finding: >-
+  Macro releases cause immediate conditional mean jumps and a day of repricing in stock and bond futures
+  (Andersen-Bollerslev-Diebold-Vega 2007); noise-band momentum profits from days with sustained directional
+  flow.
+why: >-
+  Key 1 (entry): noise-band break with VWAP confirmation. Key 2 (calendar): 08:30 ET CPI/NFP/PPI/retail-sales
+  days add a fresh information shock before the open, so the day starts with repricing that dealers and
+  CTAs must hedge, raising the chance of a trend day. Key 3 (regime): skip if the 08:30 reaction already
+  used up > X× normal range before 10:00 (exhausted move). The calendar key is independent of price (known
+  in advance).
+what_would_kill_it: Release days are no more trend-prone than others for the band rule; reaction fully
+  priced pre-open.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: RTH 09:30-16:00 America/New_York
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    As noise_area_momentum_es (Chuk build on NQ), trading only on days with a scheduled 08:30 ET CPI,
+    NFP, PPI or retail-sales release.
+  short: Mirror shorts.
+  filters:
+  - Public BLS/BEA/Census calendars (approved)
+  - 'Exhaustion skip: if |09:30 open − prior close| > 2 × 20-day average absolute gap, skip'
+exit:
+  stop_loss: Resting trailing stop at nearer of band/VWAP
+  take_profit: null
+  time_exit: Flat 15:55 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: release_set
+  default: CPI+NFP
+  test_range: CPI+NFP, CPI+NFP+PPI+retail
+  source: ABDV
+- name: exhaustion_skip
+  default: 'on'
+  test_range: on, off
+  source: assumption
+variants:
+- Compare release days vs non-release days for the parent — this split is the main deliverable
+expectations:
+- Parent P&L/day on release days > non-release days
+data_requirements:
+- NQ/ES 1-min (have)
+- BLS/BEA release calendar (approved)
+data_available: 'yes'
+open_questions:
+- Is the 2022 inflation regime driving everything? Report 2022 separately
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+  - Report 2022 separately (stock-bond sign flip, ABDV)
+related_strategies:
+- noise_area_momentum_es
+- macro_announcement_day_long_es
+- pre_macro_overnight_es
+notes:
+- >-
+  Keys: noise-band momentum (Chuk 2026; Zarattini et al. 2024) ; 08:30 macro release calendar (Andersen
+  et al. 2007) ; gap-exhaustion skip
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

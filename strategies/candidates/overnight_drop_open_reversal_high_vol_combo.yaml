@@ -1,0 +1,126 @@
+id: overnight_drop_open_reversal_high_vol_combo
+name: Big overnight drop × first-hour reversal × high-volatility regime (NQ/ES, long only)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: overnight-move reversal (Yu, Rentzler & Wolf 2005;
+    overnight_reversal_first_hour_es) | high-vol liquidity provision (Jones, Pyun & Wang 2025; Nagel)
+    | news-day skip (FOMC/CPI calendar)
+  papers:
+  - title: Short-Term Market Reversals and the S&P 500 Index Option Returns
+    authors:
+    - Christopher S. Jones
+    - Sung June Pyun
+    - Tong Wang
+    year: 2025
+    note: >-
+      reversals strong when implied variance is high, mainly after down moves, strongest around close/open;
+      ~12 bp/day gross futures rule
+  - title: 'Nasdaq-100 Index Futures: Intraday Momentum or Reversal?'
+    authors:
+    - Susana Yu
+    - Joel Rentzler
+    - Avner Wolf
+    year: 2005
+    note: last night's return mainly followed by intraday reversal in NQ
+finding: >-
+  In NQ, last night's return is mainly followed by intraday reversal (Yu, Rentzler & Wolf 2005); S&P reversals
+  after down moves are strongest around the open when implied variance is high (Jones, Pyun & Wang 2025).
+why: >-
+  Key 1 (signal): a large overnight drop is liquidity demand in a thin market (stops, foreign de-risking).
+  Key 2 (regime): reversal (liquidity provision) pays most when volatility is high and providers are scarce.
+  Key 3 (timing): enter after the first 5-15 minutes when US liquidity arrives, exit within the first
+  hour — the window where the open-reversal is documented. Overnight move size and volatility regime are
+  different quantities: a 1% overnight drop is extreme in a calm regime and normal in a stressed one,
+  so we scale by AvgRange.
+what_would_kill_it: >-
+  Overnight drops in high-vol regimes keep falling (momentum crash-type behaviour, Daniel & Moskowitz).
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: RTH first hour, America/New_York
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_only
+entry:
+  long: >-
+    If the overnight return (prior 16:00 close → 09:30 open) < −k × AvgRange-scaled overnight sigma AND
+    AvgRange top tercile, buy at the 09:35 ET bar open.
+  short: null
+  filters:
+  - >-
+    Regime: AvgRange = Conti 15-session average daily range (midnight-16:00 CT, skip most recent), from
+    vault_break_engine.py; tercile cutoffs fixed on ES 2014-2018 / NQ 2021-07-2022-06 only
+  - Skip FOMC/CPI days (news-driven gaps should not reverse — Da et al. news vs no-news)
+exit:
+  stop_loss: Below the 09:30-09:35 low minus 0.25 × AvgRange-scaled sigma
+  take_profit: null
+  time_exit: 10:30 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: k
+  default: '1.5'
+  test_range: 1.0, 1.5, 2.0
+  source: nq_extreme_overnight_drop_rebound
+- name: regime_cutoff
+  default: top tercile
+  test_range: top tercile, none
+  source: Jones et al.
+variants: []
+expectations:
+- Combo avg trade > overnight_reversal_first_hour_es long side
+data_requirements:
+- NQ/ES 1-min (have)
+- CPI/FOMC calendar (approved)
+data_available: 'yes'
+open_questions:
+- 'Sample: probably <15 trades/yr on NQ 2021-2023 — UNPROVEN risk'
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- overnight_reversal_first_hour_es
+- nq_extreme_overnight_drop_rebound
+- close_reversal_overnight_es
+notes:
+- >-
+  Keys: overnight-move reversal (Yu, Rentzler & Wolf 2005; overnight_reversal_first_hour_es) ; high-vol
+  liquidity provision (Jones, Pyun & Wang 2025; Nagel) ; news-day skip (FOMC/CPI calendar)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

@@ -1,0 +1,132 @@
+id: last_half_hour_momentum_high_vol_combo
+name: Last-half-hour momentum × noise-band confirmation × high-volatility days (ES/NQ)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: first-half-hour/rest-of-day sign (Gao et al. 2018;
+    Baltussen et al. 2021) | noise-band confirmation (Zarattini et al. 2024) | high-vol regime (Gao et
+    al. 2018)
+  papers:
+  - title: Market Intraday Momentum
+    authors:
+    - Lei Gao
+    - Yufeng Han
+    - Sophia Zhengzi Li
+    - Guofu Zhou
+    year: 2018
+    note: first half-hour predicts last half-hour; R² ≈ 2%, up to 4.8% on high-volatility days
+  - title: Hedging Demand and Market Intraday Momentum
+    authors:
+    - Guido Baltussen
+    - Zhi Da
+    - Sten Lammers
+    - Martin Martens
+    year: 2021
+    note: rest-of-day return predicts last 30 min across 60+ futures; short-gamma hedging WHY
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for SPY'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    year: 2024
+    note: 'noise band definition; Dual Noise Zone replication: NQ t=2.74, ES ≈ 0 (ES PF 1.08)'
+finding: >-
+  First-half-hour (and rest-of-day) returns predict the last 30 minutes; predictability is much stronger
+  on volatile days (Gao: R² up to 4.8%); Baltussen et al. tie it to short-gamma hedging across 60+ futures.
+why: >-
+  Key 1 (entry): sign of the 16:00(prev)-to-15:30 return. Key 2 (confirmation): close at 15:30 beyond
+  the noise band AND VWAP, i.e. the move is unusually large for that minute, which is when hedging flow
+  is large. Key 3 (regime): AvgRange top tercile, where dealers' dollar gamma hedging is biggest. Key
+  1 alone fires every day; key 2 keeps only large moves; key 3 picks the regime where the mechanism has
+  the documented strongest effect.
+what_would_kill_it: High-vol filter only adds variance; last-30 continuation reversed after 0DTE growth
+  (2022+).
+market:
+  instruments:
+  - ES
+  - NQ
+  bar_size: 1min
+  session: RTH, decision at 15:30 ET, flat 15:59 ET
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    At 15:30 ET: if return from prior 16:00 close to 15:30 > 0 AND close > UpperBand(15:30) AND close
+    > VWAP, buy next bar open.
+  short: Mirror for shorts.
+  filters:
+  - >-
+    Regime: prior-day AvgRange top tercile — AvgRange = Conti 15-session average daily range (midnight-16:00
+    CT, skip most recent), from vault_break_engine.py; tercile cutoffs fixed on ES 2014-2018 / NQ 2021-07-2022-06
+    only
+  - 'Report short side on big down days separately (End-of-Day Reversal: losers bounce in last 30 min)'
+exit:
+  stop_loss: null
+  take_profit: null
+  time_exit: Close of the 15:59 ET bar
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: regime_cutoff
+  default: top tercile
+  test_range: top tercile, top two terciles, none
+  source: Gao high-vol
+- name: band_confirm
+  default: 'on'
+  test_range: on, off
+  source: noise_area_last_half_hour_es
+variants: []
+expectations:
+- Combo bp/trade > unconditional last-30 timing; positive in both 2014-2020 and 2021-2023
+data_requirements:
+- ES/NQ 1-min (have)
+data_available: 'yes'
+open_questions:
+- Has 0DTE (2022+) flipped the sign on ES?
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+  - Pre/post 2022 split (0DTE era)
+related_strategies:
+- noise_area_last_half_hour_es
+- letf_close_rebalance_continuation_nq
+notes:
+- >-
+  Keys: first-half-hour/rest-of-day sign (Gao et al. 2018; Baltussen et al. 2021) ; noise-band confirmation
+  (Zarattini et al. 2024) ; high-vol regime (Gao et al. 2018)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false

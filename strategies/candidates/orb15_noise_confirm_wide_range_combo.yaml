@@ -1,0 +1,137 @@
+id: orb15_noise_confirm_wide_range_combo
+name: ORB-15 × noise-band confirmation × wide-range regime (NQ)
+status: idea
+source:
+  kind: agent_idea
+  ref: >-
+    Combined strategy, scheduled run 2026-12-11. Keys: ORB-15 (Tsai et al. 2019; Conti ORB) | noise-band
+    confirmation (Zarattini et al. 2024; Chuk 2026) | wide-range regime (Marx 2026)
+  papers:
+  - title: Opening range breakout on Nasdaq-100 futures (pre-registered, real orders)
+    authors:
+    - Ludwig J Marx
+    year: 2026
+    note: ORB loses on the quietest fifth of days, wins on the widest fifth (via orb_regime_filter_nq)
+  - title: 'Beat the Market: An Effective Intraday Momentum Strategy for SPY'
+    authors:
+    - Carlo Zarattini
+    - Andrew Aziz
+    - Andrea Barbon
+    year: 2024
+    note: 'noise band definition; Dual Noise Zone replication: NQ t=2.74, ES ≈ 0 (ES PF 1.08)'
+  - title: Noise-Band Intraday Momentum in Nasdaq-100 Futures
+    authors:
+    - Justin Chuk
+    year: 2026
+    note: >-
+      papers/summaries/noise_band_intraday_momentum_in_nasdaq_100_futures.md — 1 MNQ +$10.26/day net,
+      daily Sharpe 1.14
+  - title: Opening Range Breakout Structure in E-mini Nasdaq-100 Futures
+    authors:
+    - Georgi Yordanov
+    year: 2026
+    note: 71% of breakout days reach 0.5×range; 23% after falling back through the mid
+finding: >-
+  Plain ORB on NQ is near break-even after costs and failed a pre-registered OOS test (Marx), losing on
+  the quietest fifth of days and winning on the widest fifth; requiring the breakout to also clear the
+  Zarattini noise band filters out ordinary-noise breaks; Yordanov (2026) shows follow-through collapses
+  (71% → 23%) when price falls back through the range mid.
+why: >-
+  Key 1 (entry): ORB-15 marks the opening auction's value range; a break signals initiative flow. Key
+  2 (confirmation): the noise band asks whether the move exceeds what this minute of the day normally
+  does — a different yardstick (historical same-minute dispersion) than the OR (today's first 15 min).
+  Key 3 (regime): wide-range days are when breaks follow through (Marx). ORB and noise band answer 'did
+  it break today's range' vs 'is it unusual for this time of day'; the regime filter is known before the
+  open. Overlap with noise_area_momentum is partial: the combo trades once per day with an OR-based stop.
+what_would_kill_it: >-
+  Confirmation just delays entry and worsens price with no gain in hit rate; wide-range filter is equivalent
+  to scaling position size.
+market:
+  instruments:
+  - NQ
+  - ES
+  bar_size: 1min
+  session: RTH 09:30-16:00 America/New_York
+  universe: ES 2014-2023, NQ 2021-07-2023-12 (2024+ protected)
+direction: long_short
+entry:
+  long: >-
+    OR = 09:30-09:45 high/low. At each 15-min checkpoint 09:45-14:00, long if close > OR high AND close
+    > UpperBand(t) AND close > session VWAP; next bar open; one trade per day.
+  short: Mirror below OR low, LowerBand and VWAP.
+  filters:
+  - >-
+    Regime: prior-day AvgRange in top two terciles — AvgRange = Conti 15-session average daily range (midnight-16:00
+    CT, skip most recent), from vault_break_engine.py; tercile cutoffs fixed on ES 2014-2018 / NQ 2021-07-2022-06
+    only
+  - No trade if price has already crossed back through the OR mid before the signal (Yordanov)
+exit:
+  stop_loss: Opposite OR side
+  take_profit: 1R base; variant none
+  time_exit: 15:45 ET
+  other: []
+position_sizing:
+  development: 1 contract fixed (MNQ/MES equivalents reported)
+  live: Risk-based, fixed $ risk per trade; only after full validation
+parameters:
+- name: regime_cutoff
+  default: top two terciles
+  test_range: top tercile, top two terciles, none
+  source: Marx
+- name: target
+  default: 1R
+  test_range: 1R, none
+  source: orb_noise_confirm_nq
+variants:
+- Long-only version (NQ upward drift)
+expectations:
+- Higher PF than orb_noise_confirm_nq alone; fewer trades
+data_requirements:
+- NQ/ES 1-min (have)
+data_available: 'yes'
+open_questions:
+- Does the mid-cross rule help, or is it already implied by the band confirmation?
+validation:
+  in_sample_pct: 70
+  monte_carlo_reshuffle_runs: 1000
+  monte_carlo_bootstrap_runs: 1000
+  kill_switch: >-
+    Drop if the combo does not beat the best single parent on the same days net of costs, or if OOS (last
+    30% of development window) net P&L ≤ 0
+  extra_checks:
+  - Development data only; 2024+ protected (ES 2014-2023, NQ 2021-07-2023-12)
+  - >-
+    Compare the combo against EACH parent alone on the same calendar (parent-only, parent with each single
+    filter, full combo) — the combo must beat every parent on net P&L per trade AND Sharpe, not just on
+    trade count
+  - Random-direction baseline on the combo's exact entry days/times (1000 draws)
+  - >-
+    Deflated Sharpe: 10 combos were designed in this batch; count every grid cell of every combo as a
+    trial (report total trials and DSR)
+  - >-
+    Report how many trades the filters leave per year; fewer than 20/yr on the development window = UNPROVEN
+    regardless of P&L
+  - 2x slippage; result without top 5% winners; ES 2014-2020 vs 2021-2023 split
+related_strategies:
+- orb_noise_confirm_nq
+- orb_regime_filter_nq
+- orb_long_only
+notes:
+- >-
+  Keys: ORB-15 (Tsai et al. 2019; Conti ORB) ; noise-band confirmation (Zarattini et al. 2024; Chuk 2026)
+  ; wide-range regime (Marx 2026)
+- Max 3 tuned dials; grid pre-registered below — no other dials may be tuned.
+review:
+  scores:
+    why_strength: 3
+    persistence: 3
+    simplicity: 3
+    testability: 4
+    overfit_resistance: 3
+  verdict: refine
+  reasons:
+  - Each key has independent evidence, but the combination itself is untested
+  - Filters cut trade count; statistical power is the main risk
+  required_changes:
+  - Run the parent-by-parent ablation before any parameter work
+  copies_the_paper: false
