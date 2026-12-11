@@ -168,6 +168,9 @@ variants:
   band AND > VWAP, short mirror); fill next bar open; resting trailing stop = nearer of band or VWAP,
   recomputed every 5 min at bar close and active next bar; flat 15:55; 1 MNQ, $2/RT. Paper: +$10.26/day
   2020-Jul 2026, flat 2014-2019. Stress: +1 pt slippage on every stop fill.
+- >-
+  Exit variant (pre-registered, entry unchanged): VWAP-cross exit and 3-step ladder scale-out vs base
+  exit; NQ first.
 related_strategies:
 - vault_break
 - vwap_trend
@@ -184,6 +187,9 @@ notes:
   Chuk (2026, SSRN 7609644): pre-registered NQ adaptation survives costs (Sharpe 1.14, CI excludes 0)
   but needs ~$150K prop account at 1 MNQ for drawdown; edge mostly 2021-2024. Our NQ window 2021-07-2023-12
   sits inside their best years — expect it to look good; that is not independent confirmation.
+- >-
+  2026-12-11: Maróy (2025, abstract only) reports VWAP, VWAP+ladder and ladder exits improve the noise-boundary
+  strategy (Sharpe>3 claim is in-sample optimisation — treat as overfit).
 review:
   scores:
     why_strength: 4

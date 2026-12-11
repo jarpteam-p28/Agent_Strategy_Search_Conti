@@ -1,0 +1,59 @@
+{
+  "title": "The Effect of the Federal Reserve on the Stock Market: Magnitudes, Channels and Shocks",
+  "authors": [
+    "Benjamin Knox",
+    "Annette Vissing-Jorgensen"
+  ],
+  "year": 2026,
+  "source_url": "https://www.federalreserve.gov/econres/feds/the-effect-of-the-federal-reserve-on-the-stock-market-magnitudes-channels-and-shocks.htm",
+  "read_mode": "abstract_only",
+  "paper_type": "review",
+  "one_line": "Survey and extension of FOMC announcement surprises, the pre-FOMC drift and the FOMC cycle: the Fed effect on stocks is large even for multi-decade average returns, and communication outside announcement windows matters.",
+  "findings": [
+    {
+      "statement": "The Fed effect on the stock market is large, even for average returns over several decades.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "Covers narrow-window surprises, the pre-FOMC drift and the FOMC cycle.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "Communication flows outside announcement windows are important.",
+      "evidence": "abstract"
+    }
+  ],
+  "why": {
+    "pattern": "Risk premium / central-bank put",
+    "mechanism": "Fed communication changes yields and equity premia; much of it happens outside the 2pm window (speeches, minutes, informal channels), which shows up as the FOMC cycle.",
+    "what_would_kill_it": "Fed communication no longer moving equity premia (e.g. a stable, fully predictable policy path)."
+  },
+  "setting": {
+    "markets": [
+      "US"
+    ],
+    "instruments": [
+      "US stock market"
+    ],
+    "sample_period": "not found",
+    "data_frequency": "not found",
+    "holding_period": "announcement window to FOMC cycle"
+  },
+  "reported_results": {
+    "headline": "No numbers in the abstract.",
+    "key_stats": []
+  },
+  "tradable_edge": "Supports the three FOMC specs already in the repo (pre_fomc_drift_uncertainty_es, fomc_announcement_reversal_es, fomc_cycle_even_weeks_es). No new rule.",
+  "angles": [
+    "Run the three FOMC specs on the same calendar and report their correlation"
+  ],
+  "decay_risk": {
+    "level": "medium",
+    "reason": "Published FOMC effects are widely known."
+  },
+  "data_fit": "Testable on ES/NQ 1-min with the public FOMC calendar.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Abstract only (Fed FEDS landing page); PDF fetch blocked"
+  ]
+}

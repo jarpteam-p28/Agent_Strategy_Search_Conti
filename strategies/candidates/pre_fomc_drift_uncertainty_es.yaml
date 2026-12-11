@@ -79,6 +79,10 @@ related_strategies:
 - pre_macro_overnight_es
 notes:
 - 'Only 8 meetings a year: ~80 trades in 2014-2023; treat any result as low-confidence.'
+- >-
+  2026-12-11: Ignatieva & Ohashi (Applied Economics 2025, abstract only) confirm a pre-FOMC drift and
+  a short-lived press-conference effect; supports testing drift + fomc_announcement_reversal_es on the
+  same days.
 review:
   scores:
     why_strength: 4

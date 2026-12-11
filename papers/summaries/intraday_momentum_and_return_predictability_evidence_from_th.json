@@ -1,0 +1,62 @@
+{
+  "title": "Intraday Momentum and Return Predictability: Evidence from the Crude Oil Market",
+  "authors": [
+    "Zhuzhu Wen",
+    "Xu Gong",
+    "Diandian Ma",
+    "Yahua Xu"
+  ],
+  "year": 2021,
+  "source_url": "https://econpapers.repec.org/RePEc:eee:ecmode:v:95:y:2021:i:c:p:374-384",
+  "read_mode": "abstract_only",
+  "paper_type": "academic",
+  "one_line": "In US Oil Fund (USO) high-frequency data 2006-2018, only the first half-hour return positively predicts the last half-hour return, and a timing strategy on it is profitable.",
+  "findings": [
+    {
+      "statement": "Only the first half-hour return positively predicts the last half-hour return.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "Data: high-frequency United States Oil Fund data, 2006-2018.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "A market-timing strategy based on this generates substantial profits.",
+      "evidence": "abstract; numbers not given"
+    }
+  ],
+  "why": {
+    "pattern": "Institutional constraint / late-day hedging flow (Gao et al. intraday momentum)",
+    "mechanism": "Informed or slow traders who react to overnight news at the open trade again into the close; hedgers rebalance late, extending the open-direction move.",
+    "what_would_kill_it": "Last-half-hour returns no longer depending on first-half-hour returns in CL."
+  },
+  "setting": {
+    "markets": [
+      "US"
+    ],
+    "instruments": [
+      "USO (crude oil ETF)"
+    ],
+    "sample_period": "2006-2018",
+    "data_frequency": "high-frequency (intraday)",
+    "holding_period": "last half hour"
+  },
+  "reported_results": {
+    "headline": "Profitable timing strategy (numbers not in abstract).",
+    "key_stats": []
+  },
+  "tradable_edge": "Evidence that first-half-hour → last-half-hour momentum is not equity-specific. For us: cross-market confirmation for noise_area_last_half_hour_es, and a ready rule for CL futures once 1-min CL data exists.",
+  "angles": [
+    "CL futures pit-hours version (09:00-14:30 ET) once data exists",
+    "Same rule on ES/NQ as already specified"
+  ],
+  "decay_risk": {
+    "level": "medium",
+    "reason": "USO roll and structure changed after 2020."
+  },
+  "data_fit": "Needs CL 1-min data (not in inventory); the ES analogue already exists.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Abstract only (EconPapers); full text not read"
+  ]
+}

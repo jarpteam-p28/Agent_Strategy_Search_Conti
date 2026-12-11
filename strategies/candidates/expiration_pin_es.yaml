@@ -78,6 +78,9 @@ related_strategies:
 - third_friday_spike_es
 notes:
 - Proxy strikes only; real pinning studies use open interest.
+- >-
+  2026-12-11: 0DTE paper (Quantpedia summary): 0DTE presence lowers S&P vol ~60 annualized bps; gamma
+  effect lasts ~10 min-1 h. Before May 2022, compare Tue/Thu (0DTE) vs Mon/Wed/Fri days as a natural experiment.
 review:
   scores:
     why_strength: 3

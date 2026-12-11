@@ -1,0 +1,65 @@
+{
+  "title": "End-of-Day Reversal",
+  "authors": [
+    "A. Soebhag",
+    "G. Baltussen",
+    "Z. Da"
+  ],
+  "year": 2025,
+  "source_url": "https://optionmetrics.com/research/a-soebhag-g-baltussen-and-z-da-end-of-day-reversal/",
+  "read_mode": "abstract_only",
+  "paper_type": "academic",
+  "one_line": "In the cross-section of US stocks, intraday losers rebound and winners give back in the last 30 minutes of the trading day; the effect is distinct from market-level intraday momentum.",
+  "findings": [
+    {
+      "statement": "Sharp cross-sectional intraday return reversal in the last 30 minutes of the trading day.",
+      "evidence": "OptionMetrics research summary (secondary); no numbers given"
+    },
+    {
+      "statement": "The reversal is distinct from market intraday momentum and comes mainly from positive price pressure on intraday losers.",
+      "evidence": "OptionMetrics summary"
+    },
+    {
+      "statement": "Not explained by liquidity or gamma hedging; attributed to attention-induced retail buying and short-seller risk management at the close.",
+      "evidence": "OptionMetrics summary"
+    }
+  ],
+  "why": {
+    "pattern": "Predictable participant behaviour near the close (retail attention + short sellers covering before the overnight)",
+    "mechanism": "Short sellers cut risk into the close and attention-driven retail buyers step into the day's losers, lifting losers in the final half hour.",
+    "who_is_forced": "Short sellers managing overnight risk; attention-driven retail.",
+    "why_it_persists": "Overnight risk management is a hard constraint for short books.",
+    "what_would_kill_it": "If the index-level last-30-minute move stays momentum-signed (as in Gao et al.), the stock-level reversal does not transfer to ES.",
+    "authors_explanation_vs_ours": "Same channel; we only care whether it dampens the index-level last-half-hour momentum on big down days."
+  },
+  "setting": {
+    "markets": [
+      "US equities"
+    ],
+    "instruments": [
+      "US single stocks"
+    ],
+    "sample_period": "not found",
+    "data_frequency": "intraday",
+    "holding_period": "last 30 minutes"
+  },
+  "reported_results": {
+    "headline": "No numbers available from the secondary summary.",
+    "key_stats": []
+  },
+  "tradable_edge": "Not a direct ES/NQ rule (cross-sectional). Useful as a conditioning hypothesis: on days where the first-to-15:30 index move is strongly negative, short-covering and loser buying could weaken the last-half-hour momentum short side. Test as a split inside noise_area_last_half_hour_es (short side on down days vs long side on up days) rather than a new spec.",
+  "angles": [
+    "Split last-half-hour momentum results by sign of the day move (losers' pressure should hurt the short side)",
+    "Compare ES vs NQ last-half-hour on big down days"
+  ],
+  "decay_risk": {
+    "level": "medium",
+    "reason": "Retail attention flows and 0DTE activity have changed the close since 2020."
+  },
+  "data_fit": "Index-level implication testable on ES/NQ 1-min; the paper's own test needs stock-level intraday data we do not have.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Read from a secondary summary only (OptionMetrics research page); full PDF (nd.edu / SSRN 5039009) blocked in this session",
+    "No numbers recorded — none were in the source read"
+  ]
+}

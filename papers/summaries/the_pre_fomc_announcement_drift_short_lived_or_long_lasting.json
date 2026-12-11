@@ -1,0 +1,60 @@
+{
+  "title": "The pre-FOMC announcement drift: short-lived or long-lasting? Evidence from financial and volatility markets",
+  "authors": [
+    "Katja Ignatieva",
+    "Kazuhiko Ohashi"
+  ],
+  "year": 2025,
+  "source_url": "https://ideas.repec.org/a/taf/applec/v57y2025i17p2021-2037.html",
+  "read_mode": "abstract_only",
+  "paper_type": "academic",
+  "one_line": "The pre-FOMC drift (positive excess equity returns before announcements) is still present, while the press-conference effect is short-lived; the authors build a profitable trading strategy around it.",
+  "findings": [
+    {
+      "statement": "Pre-FOMC announcement drift: positive excess equity returns before announcements.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "The FOMC press-conference effect is short-lived.",
+      "evidence": "abstract"
+    },
+    {
+      "statement": "Authors report constructing a profitable trading strategy (rule not in abstract).",
+      "evidence": "abstract"
+    }
+  ],
+  "why": {
+    "pattern": "Risk premium for resolving scheduled uncertainty",
+    "mechanism": "Investors demand compensation for holding equity into a scheduled high-uncertainty event; VIX falls as the event approaches and equity drifts up.",
+    "what_would_kill_it": "Drift disappearing after publication (some evidence of weakening after 2015)."
+  },
+  "setting": {
+    "markets": [
+      "US"
+    ],
+    "instruments": [
+      "equities",
+      "VIX"
+    ],
+    "sample_period": "not found",
+    "data_frequency": "not found",
+    "holding_period": "pre-announcement window"
+  },
+  "reported_results": {
+    "headline": "No numbers in the abstract.",
+    "key_stats": []
+  },
+  "tradable_edge": "Supports keeping pre_fomc_drift_uncertainty_es and testing it jointly with fomc_announcement_reversal_es: drift into 14:00, short-lived reaction after. No new spec.",
+  "angles": [
+    "Split pre-FOMC drift by press-conference vs non-press-conference meetings (all meetings have pressers since 2019)"
+  ],
+  "decay_risk": {
+    "level": "medium",
+    "reason": "Well-publicised anomaly; several papers report it weakened after 2015."
+  },
+  "data_fit": "Testable on ES/NQ 1-min with the public FOMC calendar.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Abstract only (IDEAS/RePEc page); Taylor & Francis full text not read"
+  ]
+}

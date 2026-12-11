@@ -189,6 +189,12 @@ notes:
 - >-
   Nonlinear TSMOM (Moskowitz et al. 2025): S-shaped signal beats linear out of sample — variant: cap the
   trend z-score at ±1.5 and cut exposure in half beyond ±2.5.
+- >-
+  2026-12-11: Daniel & Moskowitz (Momentum Crashes, secondary summary): momentum crashes cluster in post-bear
+  high-vol rebounds; report overlay performance in the 2009, 2020 and 2022-23 rebound windows separately.
+- >-
+  2026-12-11: Suominen & Hjalmarsson (Boundaries of TSMOM, abstract): equity TSMOM breaks down near 10-20y
+  valuation extremes — candidate regime label if CAPE data is approved (low power on 2014-2023).
 variants:
 - Trend signal = 12-month return sign instead of SMA
 - Partial de-risk (50% exposure) in trend-off instead of flat

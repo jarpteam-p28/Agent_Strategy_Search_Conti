@@ -73,7 +73,10 @@ variants:
 related_strategies:
 - pre_fomc_drift_uncertainty_es
 - macro_announcement_day_long_es
-notes: []
+notes:
+- >-
+  2026-12-11: Knox & Vissing-Jorgensen (FEDS 2026-023, abstract): Fed effect on stocks is large and communication
+  outside announcement windows matters — supports the FOMC-cycle spec.
 review:
   scores:
     why_strength: 3

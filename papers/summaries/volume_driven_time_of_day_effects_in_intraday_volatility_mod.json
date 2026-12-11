@@ -1,0 +1,85 @@
+{
+  "title": "Volume-driven time-of-day effects in intraday volatility models",
+  "authors": [
+    "Martins",
+    "Virbickaitė",
+    "Nguyen",
+    "Lopes"
+  ],
+  "year": 2025,
+  "source_url": "https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2025/wp-14-2025.pdf",
+  "read_mode": "web_fetch",
+  "paper_type": "academic",
+  "one_line": "A large part of intraday volatility seasonality in E-mini S&P/Nasdaq, Euro FX and WTI futures is driven by volume; a volume-aware 5-minute volatility model fits better and a volatility-managed position built on it has high Sharpe in ES/NQ out of sample (2022-2024).",
+  "findings": [
+    {
+      "statement": "Sample Jan 3 2016 - Aug 30 2024; out-of-sample Jan 1 2022 - Aug 30 2024; 5-minute returns, 276 windows per day.",
+      "evidence": "PDF text"
+    },
+    {
+      "statement": "Instruments: E-mini S&P 500, E-mini Nasdaq 100, Euro FX, WTI futures.",
+      "evidence": "PDF"
+    },
+    {
+      "statement": "Volume-driven share of the time-of-day effect: 45.42 (Nasdaq) and 38.94 (S&P).",
+      "evidence": "Table 2"
+    },
+    {
+      "statement": "Mincer-Zarnowitz R²: 0.748 Nasdaq, 0.733 S&P, 0.652 Euro, 0.689 WTI.",
+      "evidence": "Table 2"
+    },
+    {
+      "statement": "Volatility-managed returns / Sharpe (proposed model): Nasdaq 0.79% / 3.28; S&P 0.64% / 3.52; Euro 0.00% / 0.05; WTI 0.32% / 0.81.",
+      "evidence": "Table 4 (from summary portion; the text gives unmanaged Nasdaq Sharpe 0.13 vs 0.14 in the table)"
+    },
+    {
+      "statement": "Sunday 18:00 ET reopen: volatility rises to about 1.5-1.75x baseline and fades within 30 minutes; other spikes at 03:00 ET London open, 08:15 ET ECB fixing, 09:30 ET.",
+      "evidence": "PDF"
+    }
+  ],
+  "why": {
+    "pattern": "Execution mechanics / time-of-day liquidity",
+    "mechanism": "Volatility follows volume: scheduled liquidity events (opens, fixings, reopen) concentrate trading and price discovery; models that ignore volume misread volatility.",
+    "what_would_kill_it": "Volume-vol link breaking down; no edge in direction — this is a sizing tool."
+  },
+  "setting": {
+    "markets": [
+      "US",
+      "FX",
+      "Energy"
+    ],
+    "instruments": [
+      "ES",
+      "NQ",
+      "6E",
+      "CL"
+    ],
+    "sample_period": "2016-01 to 2024-08 (OOS 2022-2024)",
+    "data_frequency": "5-minute",
+    "holding_period": "5-minute rebalanced"
+  },
+  "reported_results": {
+    "headline": "Volume-aware intraday vol model; vol-managed Sharpe 3.28 (NQ) / 3.52 (ES) in OOS 2022-2024 per Table 4.",
+    "key_stats": [
+      "Volume share 45.42 NQ / 38.94 ES",
+      "MZ R² 0.733-0.748 for ES/NQ"
+    ],
+    "costs_included": "not found"
+  },
+  "tradable_edge": "Not a direction signal. Use: (1) a volume-scaled sizing rule for intraday strategies (risk per trade ∝ 1/forecast 5-min vol); (2) a reason to avoid trading the first 30 minutes after the Sunday reopen and the 03:00 ET London-open spike with tight stops. The Sharpe 3+ for 5-minute vol management is pre-cost and almost certainly not tradable at 5-minute rebalancing.",
+  "angles": [
+    "Size session_orb_asia_london_nq by forecast vol at the London open",
+    "Skip first 30 minutes after the Sunday reopen in overnight specs"
+  ],
+  "decay_risk": {
+    "level": "low",
+    "reason": "Volume-volatility link is structural."
+  },
+  "data_fit": "ES/NQ 1-min with volume available; OOS window overlaps our protected 2024 — use only 2016-2023 for anything we fit.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "PDF read through about 58% verbatim; rest via the fetch tool summary",
+    "Sharpe numbers are for 5-minute rebalanced vol-managed exposure, likely pre-cost; do not treat as a strategy result",
+    "Their OOS period includes 2024 — for us 2024+ stays protected"
+  ]
+}

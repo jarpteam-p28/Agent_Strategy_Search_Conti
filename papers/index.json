@@ -87,9 +87,11 @@
     "note": "Use it as the rule for classifying single-stock gaps: no news means fade, fundamental news means continue. It connects to the stocks-in-play paper in the known list. Needs news or analyst-revision flags that we do not have.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "a_dynamic_model_for_hard_to_borrow_stocks": {
     "title": "A Dynamic Model for Hard-to-Borrow Stocks",
@@ -644,8 +646,14 @@
     "note": "Not in known list (Nonlinear Time Series Momentum and Zakamulin are). Helps define when a trend filter on ES/NQ should be switched off.",
     "why_promising": "Finding: equity-market time-series momentum works in mid-valuation regimes but breaks down near historical valuation extremes (CAPE, dividend yield, yield-curve slope), where the market direction often turns. Adding reversal controls at extremes raises predictive R² materially. WHY: valuation-driven mean reversion dominates trend at extremes, so the edge is conditional rather than universal. Candidate rule: run a simple trend filter on ES/NQ (long-only, vol-targeted) and cut or flip exposure when CAPE or similar sits at a 10-20 year extreme. Test in-sample only, and check 2022.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "summarized",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "secondary",
+    "summary": "papers/summaries/boundaries_of_time_series_momentum.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "buying_duration_index_rebalancing_and_price_pressure_in_gove": {
     "title": "Buying Duration: Index Rebalancing and Price Pressure in Government Bond Markets",
@@ -1006,9 +1014,11 @@
     "note": "Fills the analyst recommendation drift focus area. It is not the same as the known 'Analyzing the Analysts' or 'Can Investors Profit from the Prophets'. A natural bridge to the known analyst-revision papers.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "do_leveraged_etfs_really_amplify_late_day_returns_and_volati": {
     "title": "Do Leveraged ETFs Really Amplify Late-Day Returns and Volatility?",
@@ -1146,9 +1156,15 @@
     "note": "Not on the 'already known' list. The version and numbers have changed across revisions (earlier version said 9.1%). Cite the latest revision.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
+    "status": "summarized",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "read_mode": "secondary",
+    "summary": "papers/summaries/does_0dte_options_trading_increase_volatility.md",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "strategies": [],
+    "skipped_reason": "No new spec: added as a note/variant on existing specs (see report 2026-12-11-scheduled)"
   },
   "does_academic_research_destroy_stock_return_predictability": {
     "title": "Does Academic Research Destroy Stock Return Predictability?",
@@ -1311,8 +1327,12 @@
     "note": "Not in known list. Brand new (7 days old); full text not read, abstract only.",
     "why_promising": "Finding: equity-duration-driven returns are large in the week before scheduled FOMC announcements, rise with monetary-policy uncertainty and reverse on announcement day. They account for over half of the pre-FOMC risk-adjusted returns of major equity anomalies. WHY: temporary price pressure from institutions facing leverage and tracking-error constraints (a mandate and constraint WHY). The paper is explicit about what would break the edge: looser constraints or lower policy uncertainty. Testable as a pre-FOMC week long/short on growth vs value, or on NQ vs ES (long-duration vs short-duration equity), with an announcement-day reversal exit.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "failed",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "dynamics_of_leveraged_and_inverse_exchange_traded_funds": {
     "title": "Dynamics of Leveraged and Inverse Exchange-Traded Funds",
@@ -1407,8 +1427,14 @@
     "note": "Not in known list (Hedging Demand and Market Intraday Momentum is, but this is a different, cross-sectional effect). Out-of-sample check: arXiv 2611.09286 (Vidovich & Zerjal, Nov 2026) finds ~1.7 bps/day from 2020 on, indistinguishable from zero in 2020-22 and driven by 2023, so decay risk is high.",
     "why_promising": "Finding: in the last 30 minutes, the day's intraday losers beat the winners by about 3.8 bps/day (1993-2019), separate from market-level intraday momentum. WHY: the authors cite attention-driven retail buying of losers and short sellers cutting risk before the close. These are execution and behavioural flows, and they are not explained by gamma or liquidity effects. Edge is small per day, so the cost hurdle matters. Candidate test: use it as a close-timing or entry-timing filter for the long side rather than a standalone strategy.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "summarized",
+    "attempts": 0,
+    "read_mode": "secondary",
+    "summary": "papers/summaries/end_of_day_reversal.md",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "strategies": [],
+    "skipped_reason": "No new spec: added as a note/variant on existing specs (see report 2026-12-11-scheduled)"
   },
   "equilibrium_effects_of_intraday_order_splitting_benchmarks": {
     "title": "Equilibrium effects of intraday order-splitting benchmarks",
@@ -1695,8 +1721,12 @@
     "note": "Not in known list (it builds on the known overnight-intraday reversal and tug-of-war literature). Abstract only was read.",
     "why_promising": "Finding: the overnight-intraday anomaly varies across stocks. High information-asymmetry stocks show stronger overnight momentum and stronger intraday cross-reversal, earn higher overnight and lower intraday returns, and stocks near their 52-week high show weaker intraday momentum. WHY: information arriving while the market is closed is incorporated differently depending on information asymmetry and price anchoring. This gives a cross-sectional filter for choosing which stocks to hold overnight or trade the open. Candidate test: long overnight / flat intraday on high-asymmetry names with a vol-target, and check costs and the fade after publication.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "failed",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "high_frequency_market_making_to_large_institutional_trades": {
     "title": "High-frequency market making to large institutional trades",
@@ -1757,9 +1787,15 @@
     "note": "Not on the 'already known' list. Treat the paper's optimised numbers as an upper bound, not a target.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
+    "status": "summarized",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/improvements_to_intraday_momentum_strategies_using_parameter.md",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "strategies": [],
+    "skipped_reason": "No new spec: added as a note/variant on existing specs (see report 2026-12-11-scheduled)"
   },
   "improving_vwap_strategies_a_dynamic_volume_approach": {
     "title": "Improving VWAP strategies: A dynamic volume approach",
@@ -1854,9 +1890,11 @@
     "note": "Out-of-sample European confirmation of US findings (Brandt et al. 2006, Francis et al. 2007). The abnormal-return surprise is the same idea as the earnings-day gap, so it links to our gap-continuation angle. Our NinjaTrader data has no European single stocks or earnings dates, so the test needs outside data.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "infrequent_rebalancing_return_autocorrelation_and_seasonalit": {
     "title": "Infrequent Rebalancing, Return Autocorrelation, and Seasonality",
@@ -1899,9 +1937,13 @@
     "note": "Authors not confirmed in search results. Pablo should fill them in when he opens the page.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-08"
+    "status": "failed",
+    "attempts": 1,
+    "added": "2026-12-08",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "intra_day_momentum": {
     "title": "Intra-Day Momentum",
@@ -2012,8 +2054,14 @@
     "note": "Not in known list. Companion paper: Indriawan, Lien, Wen & Xu, 'Intraday Return Predictability in the Crude Oil Market: The Role of EIA Inventory Announcements' (SSRN 3822093, per the PDF link; abstract page not seen). It finds EIA-day third half-hour returns predict the last half-hour.",
     "why_promising": "Finding: in crude oil (USO, 2006-2018) only the first half-hour return positively predicts the last half-hour, and the overnight part carries most of the information. WHY: the authors cite infrequent portfolio rebalancing and late-informed investors. The paper also finds that oil's volume pattern is distinct because of the scheduled inventory releases. Gives us a CL angle on the same WHY we use for ES/NQ. Publication was 2020 and the sample ends 2018, so decay is likely. Test on CL with and without EIA-day splits, and pre/post 2022.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "summarized",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/intraday_momentum_and_return_predictability_evidence_from_th.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "intraday_momentum_the_first_half_hour_return_predicts_the_la": {
     "title": "Intraday Momentum: The First Half-Hour Return Predicts the Last Half-Hour Return",
@@ -2138,9 +2186,13 @@
     "note": "NQ-specific and very recent. The ScienceDirect PDF may be paywalled. Pablo should check before relying on it.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-08"
+    "status": "failed",
+    "attempts": 1,
+    "added": "2026-12-08",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "intraday_time_series_momentum_global_evidence_and_links_to_m": {
     "title": "Intraday time series momentum: Global evidence and links to market characteristics",
@@ -2718,9 +2770,15 @@
     "note": "Background and risk-management reading for the cross-sectional momentum focus area. It is the regime-conditioning layer for any stock momentum rule. Not the same as the known 'Does Momentum Time Risk Rather Than Returns?' or 'Boundaries of Time Series Momentum'.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "secondary",
+    "summary": "papers/summaries/momentum_crashes.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "momentum_has_its_moments": {
     "title": "Momentum Has Its Moments",
@@ -2744,9 +2802,11 @@
     "note": "Lower priority and background reading. Its value is the sizing rule for any stock momentum or long-short stock strategy we build, and it complements the known vol-managed-portfolio papers.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "momentum_strategies": {
     "title": "Momentum Strategies",
@@ -3462,8 +3522,12 @@
     "note": "Not in known list. Directly addresses why the pre-FOMC drift vanished, which our notes already flag as 'The Disappearing Pre-FOMC Announcement Drift'.",
     "why_promising": "Finding: 0DTE SPX implied uncertainty rises steadily from 10:00 to the 14:00 ET release and collapses at the announcement. After Wednesday 0DTE expiries began, the documented pre-FOMC drift disappears. WHY: the drift was a risk premium for event uncertainty that could not be hedged or observed before, and 0DTE options now let participants hedge and price it. This supports conditioning scheduled-event drifts on uncertainty and pre/post-0DTE regimes, as in our method notes. Candidate tests: ES/NQ drift or a volatility-expansion trade into 14:00 conditioned on the implied-uncertainty accumulation. Needs 0DTE options data, which may be limited.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "failed",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "predatory_trading": {
     "title": "Predatory Trading",
@@ -3676,9 +3740,15 @@
     "note": "Background (priority 3). The 'Asset Returns and Scheduled Macroeconomic News Announcements' paper is already known. This one adds the state-dependent futures evidence.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-08"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-08",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "web_fetch",
+    "summary": "papers/summaries/real_time_price_discovery_in_global_stock_bond_and_foreign_e.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "regime_dependent_opening_range_breakout_returns_in_nasdaq_10": {
     "title": "Regime-dependent opening range breakout returns in Nasdaq-100 futures: a pre-registered study with a complete negative-result registry",
@@ -3785,9 +3855,11 @@
     "note": "Read it for the conditioning variable: retail net flow after the announcement as a PEAD filter. Alongside Martineau (already known), it explains where PEAD survives. Check the data needs before committing, because retail flow data is hard to get.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "return_differences_between_trading_and_non_trading_hours_lik": {
     "title": "Return Differences between Trading and Non-trading Hours: Like Night and Day",
@@ -3850,9 +3922,11 @@
     "note": "Background reading, priority 3. It is not new, but it ties momentum to earnings announcements and gives the baseline J/K parameter grid. Cross-sectional momentum on single stocks needs stock data we do not hold. It can only be tested loosely on index futures.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "reversal_momentum_and_intraday_returns": {
     "title": "Reversal, Momentum and Intraday Returns",
@@ -3909,9 +3983,11 @@
     "note": "Complements Nagel 'Evaporating Liquidity' and Avramov et al. (both already known). Our ES/NQ data can only test the index-level version of the idea. Still worth reading for the filter design: skip earnings windows, use industry-relative returns, condition on volatility and turnover.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "rolling_over_equity_futures_a_study_in_four_countries": {
     "title": "Rolling Over Equity Futures: A Study in Four Countries",
@@ -4199,9 +4275,11 @@
     "note": "The 'events beat states' lesson from the gamma study applies here: shifts in demand matter more than levels. Treat it as the reference design before looking for current free proxies for borrow data.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "the_52_week_high_and_momentum_investing": {
     "title": "The 52-Week High and Momentum Investing",
@@ -4482,9 +4560,15 @@
     "note": "Does not duplicate the known pre-FOMC papers (Lucca-Moench, Disappearing Drift, FOMC Announcement Reversal); it adds the high-frequency return decomposition to 2023.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/the_effect_of_the_federal_reserve_on_the_stock_market_magnit.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "the_fomc_announcement_reversal": {
     "title": "The FOMC Announcement Reversal",
@@ -4688,9 +4772,13 @@
     "note": "Found via search. Worth checking gross points per trade against costs before investing time.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "failed",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "the_limits_of_arbitrage": {
     "title": "The Limits of Arbitrage",
@@ -4844,9 +4932,15 @@
     "note": "A refinement rather than a new topic. Read it only if the Fed working paper above leaves open questions on drift persistence.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "abstract_only",
+    "summary": "papers/summaries/the_pre_fomc_announcement_drift_short_lived_or_long_lasting.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "the_predictive_content_of_quarterly_earnings": {
     "title": "The Predictive Content of Quarterly Earnings",
@@ -5061,8 +5155,12 @@
     "note": "Not in known list. Code and data are said to be on GitHub, so it is cheap to replicate. Small-sample, single-author paper, so treat as a skeptical benchmark rather than a source of rules.",
     "why_promising": "Finding: replicating Moskowitz-Ooi-Pedersen on 11 liquid ETFs (2007-2026) with vol-targeting, a 1-day lag and costs, the long-short 12-month TSMOM Sharpe is about 0.25 and not different from zero. The 1-month version is significantly negative. The author argues for long-only vol-targeted trend. It acts as a decay-and-cost check (McLean-Pontiff style) before we build trend sleeves for the portfolio. Test the same on futures (ES, NQ, CL, GC) and compare long-only vs long-short and different lookbacks, in-sample only.",
     "origin": "scout",
-    "status": "queued",
-    "attempts": 0
+    "status": "failed",
+    "attempts": 1,
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "trading_volume_and_arbitrage": {
     "title": "Trading volume and arbitrage",
@@ -5272,9 +5370,13 @@
     "note": "Chosen over other volatility-targeting items because it is not on the known list and speaks directly to futures sizing.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-01"
+    "status": "failed",
+    "attempts": 1,
+    "added": "2026-12-01",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "title_only",
+    "error": "fetch blocked in scheduled session 2026-12-11 (SSRN/ScienceDirect/journal fetch permission not granted) — download PDF into papers/inbox/"
   },
   "volume_driven_time_of_day_effects_in_intraday_volatility_mod": {
     "title": "Volume-driven time-of-day effects in intraday volatility models",
@@ -5297,9 +5399,15 @@
     "note": "Authors not confirmed in search results. Pablo should add them from the PDF.",
     "track": "index_futures",
     "origin": "librarian",
-    "status": "queued",
-    "attempts": 0,
-    "added": "2026-12-08"
+    "status": "summarized",
+    "attempts": 1,
+    "added": "2026-12-08",
+    "updated": "2026-12-11",
+    "read_by": "claude_scheduled_2026-12-11",
+    "read_mode": "web_fetch",
+    "summary": "papers/summaries/volume_driven_time_of_day_effects_in_intraday_volatility_mod.md",
+    "strategies": [],
+    "skipped_reason": "No new spec: no rule testable on 1-min futures beyond existing specs; note added to related spec(s)"
   },
   "volume_weighted_average_price_vwap_the_holy_grail_for_day_tr": {
     "title": "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems",
@@ -5343,9 +5451,11 @@
     "note": "Fills the short interest/short selling focus area without overlapping the known Short Interest, Days to Cover, Loan Fee Anomaly, or Short Squeezes papers. It uses flow rather than the monthly short-interest stock.",
     "track": "stocks",
     "origin": "librarian",
-    "status": "queued",
+    "status": "out_of_scope",
     "attempts": 0,
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "skipped_reason": "Single-stock study — not testable on ES/NQ data (triage 2026-12-11)",
+    "updated": "2026-12-11"
   },
   "who_trades_at_the_close_implications_for_price_discovery_and": {
     "title": "Who Trades at the Close? Implications for Price Discovery and Liquidity",

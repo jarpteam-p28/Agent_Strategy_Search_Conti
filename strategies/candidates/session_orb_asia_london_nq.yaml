@@ -104,6 +104,9 @@ notes:
   No academic paper tests a Tokyo- or London-open ORB on US index futures; references are practitioner
   replications and our own Night Moves / Mesfin reads.
 - Use exchange-local opens converted to ET each day (DST in US, UK and none in Japan).
+- >-
+  2026-12-11: Volume-driven time-of-day paper (Örebro WP 14/2025): vol spikes at 03:00 ET London open
+  and 18:00 ET reopen (1.5-1.75x, fades in ~30 min); consider sizing by forecast 5-min vol.
 review:
   scores:
     why_strength: 3

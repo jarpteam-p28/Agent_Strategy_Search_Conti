@@ -213,6 +213,13 @@ notes:
   Gao et al. full text: the edge is mostly on days with POSITIVE first-half-hour returns (R² 2.3-4.5%
   vs 0.3-0.9%) and in high-volatility/high-volume terciles — report long and short sides and volatility
   terciles separately. QQQ out-of-sample R² only 0.7%.
+- >-
+  2026-12-11: End-of-Day Reversal (Soebhag, Baltussen, Da 2025; secondary summary) — in stocks, intraday
+  losers rebound in the last 30 min (short covering + retail). Report the short side on big down days
+  separately: it may be the weak half of index last-half-hour momentum.
+- >-
+  2026-12-11: Wen et al. (2021, abstract) find first-half-hour → last-half-hour momentum in crude oil
+  (USO 2006-2018) — the pattern is cross-asset; CL transfer listed in the futures list (needs CL data).
 review:
   scores:
     why_strength: 4

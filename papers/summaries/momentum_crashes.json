@@ -1,0 +1,67 @@
+{
+  "title": "Momentum Crashes",
+  "authors": [
+    "Kent D. Daniel",
+    "Tobias J. Moskowitz"
+  ],
+  "year": 2013,
+  "source_url": "https://www.chicagobooth.edu/review/understanding-momentum-crashes",
+  "read_mode": "abstract_only",
+  "paper_type": "academic",
+  "one_line": "Momentum crashes cluster when bear markets end and volatility is high, because the loser leg carries high beta and rebounds hardest; scaling momentum exposure down when volatility is high avoids much of the damage.",
+  "findings": [
+    {
+      "statement": "Crashes cluster in rebound phases after bear markets (panic states).",
+      "evidence": "Chicago Booth Review summary"
+    },
+    {
+      "statement": "Loser portfolios carry high market beta after declines, so momentum becomes short an option on the market rebound.",
+      "evidence": "Chicago Booth Review summary"
+    },
+    {
+      "statement": "Dynamic momentum (more exposure when volatility is low, less when high) improves the strategy.",
+      "evidence": "summary; formula not given on the page"
+    },
+    {
+      "statement": "Worst months for a top/bottom-decile momentum strategy were July and August 1932.",
+      "evidence": "summary"
+    }
+  ],
+  "why": {
+    "pattern": "Risk regime / option-like payoff",
+    "mechanism": "After a crash, losers are high-beta; a sharp market rebound hits short-loser books, so momentum payoffs are negatively skewed in high-volatility, post-drawdown states.",
+    "what_would_kill_it": "Momentum returns no longer depending on volatility state.",
+    "why_it_persists": "Behavioural under-reaction plus beta time-variation are structural.",
+    "authors_explanation_vs_ours": "Our use is only the regime lesson for time-series/intraday momentum on indices."
+  },
+  "setting": {
+    "markets": [
+      "US equities"
+    ],
+    "instruments": [
+      "stock momentum portfolios"
+    ],
+    "sample_period": "not found (includes 1932)",
+    "data_frequency": "monthly/daily",
+    "holding_period": "months"
+  },
+  "reported_results": {
+    "headline": "No statistics recorded beyond the 1932 worst months (secondary source).",
+    "key_stats": []
+  },
+  "tradable_edge": "Cross-sectional itself (out of our data), but the regime lesson transfers: momentum-type index strategies are most fragile right after a drawdown when volatility is high and the market starts to rebound. For ES daily trend overlays this argues for cutting exposure in post-drawdown high-vol states; note that intraday momentum (Gao et al.) does the opposite — it pays MORE on high-vol days. Combos should keep these separate.",
+  "angles": [
+    "Check trend_risk_timing_overlay_es around 2009-03, 2020-04, 2022-11 rebounds",
+    "Contrast daily-horizon momentum (crash-prone in high vol) with intraday momentum (better in high vol)"
+  ],
+  "decay_risk": {
+    "level": "low",
+    "reason": "Mechanism is about beta dynamics, not a crowded anomaly."
+  },
+  "data_fit": "Index-level regime lesson testable on ES daily; stock momentum not testable.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Read only from a secondary summary (Chicago Booth Review); SSRN/NBER PDF not read",
+    "Paper itself is cross-sectional; kept in scope only for the time-series/regime lesson"
+  ]
+}

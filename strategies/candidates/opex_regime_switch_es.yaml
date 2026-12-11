@@ -112,6 +112,9 @@ notes:
 - >-
   Report pre/post 2022 separately and include a non-expiry-Friday placebo and an always-long baseline
   over the same window.
+- >-
+  2026-12-11: See does_0dte_options_trading_increase_volatility summary — expiry-day positive dealer gamma
+  should favour mean reversion over breakout on expiry days.
 variants:
 - >-
   Static AMPLIFY (always follow) and static PIN (always fade), so we can see whether the trailing mode

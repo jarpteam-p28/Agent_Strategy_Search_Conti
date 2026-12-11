@@ -73,7 +73,10 @@ related_strategies:
 - pre_macro_overnight_es
 - pre_fomc_drift_uncertainty_es
 - fomc_cycle_even_weeks_es
-notes: []
+notes:
+- >-
+  2026-12-11: Andersen-Bollerslev-Diebold-Vega (2007): stock reaction to macro news flips sign with the
+  business cycle — report macro-day results for 2022 separately.
 review:
   scores:
     why_strength: 4

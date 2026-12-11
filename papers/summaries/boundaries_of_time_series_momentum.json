@@ -1,0 +1,60 @@
+{
+  "title": "Boundaries of Time Series Momentum",
+  "authors": [
+    "Matti Suominen",
+    "Erik Hjalmarsson"
+  ],
+  "year": null,
+  "source_url": "https://quantpedia.com/boundaries-of-time-series-momentum/",
+  "read_mode": "abstract_only",
+  "paper_type": "academic",
+  "one_line": "Equity time-series momentum works in mid-valuation regimes but breaks down near historical valuation extremes (CAPE, dividend yield, yield-curve slope at 10-20-year extremes).",
+  "findings": [
+    {
+      "statement": "Equity TSMOM performs well in mid-valuation regimes and breaks down near historical valuation extremes.",
+      "evidence": "abstract via Quantpedia"
+    },
+    {
+      "statement": "Conditioning on valuation 'boundaries' raises R² by up to 110% for equity-return regressions and up to 550% for TSMOM regressions.",
+      "evidence": "abstract via Quantpedia"
+    },
+    {
+      "statement": "Horizon 12 months; extremes measured over 10- or 20-year windows using CAPE, dividend yield and bond yield-curve slope.",
+      "evidence": "Quantpedia"
+    }
+  ],
+  "why": {
+    "pattern": "Regime / limits to arbitrage at valuation extremes",
+    "mechanism": "Near valuation extremes, trends are more likely to reverse (bubbles burst, cheap markets mean-revert), so past 12-month returns stop predicting the next.",
+    "what_would_kill_it": "TSMOM working equally across valuation regimes out of sample."
+  },
+  "setting": {
+    "markets": [
+      "equity indices"
+    ],
+    "instruments": [
+      "equity index returns"
+    ],
+    "sample_period": "not found",
+    "data_frequency": "monthly",
+    "holding_period": "12 months"
+  },
+  "reported_results": {
+    "headline": "R² gains up to 110% (equity) and 550% (TSMOM) when conditioning on valuation extremes.",
+    "key_stats": []
+  },
+  "tradable_edge": "Daily/monthly horizon only; needs CAPE or dividend-yield history (not in inventory). For ES the only use is as a slow regime label on trend_risk_timing_overlay_es, and with only 2014-2023 development data there are very few regime changes — low power.",
+  "angles": [
+    "Label 2014-2023 months by CAPE percentile and see if the trend overlay differs (low power)"
+  ],
+  "decay_risk": {
+    "level": "medium",
+    "reason": "Few independent valuation regimes; parameters easy to overfit."
+  },
+  "data_fit": "Needs CAPE/dividend yield (not in inventory); ES daily available.",
+  "caveats": [
+    "Read by Claude in a scheduled session (2026-12-11)",
+    "Read from Quantpedia summary with the abstract; full SSRN paper not read",
+    "No thresholds for the boundaries were found"
+  ]
+}
